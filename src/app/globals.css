@@ -290,6 +290,14 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .bar-fill { transform-origin: left; transform: scaleX(0); animation: fill 2s 1.8s cubic-bezier(.2,.8,.2,1) forwards; }
 [dir="rtl"] .bar-fill { transform-origin: right; }
+[dir="rtl"] .btn-arrow:hover svg { transform: translateX(-4px); }
+[dir="rtl"] .rtl\:rotate-180 { transform: rotate(180deg); }
+[dir="rtl"] select.input { background-position: left 16px center; padding-left: 40px; padding-right: 16px; }
+[dir="rtl"] .kicker::before { order: 1; }
+[dir="rtl"] .draw-line { transform-origin: right; }
+[dir="rtl"] .marquee-track { padding-left: 14px; padding-right: 0; animation-direction: reverse; }
+[dir="rtl"] .h-display { font-family: var(--font-ar); }
+[dir="rtl"] body { font-family: var(--font-ar); }
 @keyframes fill { to { transform: scaleX(1); } }
 .orbit { animation: spin 26s linear infinite; transform-origin: center; }
 @keyframes spin { to { transform: rotate(360deg); } }
