@@ -36,6 +36,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# project artifacts
+/dist/
+/_archive/
+*.zip
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
