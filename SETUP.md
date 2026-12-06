@@ -1,6 +1,6 @@
-# Bonyan AI — Waitlist website (Ivory & Gold)
+# Bonatech — Waitlist website (Ivory & Gold)
 
-A one-page Next.js site. `npm run build` turns it into plain files in the `out/` folder,
+A Next.js site with an English page (`/`) and an Arabic page (`/ar`). `npm run build` turns it into plain files in the `out/` folder,
 which you upload to any web hosting. No Node server is needed on the hosting.
 
 ## 1. Run it on your computer
@@ -14,7 +14,7 @@ npm run dev        # open http://localhost:3000
 
 The form sends sign-ups to a Google Sheet through Google Apps Script.
 
-1. Create a Google Sheet (for example "Bonyan AI Waitlist").
+1. Create a Google Sheet (for example "Bonatech Waitlist").
 2. In the sheet: **Extensions → Apps Script**. Delete the sample code and paste everything from
    `google-apps-script/Code.gs`. Save.
 3. **Deploy → New deployment → Select type: Web app**
@@ -22,16 +22,29 @@ The form sends sign-ups to a Google Sheet through Google Apps Script.
    - Who has access: **Anyone**
    - Click **Deploy**, allow the permissions, and copy the **Web app URL**
      (it looks like `https://script.google.com/macros/s/AKfy.../exec`).
-4. Open `src/components/Waitlist.tsx` and paste that URL on line 6:
+4. Paste that URL into **both** form files, on line 7 (English page and Arabic page):
+   - `src/components/Waitlist.tsx`
+   - `src/components/ar/WaitlistAr.tsx`
 
    ```ts
    const SHEET_URL = "https://script.google.com/macros/s/AKfy.../exec";
    ```
 
-5. Run `npm run dev`, fill in the form once, and check that a row appears in the
-   **Waitlist** tab of the sheet. Survey answers go to the **Survey** tab.
+5. Run `npm run dev`, fill in the form once on `/` and once on `/ar`, and check that rows
+   appear in the **Waitlist** tab of the sheet. Survey answers go to the **Survey** tab.
+   Answers from the Arabic page are saved in English (so the Dashboard counts both pages
+   together); the **Language** column shows `ar` for them.
 
 Until step 4 is done, the form shows: "The form is not connected to the Google Sheet yet".
+
+6. **Dashboard (optional, 1 minute):** reload the Google Sheet. A **Bonatech** menu appears
+   next to Help. Click **Bonatech → Set up dashboard** and allow the permissions once.
+   It adds a **Dashboard** tab (sign-ups by role, city, channel and day, survey results,
+   outreach progress) and an **Outreach log** tab with dropdowns for tracking messages to firms.
+   Run it again any time to rebuild the Dashboard; it never deletes your rows.
+
+If you change `Code.gs` after deploying, publish the change: **Deploy → Manage deployments →
+Edit (pencil) → Version: New version → Deploy**. The Web app URL stays the same.
 
 ## 3. Publish the website
 
@@ -43,6 +56,8 @@ Upload **everything inside the `out/` folder** (not the folder itself) to the we
 root folder on the hosting (for example `public_html` for bonyanai.webfarmtech.com).
 Replace the old files there.
 
+If the site runs on Vercel (bonyan-ai.vercel.app), commit and push the change instead; Vercel rebuilds it by itself.
+
 ## Where things are
 
 | What | File |
@@ -53,7 +68,7 @@ Replace the old files there.
 | Hero text + email box | `src/components/Hero.tsx` |
 | Animated AI audit picture in the hero | `src/components/HeroVisual.tsx` |
 | Moving strip under the hero | `src/components/TrustStrip.tsx` |
-| Numbers (500+, 12, 30s, 98%) | `src/components/Stats.tsx` |
+| Numbers (500+, 12, 30s, 98%) — replace with real numbers before launch | `src/components/Stats.tsx`, `src/components/ar/StatsAr.tsx` |
 | Three problems | `src/components/Problems.tsx` |
 | 4 modules (scrolling screens) + 4 steps | `src/components/HowItWorks.tsx` |
 | Video + English/Arabic switch | `src/components/Demo.tsx` |
@@ -64,13 +79,5 @@ Replace the old files there.
 | "Join" bar at the bottom on phones | `src/components/StickyCTA.tsx` |
 | Product screenshots | `public/img/ivory-*.webp` |
 | Link preview image (WhatsApp, LinkedIn) | `public/img/og-en.jpg` |
-
-## Old dark design
-
-The old dark-theme files (3D hero, parallax, theme switch, old fonts and dark screenshots)
-were moved, not deleted, to `_archive/old-dark-theme/`. They are not part of the build.
-Delete that folder whenever you no longer need it.
-
-## Not done yet
-
-- The "العربية" link goes to `/ar`, but there is no Arabic page in this project yet.
+| Arabic page (same sections, right-to-left) | `src/app/ar/page.tsx`, `src/components/ar/*Ar.tsx` |
+| Google Sheet script (form, survey, dashboard) | `google-apps-script/Code.gs` |

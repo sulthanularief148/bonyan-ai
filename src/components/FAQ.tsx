@@ -5,11 +5,11 @@ import { StaggerContainer, StaggerItem, AnimatedSection } from "./AnimatedSectio
 import { Icon } from "./Icons";
 
 const faqs = [
-  { q: "Is Bonyan AI available now?", a: "Not yet. Bonyan AI is in pre-launch while licensing is completed. Waitlist members get early access first." },
+  { q: "Is Bonatech available now?", a: "Not yet. Bonatech is in pre-launch while licensing is completed. Waitlist members get early access first." },
   { q: "Does it cost anything to join?", a: "No. Joining is free, and we do not take any payments at this stage." },
   { q: "Which codes will it check?", a: "Planned at launch: SBC 201 building requirements, SBC 801 fire protection and the Mostadam sustainability rating." },
   { q: "Is it in Arabic?", a: "Yes. Every screen works in Arabic and English." },
-  { q: "What happens to my details?", a: "We use them only to contact you about Bonyan AI. We never sell or share them, and you can unsubscribe at any time." },
+  { q: "What happens to my details?", a: "We use them only to contact you about Bonatech. We never sell or share them, and you can unsubscribe at any time." },
 ];
 
 function Item({ q, a, i, open, toggle }: { q: string; a: string; i: number; open: boolean; toggle: () => void }) {

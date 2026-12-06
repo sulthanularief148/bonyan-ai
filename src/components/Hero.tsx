@@ -54,7 +54,7 @@ export default function Hero() {
           </h1>
 
           <p className="enter max-w-[560px] text-[15.5px] leading-relaxed text-text2 sm:text-[18px] lg:text-[19px]" style={{ animationDelay: ".85s" }}>
-            Bonyan AI checks your drawings against the Saudi Building Code, prices the BOQ against the Saudi market, and releases payments only when the work is verified on site.
+            Bonatech checks your drawings against the Saudi Building Code, prices the BOQ against the Saudi market, and releases payments only when the work is verified on site.
           </p>
 
           {/* quick email capture */}

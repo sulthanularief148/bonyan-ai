@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { BonyanLogo } from "../BonyanLogo";
+import { BonatechLogo } from "../BonatechLogo";
 import { Icon } from "../Icons";
 
 const navLinks = [
@@ -39,12 +39,8 @@ export default function HeaderAr() {
       <div className="absolute bottom-0 right-0 h-[2px] bg-gradient-to-l from-gold2 via-gold to-[#d9bd86]" style={{ width: `${progress * 100}%` }} aria-hidden="true" />
 
       <div className="mx-auto flex h-[64px] max-w-[1240px] items-center gap-3 px-4 sm:h-[72px] sm:gap-6 sm:px-5">
-        <a href="#top" className="flex items-center gap-2.5 no-underline" aria-label="الصفحة الرئيسية لبنيان الذكي">
-          <BonyanLogo size={32} />
-          <span className="flex flex-col leading-none">
-            <b className="font-ar text-[17px] font-semibold tracking-tight text-navy sm:text-[19px]">بنيان الذكي</b>
-            <i className="mt-0.5 text-[11px] font-head not-italic text-gold2 sm:mt-1 sm:text-[12px]">Bonyan AI</i>
-          </span>
+        <a href="#top" className="flex items-center no-underline" aria-label="الصفحة الرئيسية لـ Bonatech" dir="ltr">
+          <BonatechLogo height={40} className="h-[32px] w-auto sm:h-[38px]" />
         </a>
 
         <nav className="mr-auto hidden items-center gap-1 lg:flex" aria-label="الرئيسية">

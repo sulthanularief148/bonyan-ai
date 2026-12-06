@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BonyanLogo } from "./BonyanLogo";
+import { BonatechLogo } from "./BonatechLogo";
 import { AnimatedSection } from "./AnimatedSection";
 import { Icon } from "./Icons";
 
@@ -32,7 +32,7 @@ export default function Footer() {
             <div className="relative flex flex-col items-center gap-6">
               <p className="kicker !text-[#d9bd86]">Pre-launch · Saudi Arabia</p>
               <h2 className="font-head max-w-[640px] text-[clamp(26px,5.5vw,54px)] font-semibold leading-[1.08] tracking-tight text-[#FAF8F3]">Ready to build <span className="italic text-[#d9bd86]">smarter?</span></h2>
-              <p className="max-w-[520px] text-[15px] leading-relaxed text-[#c9cfda] sm:text-[17px]">Join the waitlist for free early access. Be among the first engineering offices and contractors to use Bonyan AI.</p>
+              <p className="max-w-[520px] text-[15px] leading-relaxed text-[#c9cfda] sm:text-[17px]">Join the waitlist for free early access. Be among the first engineering offices and contractors to use Bonatech.</p>
               <a href="#waitlist" className="btn btn-gold btn-arrow !min-h-[58px] !px-8 !text-[16.5px]">Join the waitlist <Icon name="arrow" size={18} /></a>
             </div>
           </div>
@@ -42,12 +42,8 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto grid max-w-[1240px] gap-8 px-5 py-10 sm:grid-cols-2 sm:gap-10 sm:py-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="sm:col-span-2 lg:col-span-1">
-            <a href="#top" className="mb-5 flex items-center gap-2.5 no-underline">
-              <BonyanLogo size={32} />
-              <span className="flex flex-col leading-none">
-                <b className="font-head text-[19px] font-semibold text-navy">Bonyan AI</b>
-                <i className="font-ar mt-1 text-[12px] not-italic text-gold2">بنيان الذكي</i>
-              </span>
+            <a href="#top" className="mb-5 flex items-center no-underline" aria-label="Bonatech home">
+              <BonatechLogo height={46} />
             </a>
             <p className="mb-5 max-w-[300px] text-[14.5px] leading-relaxed text-text2">From the first drawing to the last payment. AI-powered construction compliance and pricing for Saudi Arabia.</p>
             <div className="flex items-center gap-3 text-[14px] text-text2">
@@ -78,7 +74,7 @@ export default function Footer() {
             <div className={`collapsible-panel mt-4 ${showPrivacy ? "open" : ""}`}>
               <div>
                 <div className="rounded-xl border border-line bg-white p-4">
-                  <p className="m-0 text-[13px] leading-relaxed text-text2">Details you submit are used only by Bonyan AI to contact you about early access and to improve the product. To unsubscribe or delete your details, reply to any message from us or write to us through this page.</p>
+                  <p className="m-0 text-[13px] leading-relaxed text-text2">Details you submit are used only by Bonatech to contact you about early access and to improve the product. To unsubscribe or delete your details, reply to any message from us or write to us through this page.</p>
                 </div>
               </div>
             </div>
@@ -88,7 +84,7 @@ export default function Footer() {
 
       <div className="border-t border-line pb-24 md:pb-0">
         <div className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-3 px-5 py-6 sm:flex-row">
-          <p className="m-0 text-center text-[13px] text-muted sm:text-left">&copy; 2026 Bonyan AI · Saudi Arabia · Pre-launch: not yet commercially available.</p>
+          <p className="m-0 text-center text-[13px] text-muted sm:text-left">&copy; 2026 Bonatech · Saudi Arabia · Pre-launch: not yet commercially available.</p>
           <div className="flex items-center gap-4">
             <a href="/ar" lang="ar" className="inline-flex items-center gap-2 text-[13px] font-semibold text-muted no-underline transition-colors hover:text-gold2"><Icon name="globe" size={14} /><span className="font-ar">العربية</span></a>
             <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="grid size-10 cursor-pointer place-items-center rounded-xl border border-line2 bg-white text-muted transition-all hover:border-gold hover:text-gold2" aria-label="Back to top">

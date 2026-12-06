@@ -21,14 +21,14 @@ export default function Demo() {
       <div className="mx-auto max-w-[1240px] px-5">
         <AnimatedSection className="mx-auto mb-12 max-w-[760px] text-center">
           <p className="kicker mb-4 justify-center">Prototype demo</p>
-          <h2 className="h-display text-[clamp(26px,5.5vw,56px)] leading-[1.08]">See Bonyan AI in 30 seconds</h2>
+          <h2 className="h-display text-[clamp(26px,5.5vw,56px)] leading-[1.08]">See Bonatech in 30 seconds</h2>
         </AnimatedSection>
 
         <AnimatedSection variant="scaleIn">
           <div className="relative mx-auto max-w-[1040px]">
             <div className="pointer-events-none absolute -inset-10 -z-10 rounded-[48px] bg-[radial-gradient(closest-side,rgba(176,141,87,.2),transparent)] blur-2xl" />
             <div className="device">
-              <div className="device-bar"><i /><i /><i /><span>bonyan.ai / demo</span></div>
+              <div className="device-bar"><i /><i /><i /><span>bonatechai.com / demo</span></div>
               <div className="relative aspect-video bg-navy">
                 <video
                   ref={vid}
@@ -80,10 +80,10 @@ export default function Demo() {
 
           <AnimatedSection variant="slideLeft">
             <figure className="device m-0">
-              <div className="device-bar"><i /><i /><i /><span>app.bonyan.ai / {lang === "en" ? "command-centre" : "مركز-القيادة"}</span></div>
+              <div className="device-bar"><i /><i /><i /><span>app.bonatechai.com / {lang === "en" ? "command-centre" : "مركز-القيادة"}</span></div>
               <div className="relative aspect-[16/10] overflow-hidden">
                 {(["en", "ar"] as const).map((l) => (
-                  <Image key={l} src={`/img/ivory-dashboard-${l}.webp`} width={1600} height={1000} loading="lazy" alt={l === "en" ? "Bonyan AI dashboard in English" : "لوحة تحكم بنيان الذكي بالعربية"} aria-hidden={lang !== l} className={`story-img h-full w-full object-cover object-top ${lang === l ? "on" : ""}`} />
+                  <Image key={l} src={`/img/ivory-dashboard-${l}.webp`} width={1600} height={1000} loading="lazy" alt={l === "en" ? "Bonatech dashboard in English" : "لوحة تحكم Bonatech بالعربية"} aria-hidden={lang !== l} className={`story-img h-full w-full object-cover object-top ${lang === l ? "on" : ""}`} />
                 ))}
               </div>
             </figure>

@@ -170,7 +170,7 @@ export default function Waitlist() {
         {/* left: value */}
         <AnimatedSection variant="slideRight" className="lg:sticky lg:top-28">
           <span className="pill mb-6"><span className="live-dot" />Limited early access</span>
-          <h2 className="h-display text-[clamp(28px,5.5vw,58px)] leading-[1.06]">Get early access to <span className="gold-text italic">Bonyan AI</span></h2>
+          <h2 className="h-display text-[clamp(28px,5.5vw,58px)] leading-[1.06]">Get early access to <span className="gold-text italic">Bonatech</span></h2>
           <p className="mt-4 max-w-[460px] text-[15.5px] leading-relaxed text-text2 sm:mt-5 sm:text-[17.5px]">Join the waitlist for free. No payment required. We&apos;ll contact you before launch with exclusive access.</p>
           <ul className="mt-6 grid gap-3 sm:mt-8 sm:gap-3.5">
             {perks.map(([i, t]) => (
@@ -261,7 +261,7 @@ export default function Waitlist() {
                     </label>
                     <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-raised p-4 text-[14px] leading-relaxed text-text2">
                       <input type="checkbox" name="consent" checked={v.consent} onChange={set("consent")} className="mt-0.5 size-5 shrink-0 accent-[#B08D57]" />
-                      I agree that Bonyan AI may contact me about early access by email or WhatsApp. I can unsubscribe at any time.
+                      I agree that Bonatech may contact me about early access by email or WhatsApp. I can unsubscribe at any time.
                     </label>
                     {msg && <p className="text-[14px] font-medium text-bad" role="alert">{msg}</p>}
                     <div className="mt-1 flex gap-3">
@@ -357,7 +357,7 @@ export default function Waitlist() {
                   </span>
                 </div>
                 <h3 className="h-display text-[32px]">You&apos;re in!</h3>
-                <p className="mt-3 max-w-sm text-[17px] leading-relaxed text-text2">Thank you for joining. Your answers go straight to the Bonyan AI team. We&apos;ll be in touch before launch.</p>
+                <p className="mt-3 max-w-sm text-[17px] leading-relaxed text-text2">Thank you for joining. Your answers go straight to the Bonatech team. We&apos;ll be in touch before launch.</p>
               </div>
             )}
           </div>

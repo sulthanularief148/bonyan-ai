@@ -10,7 +10,7 @@ const pillars = [
     kicker: "فحص المخططات بالذكاء الاصطناعي",
     icon: "shield",
     title: "اكتشف مخالفات الكود قبل أن تكلّفك",
-    desc: "ارفع ملفات DWG أو PDF أو Revit. بنيان الذكي يكتشف المخالفات وفق SBC 201 وكود الحريق SBC 801 ومستدام، ويحددها على المخطط ويُعد تقرير PDF واضح.",
+    desc: "ارفع ملفات DWG أو PDF أو Revit. Bonatech يكتشف المخالفات وفق SBC 201 وكود الحريق SBC 801 ومستدام، ويحددها على المخطط ويُعد تقرير PDF واضح.",
     points: ["المخالفات محددة على المخطط", "البند والقياس والحل", "تقرير PDF جاهز للعميل"],
     img: "/img/ivory-results.webp",
     url: "المطابقة / المخطط",
@@ -54,7 +54,7 @@ const steps = [
 function Frame({ children, url }: { children: React.ReactNode; url: string }) {
   return (
     <figure className="device m-0">
-      <div className="device-bar"><i /><i /><i /><span>app.bonyan.ai / {url}</span></div>
+      <div className="device-bar"><i /><i /><i /><span>app.bonatechai.com / {url}</span></div>
       {children}
       <figcaption className="border-t border-line py-2.5 text-center font-mono text-[10.5px] uppercase tracking-[0.2em] text-muted/70">شاشة تجريبية · بيانات نموذجية</figcaption>
     </figure>

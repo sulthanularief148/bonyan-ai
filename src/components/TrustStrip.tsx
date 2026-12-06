@@ -24,7 +24,7 @@ export default function TrustStrip() {
     </div>
   );
   return (
-    <section className="relative border-y border-line bg-white/40 py-7" aria-label="Who Bonyan AI is for and what it checks">
+    <section className="relative border-y border-line bg-white/40 py-7" aria-label="Who Bonatech is for and what it checks">
       <p className="mb-5 text-center text-[13px] font-medium text-muted">One platform for everyone who builds in Saudi Arabia</p>
       <div className="marquee">{row(false)}{row(true)}</div>
     </section>

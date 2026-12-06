@@ -38,7 +38,7 @@ export default function HeroAr() {
           </h1>
 
           <p className="enter max-w-[560px] text-[15.5px] leading-relaxed text-text2 sm:text-[18px] lg:text-[19px]" style={{ animationDelay: ".85s" }}>
-            بنيان الذكي يفحص مخططاتك وفق كود البناء السعودي، يسعّر جدول الكميات حسب السوق السعودي، ولا يحرّر المدفوعات إلا بعد التحقق الميداني.
+            Bonatech يفحص مخططاتك وفق كود البناء السعودي، يسعّر جدول الكميات حسب السوق السعودي، ولا يحرّر المدفوعات إلا بعد التحقق الميداني.
           </p>
 
           <form onSubmit={quickJoin} noValidate className="enter w-full max-w-[540px]" style={{ animationDelay: "1s" }}>

@@ -52,7 +52,7 @@ export default function ProblemsAr() {
                 <div className="mt-auto pt-6">
                   <div className="flex items-start gap-3 rounded-2xl border border-goldl bg-gsoft/70 p-4">
                     <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-gold text-white"><Icon name="check" size={13} stroke={2.6} /></span>
-                    <p className="text-[14.5px] leading-relaxed text-navy"><b className="font-semibold">مع بنيان الذكي:</b> {p.fix}</p>
+                    <p className="text-[14.5px] leading-relaxed text-navy"><b className="font-semibold">مع Bonatech:</b> {p.fix}</p>
                   </div>
                 </div>
               </article>

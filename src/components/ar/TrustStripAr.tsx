@@ -24,7 +24,7 @@ export default function TrustStripAr() {
     </div>
   );
   return (
-    <section className="relative border-y border-line bg-white/40 py-7" aria-label="لمن بنيان الذكي وماذا يفحص">
+    <section className="relative border-y border-line bg-white/40 py-7" aria-label="لمن Bonatech وماذا يفحص">
       <p className="mb-5 text-center text-[13px] font-medium text-muted">منصة واحدة لكل من يبني في المملكة العربية السعودية</p>
       <div className="marquee">{row(false)}{row(true)}</div>
     </section>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "بنيان الذكي · ابنِ حسب الكود. سعّر حسب السوق. ادفع بعد الإثبات.",
+  title: "Bonatech · ابنِ حسب الكود. سعّر حسب السوق. ادفع بعد الإثبات.",
   description:
-    "بنيان الذكي يفحص مخططاتك وفق كود البناء السعودي، يسعّر جدول الكميات حسب السوق السعودي، ولا يحرّر المدفوعات إلا بعد التحقق الميداني.",
+    "Bonatech يفحص مخططاتك وفق كود البناء السعودي، يسعّر جدول الكميات حسب السوق السعودي، ولا يحرّر المدفوعات إلا بعد التحقق الميداني.",
   keywords: [
     "كود البناء السعودي",
     "مطابقة SBC",
@@ -13,21 +13,21 @@ export const metadata: Metadata = {
     "المملكة العربية السعودية",
     "ضمان ذكي",
     "مكاتب هندسية",
-    "بنيان الذكي",
+    "Bonatech",
   ],
   openGraph: {
     type: "website",
-    title: "بنيان الذكي · ابنِ حسب الكود. سعّر حسب السوق. ادفع بعد الإثبات.",
+    title: "Bonatech · ابنِ حسب الكود. سعّر حسب السوق. ادفع بعد الإثبات.",
     description:
-      "بنيان الذكي يفحص مخططاتك وفق كود البناء السعودي، يسعّر جدول الكميات حسب السوق السعودي، ولا يحرّر المدفوعات إلا بعد التحقق الميداني.",
+      "Bonatech يفحص مخططاتك وفق كود البناء السعودي، يسعّر جدول الكميات حسب السوق السعودي، ولا يحرّر المدفوعات إلا بعد التحقق الميداني.",
     images: [{ url: "/img/og-ar.jpg", width: 1200, height: 630 }],
     locale: "ar_SA",
     alternateLocale: "en_US",
-    siteName: "بنيان الذكي",
+    siteName: "Bonatech",
   },
   twitter: {
     card: "summary_large_image",
-    title: "بنيان الذكي · ابنِ حسب الكود. سعّر حسب السوق. ادفع بعد الإثبات.",
+    title: "Bonatech · ابنِ حسب الكود. سعّر حسب السوق. ادفع بعد الإثبات.",
     description:
       "فحص مخططات بالذكاء الاصطناعي، تسعير جداول كميات لحظي، وضمان ذكي للمدفوعات في قطاع البناء السعودي.",
     images: ["/img/og-ar.jpg"],
@@ -50,7 +50,7 @@ export default function ArLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
-              name: "بنيان الذكي",
+              name: "Bonatech",
               applicationCategory: "BusinessApplication",
               operatingSystem: "Web",
               description:

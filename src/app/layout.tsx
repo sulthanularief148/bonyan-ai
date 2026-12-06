@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bonyan AI · Build to code. Price to market. Pay on proof.",
+  title: "Bonatech · Build to code. Price to market. Pay on proof.",
   description:
-    "Bonyan AI checks your drawings against the Saudi Building Code, prices the BOQ against the Saudi market, and releases payments only when the work is verified on site.",
+    "Bonatech checks your drawings against the Saudi Building Code, prices the BOQ against the Saudi market, and releases payments only when the work is verified on site.",
   keywords: [
     "Saudi Building Code",
     "SBC compliance",
@@ -14,22 +14,22 @@ export const metadata: Metadata = {
     "Saudi Arabia",
     "smart escrow",
     "engineering offices",
-    "Bonyan AI",
+    "Bonatech",
   ],
-  metadataBase: new URL("https://bonyan.ai"),
+  metadataBase: new URL("https://bonatechai.com"),
   openGraph: {
     type: "website",
-    title: "Bonyan AI · Build to code. Price to market. Pay on proof.",
+    title: "Bonatech · Build to code. Price to market. Pay on proof.",
     description:
-      "Bonyan AI checks your drawings against the Saudi Building Code, prices the BOQ against the Saudi market, and releases payments only when the work is verified on site.",
+      "Bonatech checks your drawings against the Saudi Building Code, prices the BOQ against the Saudi market, and releases payments only when the work is verified on site.",
     images: [{ url: "/img/og-en.jpg", width: 1200, height: 630 }],
     locale: "en_US",
     alternateLocale: "ar_SA",
-    siteName: "Bonyan AI",
+    siteName: "Bonatech",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bonyan AI · Build to code. Price to market. Pay on proof.",
+    title: "Bonatech · Build to code. Price to market. Pay on proof.",
     description:
       "AI-powered blueprint audits, live BOQ pricing, and smart escrow for Saudi construction.",
     images: ["/img/og-en.jpg"],
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true },
   },
-  icons: { icon: "/img/favicon.svg" },
+  icons: { icon: "/img/favicon.svg", apple: "/img/apple-touch-icon.png" },
   alternates: { languages: { ar: "/ar" } },
 };
 
@@ -58,7 +58,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
-              name: "Bonyan AI",
+              name: "Bonatech",
               applicationCategory: "BusinessApplication",
               operatingSystem: "Web",
               description:

@@ -10,7 +10,7 @@ const pillars = [
     kicker: "AI blueprint audit",
     icon: "shield",
     title: "Find code issues before they cost you",
-    desc: "Upload DWG, PDF or Revit files. Bonyan AI flags issues against SBC 201, SBC 801 fire safety and Mostadam, pins them on the floor plan and prepares a clear PDF report.",
+    desc: "Upload DWG, PDF or Revit files. Bonatech flags issues against SBC 201, SBC 801 fire safety and Mostadam, pins them on the floor plan and prepares a clear PDF report.",
     points: ["Issues pinned on the floor plan", "Rule, measured value and fix", "Clear PDF report for clients"],
     img: "/img/ivory-results.webp",
     url: "compliance / floor plan",
@@ -54,7 +54,7 @@ const steps = [
 function Frame({ children, url }: { children: React.ReactNode; url: string }) {
   return (
     <figure className="device m-0">
-      <div className="device-bar"><i /><i /><i /><span>app.bonyan.ai / {url}</span></div>
+      <div className="device-bar"><i /><i /><i /><span>app.bonatechai.com / {url}</span></div>
       {children}
       <figcaption className="border-t border-line py-2.5 text-center font-mono text-[10.5px] uppercase tracking-[0.2em] text-muted/70">Prototype screen · sample data</figcaption>
     </figure>

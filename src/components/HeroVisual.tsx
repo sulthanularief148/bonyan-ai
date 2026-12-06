@@ -50,7 +50,7 @@ export default function HeroVisual() {
   const C = 2 * Math.PI * 26;
 
   return (
-    <div ref={wrap} className="relative mx-auto w-full max-w-[620px] lg:max-w-none" aria-label="Bonyan AI checking a floor plan against Saudi codes" role="img">
+    <div ref={wrap} className="relative mx-auto w-full max-w-[620px] lg:max-w-none" aria-label="Bonatech checking a floor plan against Saudi codes" role="img">
       {/* glow + orbit */}
       <div className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(176,141,87,.22),transparent)] blur-2xl" />
       <svg className="orbit pointer-events-none absolute -right-16 -top-16 hidden size-[220px] opacity-60 lg:block" viewBox="0 0 200 200" aria-hidden="true">
@@ -61,7 +61,7 @@ export default function HeroVisual() {
       {/* main audit window */}
       <div data-depth="0.35" className="will-change-transform">
         <div className="device enter" style={{ animationDelay: ".35s" }}>
-          <div className="device-bar"><i className="hidden sm:block" /><i className="hidden sm:block" /><i className="hidden sm:block" /><span>app.bonyan.ai / compliance</span></div>
+          <div className="device-bar"><i className="hidden sm:block" /><i className="hidden sm:block" /><i className="hidden sm:block" /><span>app.bonatechai.com / compliance</span></div>
           <div className="flex items-center justify-between gap-2 px-3 pt-3 sm:gap-3 sm:px-5 sm:pt-4">
             <div className="min-w-0">
               <b className="block truncate text-[13px] text-navy sm:text-[15px]">Al Nakheel Residential Tower</b>

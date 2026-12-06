@@ -168,7 +168,7 @@ export default function WaitlistAr() {
       <div className="relative mx-auto grid max-w-[1240px] items-start gap-12 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <AnimatedSection variant="slideLeft" className="lg:sticky lg:top-28">
           <span className="pill mb-6"><span className="live-dot" />وصول مبكر محدود</span>
-          <h2 className="h-display text-[clamp(28px,5.5vw,58px)] leading-[1.06]">احصل على وصول مبكر إلى <span className="gold-text italic">بنيان الذكي</span></h2>
+          <h2 className="h-display text-[clamp(28px,5.5vw,58px)] leading-[1.06]">احصل على وصول مبكر إلى <span className="gold-text italic">Bonatech</span></h2>
           <p className="mt-4 max-w-[460px] text-[15.5px] leading-relaxed text-text2 sm:mt-5 sm:text-[17.5px]">انضم لقائمة الانتظار مجانًا. لا حاجة لأي دفعات. سنتواصل معك قبل الإطلاق بوصول حصري.</p>
           <ul className="mt-6 grid gap-3 sm:mt-8 sm:gap-3.5">
             {perks.map(([i, t]) => (
@@ -257,7 +257,7 @@ export default function WaitlistAr() {
                     </label>
                     <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-raised p-4 text-[14px] leading-relaxed text-text2">
                       <input type="checkbox" name="consent" checked={v.consent} onChange={set("consent")} className="mt-0.5 size-5 shrink-0 accent-[#B08D57]" />
-                      أوافق على أن يتواصل بنيان الذكي معي بشأن الوصول المبكر عبر البريد الإلكتروني أو واتساب. يمكنني إلغاء الاشتراك في أي وقت.
+                      أوافق على أن يتواصل Bonatech معي بشأن الوصول المبكر عبر البريد الإلكتروني أو واتساب. يمكنني إلغاء الاشتراك في أي وقت.
                     </label>
                     {msg && <p className="text-[14px] font-medium text-bad" role="alert">{msg}</p>}
                     <div className="mt-1 flex gap-3">
@@ -353,7 +353,7 @@ export default function WaitlistAr() {
                   </span>
                 </div>
                 <h3 className="h-display text-[32px]">تم تسجيلك!</h3>
-                <p className="mt-3 max-w-sm text-[17px] leading-relaxed text-text2">شكرًا لانضمامك. إجاباتك تصل مباشرة لفريق بنيان الذكي. سنتواصل معك قبل الإطلاق.</p>
+                <p className="mt-3 max-w-sm text-[17px] leading-relaxed text-text2">شكرًا لانضمامك. إجاباتك تصل مباشرة لفريق Bonatech. سنتواصل معك قبل الإطلاق.</p>
               </div>
             )}
           </div>
