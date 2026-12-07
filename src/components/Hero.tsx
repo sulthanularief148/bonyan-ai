@@ -27,7 +27,7 @@ export default function Hero() {
       return;
     }
     setErr("");
-    window.dispatchEvent(new CustomEvent("bonyan:prefill", { detail: { email: email.trim() } }));
+    window.dispatchEvent(new CustomEvent("bonatech:prefill", { detail: { email: email.trim() } }));
     document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -35,7 +35,7 @@ export default function Hero() {
     <section id="top" className="relative overflow-hidden pt-[88px] pb-14 sm:pt-[124px] sm:pb-20 lg:pb-28">
       <div className="blueprint-grid pointer-events-none absolute inset-x-0 top-0 h-[760px] opacity-70" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-14 px-5 lg:grid-cols-[1fr_1.08fr] lg:gap-12">
+      <div className="relative mx-auto grid max-w-[1240px] 2xl:max-w-[1360px] items-center gap-14 px-5 md:px-8 lg:grid-cols-[1fr_1.08fr] lg:gap-12">
         <div className="flex flex-col items-start gap-7">
           <a href="#waitlist" className="pill enter flex-wrap no-underline" style={{ animationDelay: ".05s" }}>
             <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-navy px-2.5 py-1 text-[11.5px] font-semibold text-[#FAF8F3]"><span className="live-dot !size-1.5" />Coming soon</span>
@@ -54,12 +54,12 @@ export default function Hero() {
           </h1>
 
           <p className="enter max-w-[560px] text-[15.5px] leading-relaxed text-text2 sm:text-[18px] lg:text-[19px]" style={{ animationDelay: ".85s" }}>
-            Bonatech checks your drawings against the Saudi Building Code, prices the BOQ against the Saudi market, and releases payments only when the work is verified on site.
+            Bonatech AI checks your drawings against the Saudi Building Code, prices the BOQ against the Saudi market, and releases payments only when the work is verified on site.
           </p>
 
           {/* quick email capture */}
           <form onSubmit={quickJoin} noValidate className="enter w-full max-w-[540px]" style={{ animationDelay: "1s" }}>
-            <div className="flex flex-col gap-2.5 rounded-[20px] border border-line2 bg-white/85 p-2 shadow-[0_10px_40px_rgba(15,27,45,.08)] backdrop-blur sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-2.5 rounded-[20px] border border-line2 bg-white/85 p-2 shadow-[0_10px_40px_rgba(20,33,61,.08)] backdrop-blur sm:flex-row sm:items-center">
               <label htmlFor="hero-email" className="sr-only">Work email</label>
               <div className="flex flex-1 items-center gap-2.5 px-3">
                 <Icon name="mail" size={18} className="shrink-0 text-gold" />

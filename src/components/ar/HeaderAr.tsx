@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { BonatechLogo } from "../BonatechLogo";
 import { Icon } from "../Icons";
 
@@ -35,27 +36,27 @@ export default function HeaderAr() {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "glass border-b border-line shadow-[0_6px_30px_rgba(15,27,45,0.06)]" : "border-b border-transparent"}`}>
-      <div className="absolute bottom-0 right-0 h-[2px] bg-gradient-to-l from-gold2 via-gold to-[#d9bd86]" style={{ width: `${progress * 100}%` }} aria-hidden="true" />
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "glass border-b border-line shadow-[0_6px_30px_rgba(20,33,61,0.06)]" : "border-b border-transparent"}`}>
+      <div className="absolute bottom-0 right-0 h-[2px] bg-gradient-to-l from-gold2 via-gold to-[#e2c27e]" style={{ width: `${progress * 100}%` }} aria-hidden="true" />
 
-      <div className="mx-auto flex h-[64px] max-w-[1240px] items-center gap-3 px-4 sm:h-[72px] sm:gap-6 sm:px-5">
-        <a href="#top" className="flex items-center no-underline" aria-label="الصفحة الرئيسية لـ Bonatech" dir="ltr">
-          <BonatechLogo height={40} className="h-[32px] w-auto sm:h-[38px]" />
+      <div className="mx-auto flex h-[64px] max-w-[1240px] 2xl:max-w-[1360px] items-center gap-3 px-4 sm:h-[72px] sm:gap-6 sm:px-5 md:px-8">
+        <a href="#top" className="flex items-center no-underline" aria-label="الصفحة الرئيسية لـ Bonatech AI" dir="ltr">
+          <BonatechLogo variant="full-ar" height={44} title="بوناتك Bonatech AI" className="h-[36px] w-auto sm:h-[44px]" />
         </a>
 
-        <nav className="mr-auto hidden items-center gap-1 lg:flex" aria-label="الرئيسية">
+        <nav className="mr-auto hidden items-center gap-0.5 rounded-full border border-line bg-white/55 p-1 shadow-[0_1px_2px_rgba(20,33,61,.04)] backdrop-blur lg:flex" aria-label="الرئيسية">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="rounded-full px-4 py-2 text-[15px] font-medium text-text2 no-underline transition-colors duration-300 hover:bg-white/70 hover:text-navy">
+            <a key={l.href} href={l.href} className="rounded-full px-4 py-1.5 text-[14.5px] font-medium text-text2 no-underline transition-colors duration-300 hover:bg-white hover:text-navy hover:shadow-[0_1px_3px_rgba(20,33,61,.08)]">
               {l.label}
             </a>
           ))}
         </nav>
 
         <div className="mr-auto flex shrink-0 items-center gap-2 lg:mr-2">
-          <a href="/" className="btn btn-ghost hidden !min-h-[42px] !px-3.5 !text-[14px] sm:inline-flex" lang="en">
+          <Link href="/" prefetch={false} className="btn btn-ghost hidden !min-h-[42px] !px-3.5 !text-[14px] sm:inline-flex" lang="en">
             <Icon name="globe" size={16} />
             <span className="font-head">English</span>
-          </a>
+          </Link>
           <a href="#waitlist" className="btn btn-navy btn-arrow hidden !min-h-[42px] !px-5 !text-[14.5px] sm:inline-flex">
             انضم لقائمة الانتظار
             <Icon name="arrow" size={16} className="rtl:rotate-180" />
@@ -91,9 +92,9 @@ export default function HeaderAr() {
               <a href="#waitlist" onClick={() => setOpen(false)} className="btn btn-navy btn-arrow w-full !min-h-[56px]">
                 انضم لقائمة الانتظار <Icon name="arrow" size={18} className="rtl:rotate-180" />
               </a>
-              <a href="/" className="btn btn-ghost w-full !min-h-[52px]" lang="en">
+              <Link href="/" prefetch={false} className="btn btn-ghost w-full !min-h-[52px]" lang="en">
                 <Icon name="globe" size={17} /> <span className="font-head">English</span>
-              </a>
+              </Link>
               <p className="mt-2 text-center text-[13px] text-muted">وصول مبكر مجاني · المملكة العربية السعودية</p>
             </div>
           </nav>

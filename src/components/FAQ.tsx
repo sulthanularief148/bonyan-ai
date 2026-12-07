@@ -5,16 +5,16 @@ import { StaggerContainer, StaggerItem, AnimatedSection } from "./AnimatedSectio
 import { Icon } from "./Icons";
 
 const faqs = [
-  { q: "Is Bonatech available now?", a: "Not yet. Bonatech is in pre-launch while licensing is completed. Waitlist members get early access first." },
+  { q: "Is Bonatech AI available now?", a: "Not yet. Bonatech AI is in pre-launch while licensing is completed. Waitlist members get early access first." },
   { q: "Does it cost anything to join?", a: "No. Joining is free, and we do not take any payments at this stage." },
   { q: "Which codes will it check?", a: "Planned at launch: SBC 201 building requirements, SBC 801 fire protection and the Mostadam sustainability rating." },
   { q: "Is it in Arabic?", a: "Yes. Every screen works in Arabic and English." },
-  { q: "What happens to my details?", a: "We use them only to contact you about Bonatech. We never sell or share them, and you can unsubscribe at any time." },
+  { q: "What happens to my details?", a: "We use them only to contact you about Bonatech AI. We never sell or share them, and you can unsubscribe at any time." },
 ];
 
 function Item({ q, a, i, open, toggle }: { q: string; a: string; i: number; open: boolean; toggle: () => void }) {
   return (
-    <div className={`rounded-2xl border transition-all duration-500 ${open ? "border-goldl bg-white shadow-[0_14px_40px_rgba(15,27,45,.07)]" : "border-line bg-white/60"}`}>
+    <div className={`rounded-2xl border transition-all duration-500 ${open ? "border-goldl bg-white shadow-[0_14px_40px_rgba(20,33,61,.07)]" : "border-line bg-white/60"}`}>
       <h3 className="m-0">
         <button onClick={toggle} aria-expanded={open} aria-controls={`faq-${i}`} id={`faq-q-${i}`} className="flex w-full cursor-pointer items-center justify-between gap-3 border-0 bg-transparent px-4 py-4 text-left text-[15.5px] font-semibold text-navy sm:gap-4 sm:px-6 sm:py-5 sm:text-[17px]">
           {q}
@@ -32,7 +32,7 @@ export default function FAQ() {
   const [open, setOpen] = useState(0);
   return (
     <section className="py-14 sm:py-20 lg:py-28" id="faq">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+      <div className="mx-auto grid max-w-[1240px] 2xl:max-w-[1360px] gap-10 px-5 md:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
         <AnimatedSection>
           <p className="kicker mb-4">FAQ</p>
           <h2 className="h-display text-[clamp(28px,5.5vw,56px)] leading-[1.08]">Questions</h2>

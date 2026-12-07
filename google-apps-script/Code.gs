@@ -1,9 +1,9 @@
 /**
- * Bonatech waitlist → Google Sheet.
+ * Bonatech AI waitlist → Google Sheet.
  * Saves landing-page sign-ups to the "Waitlist" tab and survey answers to the "Survey" tab.
  * Setup: see SETUP.md (Extensions → Apps Script → paste this → Deploy as Web app).
  *
- * Dashboard: reload the sheet, then use the menu  Bonatech → Set up dashboard
+ * Dashboard: reload the sheet, then use the menu  Bonatech AI → Set up dashboard
  * (or run setupDashboard once from the Apps Script editor). It adds the
  * "Dashboard" and "Outreach log" tabs. Running it again rebuilds the Dashboard
  * and never touches the rows in Waitlist, Survey or Outreach log.
@@ -60,11 +60,11 @@ function doPost(e) {
   }
 }
 
-function doGet() { return out({ ok: true, service: 'Bonatech waitlist' }); }
+function doGet() { return out({ ok: true, service: 'Bonatech AI waitlist' }); }
 
-// Adds the "Bonatech" menu to the sheet.
+// Adds the "Bonatech AI" menu to the sheet.
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Bonatech').addItem('Set up dashboard', 'setupDashboard').addToUi();
+  SpreadsheetApp.getUi().createMenu('Bonatech AI').addItem('Set up dashboard', 'setupDashboard').addToUi();
 }
 
 // Gets a tab, creating it with bold, frozen headers if it is missing or empty.
@@ -94,7 +94,7 @@ function setupDashboard() {
   db.setColumnWidth(4, 300); db.setColumnWidth(5, 110); db.setColumnWidth(6, 24);
   db.setColumnWidth(7, 260); db.setColumnWidth(8, 110); db.setColumnWidth(9, 24);
 
-  db.getRange('A1').setValue('Bonatech · Pre-launch dashboard').setFontSize(18).setFontWeight('bold');
+  db.getRange('A1').setValue('Bonatech AI · Pre-launch dashboard').setFontSize(18).setFontWeight('bold');
   db.getRange('A2').setFormula('="Updated live from the Waitlist, Survey and Outreach log tabs · first sign-up: "&IF(COUNT(Waitlist!A2:A)=0,"none yet",TEXT(MIN(Waitlist!A2:A),"d mmm yyyy"))')
     .setFontColor('#6B7280');
 
@@ -192,7 +192,7 @@ function setupOutreachLog(sh) {
   sh.setConditionalFormatRules(rules);
 }
 
-function safeToast(ss, msg) { try { ss.toast(msg, 'Bonatech', 6); } catch (e) {} }
+function safeToast(ss, msg) { try { ss.toast(msg, 'Bonatech AI', 6); } catch (e) {} }
 
 // Keeps text short and stops spreadsheet formulas being injected through the form.
 function clean(v) {

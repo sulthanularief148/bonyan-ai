@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatedSection } from "./AnimatedSection";
+import { WAITLIST_URL } from "@/lib/brand";
 import { Icon } from "./Icons";
 
-const SHEET_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const SHEET_URL = WAITLIST_URL;
 
 type Phase = "form" | "survey" | "thanks";
 
@@ -78,8 +79,8 @@ export default function Waitlist() {
       setStep(1);
       setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 700);
     };
-    window.addEventListener("bonyan:prefill", onPrefill);
-    return () => window.removeEventListener("bonyan:prefill", onPrefill);
+    window.addEventListener("bonatech:prefill", onPrefill);
+    return () => window.removeEventListener("bonatech:prefill", onPrefill);
   }, []);
 
   function goStep2(e: FormEvent) {
@@ -166,16 +167,16 @@ export default function Waitlist() {
         <div className="blueprint-grid absolute inset-0 opacity-60" />
       </div>
 
-      <div className="relative mx-auto grid max-w-[1240px] items-start gap-12 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div className="relative mx-auto grid max-w-[1240px] 2xl:max-w-[1360px] items-start gap-12 px-5 md:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         {/* left: value */}
         <AnimatedSection variant="slideRight" className="lg:sticky lg:top-28">
           <span className="pill mb-6"><span className="live-dot" />Limited early access</span>
-          <h2 className="h-display text-[clamp(28px,5.5vw,58px)] leading-[1.06]">Get early access to <span className="gold-text italic">Bonatech</span></h2>
+          <h2 className="h-display text-[clamp(28px,5.5vw,58px)] leading-[1.06]">Get early access to <span className="gold-text italic">Bonatech AI</span></h2>
           <p className="mt-4 max-w-[460px] text-[15.5px] leading-relaxed text-text2 sm:mt-5 sm:text-[17.5px]">Join the waitlist for free. No payment required. We&apos;ll contact you before launch with exclusive access.</p>
           <ul className="mt-6 grid gap-3 sm:mt-8 sm:gap-3.5">
             {perks.map(([i, t]) => (
               <li key={t} className="flex items-center gap-3 text-[14.5px] text-navy sm:gap-3.5 sm:text-[16px]">
-                <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-goldl bg-white text-gold2 shadow-[0_4px_12px_rgba(176,141,87,.12)]"><Icon name={i} size={17} /></span>
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-goldl bg-white text-gold2 shadow-[0_4px_12px_rgba(197,154,62,.12)]"><Icon name={i} size={17} /></span>
                 {t}
               </li>
             ))}
@@ -188,8 +189,8 @@ export default function Waitlist() {
 
         {/* right: form card */}
         <AnimatedSection variant="scaleIn">
-          <div ref={cardRef} className="card scroll-mt-28 overflow-hidden !rounded-[28px] shadow-[0_2px_6px_rgba(15,27,45,.05),0_40px_100px_rgba(15,27,45,.12)]">
-            <div className="h-1 bg-gradient-to-r from-gold2 via-gold to-[#d9bd86]" />
+          <div ref={cardRef} className="card scroll-mt-28 overflow-hidden !rounded-[28px] shadow-[0_2px_6px_rgba(20,33,61,.05),0_40px_100px_rgba(20,33,61,.12)]">
+            <div className="h-1 bg-gradient-to-r from-gold2 via-gold to-[#e2c27e]" />
 
             {phase === "form" && (
               <div className="p-5 sm:p-8 lg:p-10">
@@ -260,8 +261,8 @@ export default function Waitlist() {
                       <input name="website" tabIndex={-1} autoComplete="off" value={v.website} onChange={set("website")} />
                     </label>
                     <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-raised p-4 text-[14px] leading-relaxed text-text2">
-                      <input type="checkbox" name="consent" checked={v.consent} onChange={set("consent")} className="mt-0.5 size-5 shrink-0 accent-[#B08D57]" />
-                      I agree that Bonatech may contact me about early access by email or WhatsApp. I can unsubscribe at any time.
+                      <input type="checkbox" name="consent" checked={v.consent} onChange={set("consent")} className="mt-0.5 size-5 shrink-0 accent-[#c59a3e]" />
+                      I agree that Bonatech AI may contact me about early access by email or WhatsApp. I can unsubscribe at any time.
                     </label>
                     {msg && <p className="text-[14px] font-medium text-bad" role="alert">{msg}</p>}
                     <div className="mt-1 flex gap-3">
@@ -311,7 +312,7 @@ export default function Waitlist() {
                       {[1, 2, 3, 4, 5].map((n) => (
                         <label key={n} className="cursor-pointer">
                           <input type="radio" name="q2" value={n} className="peer sr-only" />
-                          <span className="flex h-11 items-center justify-center rounded-lg border-[1.5px] border-line2 bg-white font-head text-[16px] font-semibold text-text2 transition-all duration-300 hover:border-gold peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-checked:shadow-[0_6px_18px_rgba(15,27,45,.25)] peer-focus-visible:outline-2 peer-focus-visible:outline-blue sm:h-12 sm:rounded-xl sm:text-[18px]">{n}</span>
+                          <span className="flex h-11 items-center justify-center rounded-lg border-[1.5px] border-line2 bg-white font-head text-[16px] font-semibold text-text2 transition-all duration-300 hover:border-gold peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-checked:shadow-[0_6px_18px_rgba(20,33,61,.25)] peer-focus-visible:outline-2 peer-focus-visible:outline-blue sm:h-12 sm:rounded-xl sm:text-[18px]">{n}</span>
                         </label>
                       ))}
                     </div>
@@ -331,7 +332,7 @@ export default function Waitlist() {
                   </fieldset>
 
                   <label className="flex cursor-pointer items-start gap-3 text-[14.5px] text-text2">
-                    <input type="checkbox" name="call" className="mt-0.5 size-5 shrink-0 accent-[#B08D57]" />
+                    <input type="checkbox" name="call" className="mt-0.5 size-5 shrink-0 accent-[#c59a3e]" />
                     I&apos;m open to a 15-minute call to share feedback.
                   </label>
 
@@ -350,14 +351,14 @@ export default function Waitlist() {
                 <div className="success-burst relative mb-7 grid size-24 place-items-center">
                   {Array.from({ length: 14 }).map((_, i) => {
                     const a = (i / 14) * Math.PI * 2;
-                    return <span key={i} style={{ background: i % 3 ? "#B08D57" : "#0F1B2D", ["--x" as string]: `${Math.cos(a) * 90}px`, ["--y" as string]: `${Math.sin(a) * 90}px`, ["--r" as string]: `${i * 40}deg`, animationDelay: `${0.1 + (i % 4) * 0.03}s` }} />;
+                    return <span key={i} style={{ background: i % 3 ? "#c59a3e" : "#14213d", ["--x" as string]: `${Math.cos(a) * 90}px`, ["--y" as string]: `${Math.sin(a) * 90}px`, ["--r" as string]: `${i * 40}deg`, animationDelay: `${0.1 + (i % 4) * 0.03}s` }} />;
                   })}
-                  <span className="grid size-24 place-items-center rounded-full bg-gradient-to-b from-[#c3a06a] to-[#8a6a3b] shadow-[0_16px_40px_rgba(138,106,59,.4)]">
+                  <span className="grid size-24 place-items-center rounded-full bg-gradient-to-b from-[#d4aa4f] to-[#87651c] shadow-[0_16px_40px_rgba(135,101,28,.4)]">
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="draw-check" d="M5 12l5 5 9-10" /></svg>
                   </span>
                 </div>
                 <h3 className="h-display text-[32px]">You&apos;re in!</h3>
-                <p className="mt-3 max-w-sm text-[17px] leading-relaxed text-text2">Thank you for joining. Your answers go straight to the Bonatech team. We&apos;ll be in touch before launch.</p>
+                <p className="mt-3 max-w-sm text-[17px] leading-relaxed text-text2">Thank you for joining. Your answers go straight to the Bonatech AI team. We&apos;ll be in touch before launch.</p>
               </div>
             )}
           </div>

@@ -13,7 +13,7 @@ const audiences = [
 export default function Audience() {
   return (
     <section className="py-14 sm:py-20 lg:py-28" id="who">
-      <div className="mx-auto max-w-[1240px] px-5">
+      <div className="mx-auto max-w-[1240px] 2xl:max-w-[1360px] px-5 md:px-8">
         <AnimatedSection className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="kicker mb-4">Who it&apos;s for</p>

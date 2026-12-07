@@ -35,17 +35,17 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "glass border-b border-line shadow-[0_6px_30px_rgba(15,27,45,0.06)]" : "border-b border-transparent"}`}>
-      <div className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-gold2 via-gold to-[#d9bd86]" style={{ width: `${progress * 100}%` }} aria-hidden="true" />
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "glass border-b border-line shadow-[0_6px_30px_rgba(20,33,61,0.06)]" : "border-b border-transparent"}`}>
+      <div className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-gold2 via-gold to-[#e2c27e]" style={{ width: `${progress * 100}%` }} aria-hidden="true" />
 
-      <div className="mx-auto flex h-[64px] max-w-[1240px] items-center gap-3 px-4 sm:h-[72px] sm:gap-6 sm:px-5">
-        <a href="#top" className="flex items-center no-underline" aria-label="Bonatech home">
+      <div className="mx-auto flex h-[64px] max-w-[1240px] 2xl:max-w-[1360px] items-center gap-3 px-4 sm:h-[72px] sm:gap-6 sm:px-5 md:px-8">
+        <a href="#top" className="flex items-center no-underline" aria-label="Bonatech AI home">
           <BonatechLogo height={40} className="h-[32px] w-auto sm:h-[38px]" />
         </a>
 
-        <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="ml-auto hidden items-center gap-0.5 rounded-full border border-line bg-white/55 p-1 shadow-[0_1px_2px_rgba(20,33,61,.04)] backdrop-blur lg:flex" aria-label="Main">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="rounded-full px-4 py-2 text-[15px] font-medium text-text2 no-underline transition-colors duration-300 hover:bg-white/70 hover:text-navy">
+            <a key={l.href} href={l.href} className="rounded-full px-4 py-1.5 text-[14.5px] font-medium text-text2 no-underline transition-colors duration-300 hover:bg-white hover:text-navy hover:shadow-[0_1px_3px_rgba(20,33,61,.08)]">
               {l.label}
             </a>
           ))}

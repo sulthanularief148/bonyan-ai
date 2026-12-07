@@ -10,7 +10,7 @@ const pillars = [
     kicker: "AI blueprint audit",
     icon: "shield",
     title: "Find code issues before they cost you",
-    desc: "Upload DWG, PDF or Revit files. Bonatech flags issues against SBC 201, SBC 801 fire safety and Mostadam, pins them on the floor plan and prepares a clear PDF report.",
+    desc: "Upload DWG, PDF or Revit files. Bonatech AI flags issues against SBC 201, SBC 801 fire safety and Mostadam, pins them on the floor plan and prepares a clear PDF report.",
     points: ["Issues pinned on the floor plan", "Rule, measured value and fix", "Clear PDF report for clients"],
     img: "/img/ivory-results.webp",
     url: "compliance / floor plan",
@@ -76,7 +76,7 @@ export default function HowItWorks() {
 
   return (
     <section className="relative py-14 sm:py-20 lg:py-28" id="how">
-      <div className="mx-auto max-w-[1240px] px-5">
+      <div className="mx-auto max-w-[1240px] 2xl:max-w-[1360px] px-5 md:px-8">
         <AnimatedSection className="mx-auto mb-14 max-w-[820px] text-center lg:mb-20">
           <p className="kicker mb-4 justify-center">One platform</p>
           <h2 className="h-display text-[clamp(26px,5.5vw,56px)] leading-[1.08]">From the first drawing to the <span className="gold-text italic">last payment</span></h2>
@@ -98,7 +98,7 @@ export default function HowItWorks() {
               >
                 <AnimatedSection>
                   <div className="mb-5 flex items-center gap-3">
-                    <span className={`grid size-11 place-items-center rounded-2xl border transition-all duration-500 ${active === i ? "border-gold bg-gold text-white shadow-[0_8px_24px_rgba(176,141,87,.35)]" : "border-goldl bg-gsoft text-gold2"}`}><Icon name={p.icon} size={20} /></span>
+                    <span className={`grid size-11 place-items-center rounded-2xl border transition-all duration-500 ${active === i ? "border-gold bg-gold text-white shadow-[0_8px_24px_rgba(197,154,62,.35)]" : "border-goldl bg-gsoft text-gold2"}`}><Icon name={p.icon} size={20} /></span>
                     <p className="kicker !gap-0 before:!hidden">{String(i + 1).padStart(2, "0")} · {p.kicker}</p>
                   </div>
                   <h3 className="h-display mb-3 text-[clamp(22px,3.5vw,38px)] leading-[1.12] sm:mb-4">{p.title}</h3>
@@ -121,7 +121,7 @@ export default function HowItWorks() {
           <div className="hidden lg:block">
             <div className="sticky top-[14vh]">
               <div className="relative">
-                <div className="pointer-events-none absolute -inset-8 -z-10 rounded-[40px] bg-[radial-gradient(closest-side,rgba(176,141,87,.18),transparent)] blur-2xl" />
+                <div className="pointer-events-none absolute -inset-8 -z-10 rounded-[40px] bg-[radial-gradient(closest-side,rgba(197,154,62,.18),transparent)] blur-2xl" />
                 <Frame url={pillars[active].url}>
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
                     {pillars.map((p, i) => (
@@ -149,7 +149,7 @@ export default function HowItWorks() {
             {steps.map((s) => (
               <StaggerItem key={s.num}>
                 <div onMouseMove={spot} className="card card-hover card-spot h-full p-5 text-left sm:p-6 lg:text-center">
-                  <span className="relative mx-0 mb-5 grid size-14 place-items-center rounded-2xl border border-goldl bg-white text-gold2 shadow-[0_8px_24px_rgba(176,141,87,.15)] lg:mx-auto"><Icon name={s.icon} size={24} /></span>
+                  <span className="relative mx-0 mb-5 grid size-14 place-items-center rounded-2xl border border-goldl bg-white text-gold2 shadow-[0_8px_24px_rgba(197,154,62,.15)] lg:mx-auto"><Icon name={s.icon} size={24} /></span>
                   <span className="font-mono text-[12px] text-gold2">{s.num}</span>
                   <b className="mt-1 block text-[18px] font-semibold text-navy">{s.title}</b>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-text2">{s.desc}</p>

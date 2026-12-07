@@ -16,7 +16,7 @@ export default function StickyCtaAr() {
   }, []);
   return (
     <div className={`sticky-cta fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(12px,env(safe-area-inset-bottom))] md:hidden ${show ? "show" : ""}`} aria-hidden={!show}>
-      <div className="glass flex items-center gap-3 rounded-2xl border border-line p-2 pr-4 shadow-[0_-6px_30px_rgba(15,27,45,.12)]">
+      <div className="glass flex items-center gap-3 rounded-2xl border border-line p-2 pr-4 shadow-[0_-6px_30px_rgba(20,33,61,.12)]">
         <span className="flex-1 text-[13.5px] leading-tight text-text2"><b className="block text-[14.5px] text-navy">وصول مبكر مجاني</b>بدون أي دفعات</span>
         <a href="#waitlist" tabIndex={show ? 0 : -1} className="btn btn-navy btn-arrow !min-h-[48px] !px-5 !text-[15px]">انضم <Icon name="arrow" size={16} className="rtl:rotate-180" /></a>
       </div>

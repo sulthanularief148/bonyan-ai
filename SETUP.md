@@ -1,4 +1,4 @@
-# Bonatech — Waitlist website (Ivory & Gold)
+# Bonatech AI — Waitlist website (Ivory & Gold)
 
 A Next.js site with an English page (`/`) and an Arabic page (`/ar`). `npm run build` turns it into plain files in the `out/` folder,
 which you upload to any web hosting. No Node server is needed on the hosting.
@@ -14,7 +14,7 @@ npm run dev        # open http://localhost:3000
 
 The form sends sign-ups to a Google Sheet through Google Apps Script.
 
-1. Create a Google Sheet (for example "Bonatech Waitlist").
+1. Create a Google Sheet (for example "Bonatech AI Waitlist").
 2. In the sheet: **Extensions → Apps Script**. Delete the sample code and paste everything from
    `google-apps-script/Code.gs`. Save.
 3. **Deploy → New deployment → Select type: Web app**
@@ -22,13 +22,14 @@ The form sends sign-ups to a Google Sheet through Google Apps Script.
    - Who has access: **Anyone**
    - Click **Deploy**, allow the permissions, and copy the **Web app URL**
      (it looks like `https://script.google.com/macros/s/AKfy.../exec`).
-4. Paste that URL into **both** form files, on line 7 (English page and Arabic page):
-   - `src/components/Waitlist.tsx`
-   - `src/components/ar/WaitlistAr.tsx`
+4. Paste that URL in **one** place, `src/lib/brand.ts` (both the English and Arabic forms use it):
 
    ```ts
-   const SHEET_URL = "https://script.google.com/macros/s/AKfy.../exec";
+   export const WAITLIST_URL: string = process.env.NEXT_PUBLIC_WAITLIST_URL || "https://script.google.com/macros/s/AKfy.../exec";
    ```
+
+   Or leave the file as it is and set `NEXT_PUBLIC_WAITLIST_URL` in your hosting's build settings.
+   Until this is done the form shows "not connected yet" instead of saving sign-ups.
 
 5. Run `npm run dev`, fill in the form once on `/` and once on `/ar`, and check that rows
    appear in the **Waitlist** tab of the sheet. Survey answers go to the **Survey** tab.
@@ -37,8 +38,8 @@ The form sends sign-ups to a Google Sheet through Google Apps Script.
 
 Until step 4 is done, the form shows: "The form is not connected to the Google Sheet yet".
 
-6. **Dashboard (optional, 1 minute):** reload the Google Sheet. A **Bonatech** menu appears
-   next to Help. Click **Bonatech → Set up dashboard** and allow the permissions once.
+6. **Dashboard (optional, 1 minute):** reload the Google Sheet. A **Bonatech AI** menu appears
+   next to Help. Click **Bonatech AI → Set up dashboard** and allow the permissions once.
    It adds a **Dashboard** tab (sign-ups by role, city, channel and day, survey results,
    outreach progress) and an **Outreach log** tab with dropdowns for tracking messages to firms.
    Run it again any time to rebuild the Dashboard; it never deletes your rows.

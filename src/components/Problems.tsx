@@ -30,7 +30,7 @@ const problems = [
 export default function Problems() {
   return (
     <section className="py-14 sm:py-20 lg:py-28">
-      <div className="mx-auto max-w-[1240px] px-5">
+      <div className="mx-auto max-w-[1240px] 2xl:max-w-[1360px] px-5 md:px-8">
         <AnimatedSection className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="kicker mb-4">The problem</p>
@@ -52,7 +52,7 @@ export default function Problems() {
                 <div className="mt-auto pt-6">
                   <div className="flex items-start gap-3 rounded-2xl border border-goldl bg-gsoft/70 p-4">
                     <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-gold text-white"><Icon name="check" size={13} stroke={2.6} /></span>
-                    <p className="text-[14.5px] leading-relaxed text-navy"><b className="font-semibold">With Bonatech:</b> {p.fix}</p>
+                    <p className="text-[14.5px] leading-relaxed text-navy"><b className="font-semibold">With Bonatech AI:</b> {p.fix}</p>
                   </div>
                 </div>
               </article>
