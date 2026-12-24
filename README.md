@@ -10,22 +10,21 @@
 
 ## Overview
 
-This repository contains the marketing and waitlist website for **Bonatech AI** (formerly Bonyan AI). The product it promotes checks building drawings against the Saudi Building Code, prices the Bill of Quantities against the Saudi market, and releases payments only when work is verified on site.
-
-The site is a **fully static Next.js export** with two first-class language versions: English at `/` and Arabic at `/ar`, each with its own root layout, metadata and right-to-left typography. Waitlist sign-ups and a short survey are stored in a Google Sheet through a Google Apps Script web app, so the site needs no server or database of its own.
+The "Coming soon" waitlist website for **Bonatech AI**, in English (`/`) and Arabic (`/ar`). It is a static Next.js export. Sign-ups and a three-question survey are saved to a Google Sheet through Google Apps Script, so the site needs no server of its own.
 
 > Built by WebFarm Technovate as a client project.
 
-## Key features
+**Scope rule:** this page builds curiosity and collects sign-ups. It shows only the three points the client chose: blueprint audit, SBC compliance and smart contracts, one line each. Pricing logic, factory files, module lists, app screens and roadmaps stay private until launch. Do not add them here.
 
-- **3D story**: one hotel model, drawn live with three.js, that changes as the visitor scrolls: code check, floor price, factory parts and payment. It draws only when something moves, loads after the text, respects reduced motion and falls back to a picture when 3D is not available.
-- **Real product screens** from the working prototype, with a slider that compares English and Arabic.
-- **26 pages, 13 in each language**: home, 4 product pages, a guide index, 5 guides with official sources, privacy and terms.
-- **Honest claims**: the site says what works, what is being built and what is needed before launch. Prices and companies in the screens are samples.
-- **Two-step waitlist form** plus an optional survey. It shows success only after the Google Sheet confirms, keeps one ID on retry, and has a hidden field against bots.
-- **Google Sheets backend** (`google-apps-script/Code.gs`): sign-ups, survey, a one-click Dashboard and an Outreach log.
-- **SEO**: own title and description on every page, canonical and `hreflang` links, sitemap, share images, and structured data (Organization, WebSite, Article, FAQ, Breadcrumb).
-- **One set of components, texts per language**: a new page or language needs only a content file.
+## What is on the page
+
+1. **3D hotel** that changes while the visitor scrolls, with the three points.
+2. **First look**: one floor plan from the prototype stands up from the table and turns from one language to the other.
+3. **Rising tower**: a 3D building goes from drawing to frame to finished building.
+4. **Waitlist form** in two steps with consent, then the survey. It shows success only after the Google Sheet confirms, keeps one ID on retry, and has a hidden field against bots.
+5. **Questions**, privacy and terms.
+
+Scroll scenes stop when the visitor prefers less motion or the window is short, and the page is complete without scripts. The 3D models load only when they are needed.
 
 ## Tech stack
 
@@ -36,7 +35,7 @@ The site is a **fully static Next.js export** with two first-class language vers
 | 3D | three.js, loaded after the page |
 | Language | TypeScript 5 |
 | Forms backend | Google Apps Script web app writing to Google Sheets |
-| Assets | Self-hosted WOFF2 fonts, WebP product screens |
+| Assets | Self-hosted WOFF2 fonts, WebP images |
 | Tooling | ESLint 9 (`eslint-config-next`) |
 
 ## Project structure
@@ -44,17 +43,17 @@ The site is a **fully static Next.js export** with two first-class language vers
 ```
 src/
 ├── app/
-│   ├── (en)/                # English layout, home and [...slug] pages  →  /
-│   ├── (ar)/ar/             # Arabic layout, home and [...slug] pages   →  /ar
+│   ├── (en)/                # English layout, home, privacy, terms  →  /
+│   ├── (ar)/ar/             # Arabic layout, home, privacy, terms   →  /ar
 │   ├── global-not-found.tsx # Shared 404
 │   ├── sitemap.ts · robots.ts · manifest.ts
 │   └── globals.css          # Colours, fonts, spacing
 ├── content/                 # All texts: en.ts, ar.ts, pages.en.ts, pages.ar.ts
-├── components/              # Header, Story, Compare, Waitlist, Article, Footer, ...
-├── three/                   # The 3D hotel: plan.ts (rooms), model.ts (drawing and camera)
-└── lib/                     # brand.ts (address, email, form), seo.ts, waitlist.ts
+├── components/              # Story, FirstLook, Rising, Waitlist, Questions, ...
+├── three/                   # model.ts (hotel), tower.ts (tower), plan.ts (rooms)
+└── lib/                     # brand.ts (address, email, form), scroll.ts, seo.ts, waitlist.ts
 google-apps-script/Code.gs   # Sheet handler: sign-ups, survey, dashboard, outreach log
-public/                      # Fonts, product screens, share images
+public/                      # Fonts, first look, share images
 SETUP.md                     # Step-by-step setup and publishing guide
 ```
 
@@ -115,7 +114,6 @@ Full instructions, including how to redeploy script changes, are in [`SETUP.md`]
 1. The Apps Script web app must be open to **Anyone**. Check it in a private window (see `SETUP.md`).
 2. Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL`.
 3. Have a native Arabic speaker read the Arabic pages, and a Saudi lawyer read privacy and terms.
-4. Check the guides again when a law changes. `CHECKED_ON` in `src/content/index.ts` is the date shown to readers.
 
 ---
 

@@ -70,17 +70,14 @@ In Vercel: **Settings → Environment Variables**. Add `NEXT_PUBLIC_SITE_URL` (f
 
 | What | File |
 | --- | --- |
-| Home page texts | `src/content/en.ts`, `src/content/ar.ts` |
-| Product pages, guides, privacy, terms | `src/content/pages.en.ts`, `src/content/pages.ar.ts` |
+| All texts on the page | `src/content/en.ts`, `src/content/ar.ts` |
+| Privacy and terms | `src/content/pages.en.ts`, `src/content/pages.ar.ts` |
+| Page order | `src/components/Home.tsx` |
+| 3D hotel | `src/components/Story.tsx`, `src/three/model.ts` |
+| Floor plan that stands up | `src/components/FirstLook.tsx`, `public/look/` |
+| Rising tower | `src/components/Rising.tsx`, `src/three/tower.ts` |
+| Form and survey | `src/components/Waitlist.tsx` |
 | Colours, fonts, spacing | `src/app/globals.css` |
-| Page order on the home page | `src/components/Home.tsx` |
-| 3D hotel: scroll timing and labels | `src/components/Story.tsx` |
-| 3D hotel: rooms, colours, camera | `src/three/plan.ts`, `src/three/model.ts` |
-| Waitlist form and survey | `src/components/Waitlist.tsx` |
-| Titles, share previews, structured data | `src/lib/seo.ts` |
+| Titles, share previews | `src/lib/seo.ts`, `public/img/og-en.jpg`, `public/img/og-ar.jpg` |
 | Web address, email, form address | `src/lib/brand.ts` |
-| Product screenshots | `public/screens/` |
-| Share images (WhatsApp, LinkedIn) | `public/img/og-en.jpg`, `public/img/og-ar.jpg` |
 | Google Sheet script | `google-apps-script/Code.gs` |
-
-To add a guide, add one entry with the same `slug` to both `pages` files. The menu, sitemap and links follow by themselves.
