@@ -1,6 +1,9 @@
 import { WAITLIST_URL } from "./brand";
 
 /** Saves one form to the sheet. Resolves only when the sheet confirms, so a visitor never sees a false success. */
+/** The email from the first screen travels to the form with this event. */
+export const PREFILL = "bonatech:prefill";
+
 export async function save(payload: Record<string, unknown>): Promise<void> {
   // A plain-text body keeps this a simple request, which Apps Script can answer from any site.
   const response = await fetch(WAITLIST_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });

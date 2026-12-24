@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { SITE, type Locale } from "@/content";
+import { HeroJoin } from "./HeroJoin";
 import type { Anchor, Frame, Model } from "@/three/model";
 
 /** Scroll position in screens, matched with the story position of the model. Follows .story-chapter in globals.css. */
@@ -13,7 +14,7 @@ function storyAt(screens: number) {
 }
 
 export function Story({ locale }: { locale: Locale }) {
-  const { ui, hero, story, labels } = SITE[locale];
+  const { hero, story, labels } = SITE[locale];
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -83,7 +84,7 @@ export function Story({ locale }: { locale: Locale }) {
   return (
     <section ref={section} id="top" className="on-navy relative -mt-16 bg-navy text-ivory xl:-mt-[4.5rem]">
       <div className="story-stage pointer-events-none sticky top-0">
-        <div ref={stage} aria-hidden className="absolute inset-x-0 top-16 h-[44%] overflow-hidden lg:top-0 lg:h-full">
+        <div ref={stage} aria-hidden className="absolute inset-x-0 top-16 h-[44%] overflow-hidden short:h-[40%] lg:top-0 lg:h-full">
           <canvas ref={canvas} className={`block size-full transition-opacity duration-500 ${state === "ready" ? "opacity-100" : "opacity-0"}`} />
           {state === "failed" && <img src={`/model/hotel-${locale}.webp`} alt="" className="absolute inset-0 size-full object-cover" />}
           <div className="absolute inset-y-0 start-0 hidden w-[48%] bg-gradient-to-r from-navy from-50% via-navy/70 via-75% to-transparent lg:block rtl:bg-gradient-to-l" />
@@ -99,11 +100,11 @@ export function Story({ locale }: { locale: Locale }) {
       <p className="sr-only">{hero.model}</p>
 
       <div className="story-stage relative -mt-[100vh] supports-[height:1svh]:-mt-[100svh]">
-        <div className="wrap wrap-wide flex h-full flex-col justify-end pb-8 lg:justify-center lg:pb-0 lg:pt-20">
+        <div className="wrap wrap-wide flex h-full flex-col justify-end pb-8 short:pb-4 lg:justify-center lg:pb-0 lg:pt-20">
           <div className="max-w-[36rem]">
-            <h1 className="text-[2.125rem] leading-[1.12] sm:text-5xl lg:text-[clamp(3rem,4.4vw,4.5rem)] lg:leading-[1.06] rtl:!leading-[1.3]">{hero.lines.map((line) => <span key={line} className="block sm:whitespace-nowrap">{line}</span>)}</h1>
-            <p className="mt-4 max-w-[31rem] text-mist lg:mt-7 lg:max-w-[23.5rem] lg:text-lg xl:max-w-[31rem] xl:text-xl"><strong className="block font-semibold text-gold-bright">{hero.soon}</strong>{hero.text}</p>
-            <a href="#waitlist" className="btn btn-gold mt-6 lg:mt-9">{ui.join}</a>
+            <h1 className="text-[2.125rem] leading-[1.12] sm:text-5xl short:!text-[1.75rem] lg:text-[clamp(3rem,4.4vw,4.5rem)] lg:leading-[1.06] rtl:!leading-[1.3]">{hero.lines.map((line) => <span key={line} className="block sm:whitespace-nowrap">{line}</span>)}</h1>
+            <p className="mt-4 max-w-[31rem] text-mist short:mt-2.5 short:text-[0.9375rem] short:leading-snug lg:mt-7 lg:max-w-[23.5rem] lg:text-lg xl:max-w-[31rem] xl:text-xl"><strong className="block font-semibold text-gold-bright">{hero.soon}</strong>{hero.text}</p>
+            <HeroJoin locale={locale} />
           </div>
         </div>
       </div>

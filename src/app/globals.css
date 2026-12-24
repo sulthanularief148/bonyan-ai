@@ -10,6 +10,9 @@
 /* Scroll scenes run only with motion allowed and enough height. The same rule is in src/lib/scroll.ts. */
 @custom-variant pin (@media (prefers-reduced-motion: no-preference) and (min-height: 600px));
 
+/* Small phones: less text size, so the text stays below the 3D model. */
+@custom-variant short (@media (max-height: 700px) and (max-width: 1023px));
+
 @theme {
   --color-ivory: #faf8f3;
   --color-ivory-deep: #f1ecdf;

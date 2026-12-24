@@ -3,7 +3,7 @@ import { CircleCheckBig } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { href, SITE, type Locale } from "@/content";
 import { PlanDrawing } from "./PlanDrawing";
-import { campaign, isEmail, newId, save } from "@/lib/waitlist";
+import { campaign, isEmail, newId, PREFILL, save } from "@/lib/waitlist";
 
 const EMPTY = { name: "", email: "", role: "", company: "", city: "", whatsapp: "", consent: false, website: "" };
 type Key = keyof typeof EMPTY;
@@ -22,6 +22,12 @@ export function Waitlist({ locale }: { locale: Locale }) {
 
   // After each step, focus moves to the new heading so keyboard and screen reader users follow along.
   useEffect(() => { if (moved.current) card.current?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true }); }, [phase]);
+  // The email typed in the first screen arrives here, and the visitor carries on with the name.
+  useEffect(() => {
+    const fill = (e: Event) => { const email = String((e as CustomEvent).detail ?? ""); if (email) setV((old) => ({ ...old, email })); card.current?.querySelector<HTMLElement>('[name="name"]')?.focus({ preventScroll: true }); };
+    window.addEventListener(PREFILL, fill);
+    return () => window.removeEventListener(PREFILL, fill);
+  }, []);
   const go = (next: typeof phase) => { moved.current = true; setMessage(""); setBad([]); setPhase(next); card.current?.scrollIntoView({ block: "nearest" }); };
   const set = (key: Key, value: string | boolean) => { setV((old) => ({ ...old, [key]: value })); setBad((old) => old.filter((k) => k !== key)); };
   const stop = (keys: Key[], text: string) => { setBad(keys); setMessage(text); card.current?.querySelector<HTMLElement>(`[name="${keys[0]}"]`)?.focus(); };

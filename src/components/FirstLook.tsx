@@ -26,10 +26,10 @@ export function FirstLook({ locale }: { locale: Locale }) {
   });
 
   return (
-    <section ref={section} className="on-navy bg-navy text-ivory pin:h-[280svh]">
+    <section ref={section} id="look" className="on-navy bg-navy text-ivory pin:h-[280svh]">
       <div className="flex flex-col justify-center overflow-hidden py-20 pin:sticky pin:top-0 pin:h-[100svh] pin:pb-6 pin:pt-20">
         <div className="wrap text-center">
-          <h2 className="text-[2.5rem] sm:text-6xl lg:text-7xl">{look.title}</h2>
+          <h2 className="text-[2.25rem] sm:text-6xl lg:text-7xl">{look.title}</h2>
           <p className="mx-auto mt-3 max-w-2xl text-balance text-mist lg:text-lg">{look.text}</p>
         </div>
         <figure className="mx-auto mt-8 w-[min(100%-2.5rem,70rem)] pin:w-[min(100%-2.5rem,70rem,(100svh-19rem)*1.66)]">
