@@ -41,7 +41,7 @@ export function Rising({ locale }: { locale: Locale }) {
   useScrub(section, on, (p) => { place.current = p; tower.current?.seek(p); setStep(p < 0.2 ? 0 : p < 0.74 ? 1 : 2); });
 
   return (
-    <section ref={section} className="on-navy relative bg-navy text-ivory pin:h-[480svh]">
+    <section ref={section} className="on-navy relative bg-navy text-ivory pin:h-[300svh] lg:pin:h-[480svh]">
       <div className="relative overflow-hidden pin:sticky pin:top-0 pin:h-[100svh] lg:min-h-[44rem] lg:pin:min-h-0">
         <div ref={stage} aria-hidden className={`pointer-events-none relative h-[26rem] pin:absolute pin:inset-x-0 pin:top-16 pin:h-[62%] lg:!absolute lg:!inset-0 lg:!h-full ${state === "failed" ? "hidden" : ""}`}>
           <canvas ref={canvas} className={`block size-full transition-opacity duration-700 ${state === "ready" ? "opacity-100" : "opacity-0"}`} />

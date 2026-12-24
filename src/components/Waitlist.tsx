@@ -3,7 +3,7 @@ import { CircleCheckBig } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { href, SITE, type Locale } from "@/content";
 import { PlanDrawing } from "./PlanDrawing";
-import { campaign, isEmail, newId, save } from "@/lib/waitlist";
+import { campaign, isEmail, newId, PREFILL, save } from "@/lib/waitlist";
 
 const EMPTY = { name: "", email: "", role: "", company: "", city: "", whatsapp: "", consent: false, website: "" };
 type Key = keyof typeof EMPTY;
@@ -22,6 +22,12 @@ export function Waitlist({ locale }: { locale: Locale }) {
 
   // After each step, focus moves to the new heading so keyboard and screen reader users follow along.
   useEffect(() => { if (moved.current) card.current?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true }); }, [phase]);
+  // The email typed in the first screen arrives here, and the visitor carries on with the name.
+  useEffect(() => {
+    const fill = (e: Event) => { const email = String((e as CustomEvent).detail ?? ""); if (email) setV((old) => ({ ...old, email })); card.current?.querySelector<HTMLElement>('[name="name"]')?.focus({ preventScroll: true }); };
+    window.addEventListener(PREFILL, fill);
+    return () => window.removeEventListener(PREFILL, fill);
+  }, []);
   const go = (next: typeof phase) => { moved.current = true; setMessage(""); setBad([]); setPhase(next); card.current?.scrollIntoView({ block: "nearest" }); };
   const set = (key: Key, value: string | boolean) => { setV((old) => ({ ...old, [key]: value })); setBad((old) => old.filter((k) => k !== key)); };
   const stop = (keys: Key[], text: string) => { setBad(keys); setMessage(text); card.current?.querySelector<HTMLElement>(`[name="${keys[0]}"]`)?.focus(); };
@@ -61,10 +67,10 @@ export function Waitlist({ locale }: { locale: Locale }) {
   const heading = (n: number, title: string): ReactNode => <><p className="text-sm text-slate">{t.step.replace("{n}", String(n))}</p><h3 tabIndex={-1} className="mb-6 text-2xl outline-none">{title}</h3></>;
 
   return (
-    <section id="waitlist" className="overflow-hidden bg-navy py-20 lg:py-32">
-      <div className="wrap wrap-wide text-ivory"><h2 className="text-[2.75rem] sm:text-7xl lg:text-[clamp(5rem,8.6vw,8.5rem)] lg:leading-[1.02] rtl:!leading-[1.3]">{t.title}</h2><p className="mt-5 max-w-md text-lg text-mist lg:text-xl">{t.text}</p></div>
-      <div className="wrap wrap-wide mt-10 grid items-center gap-10 lg:mt-16 lg:grid-cols-[1.15fr_minmax(0,34rem)] lg:gap-16">
-        <PlanDrawing />
+    <section id="waitlist" className="overflow-hidden bg-navy py-14 lg:py-32">
+      <div className="wrap wrap-wide text-ivory"><h2 className="text-[2.375rem] sm:text-7xl lg:text-[clamp(5rem,8.6vw,8.5rem)] lg:leading-[1.02] rtl:!leading-[1.3]">{t.title}</h2><p className="mt-3 max-w-md text-lg text-mist lg:mt-5 lg:text-xl">{t.text}</p></div>
+      <div className="wrap wrap-wide mt-7 grid items-center gap-10 lg:mt-16 lg:grid-cols-[1.15fr_minmax(0,34rem)] lg:gap-16">
+        <div className="hidden lg:block"><PlanDrawing /></div>
         <div ref={card} className="scroll-mt-24 rounded-sheet bg-paper p-5 sm:p-9">
           {phase === 1 && (
             <form noValidate onSubmit={first} className="space-y-5">

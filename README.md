@@ -14,15 +14,18 @@ The "Coming soon" waitlist website for **Bonatech AI**, in English (`/`) and Ara
 
 > Built by WebFarm Technovate as a client project.
 
-**Scope rule:** this page builds curiosity and collects sign-ups. It shows only the three points the client chose: blueprint audit, SBC compliance and smart contracts, one line each. Pricing logic, factory files, module lists, app screens and roadmaps stay private until launch. Do not add them here.
+**Scope rule:** one waitlist page that explains the product and collects sign-ups. The texts come from the first version of this site, corrected. The product is not open yet, so every figure is marked as a sample, features are "planned", and there are no customer prices and no payments. No app screens beyond the one floor plan, no module lists, no roadmap.
 
 ## What is on the page
 
-1. **3D hotel** that changes while the visitor scrolls, with the three points.
-2. **First look**: one floor plan from the prototype stands up from the table and turns from one language to the other.
-3. **Rising tower**: a 3D building goes from drawing to frame to finished building.
-4. **Waitlist form** in two steps with consent, then the survey. It shows success only after the Google Sheet confirms, keeps one ID on retry, and has a hidden field against bots.
-5. **Questions**, privacy and terms.
+1. **3D hotel** that changes while the visitor scrolls, with the three points, and an email field that carries on to the form.
+2. **Three problems** every Saudi project knows, each with its answer.
+3. **How it works**: four 3D stations on one gold line. A drawing is scanned, materials are priced, a wardrobe is cut and joined, a vault releases the payment.
+4. **Sample record** of one made-up project.
+5. **First look**: one floor plan from the prototype stands up from the table and turns from one language to the other.
+6. **Who it is for**.
+7. **Rising tower**: a 3D building goes from drawing to frame to finished building.
+8. **Form, survey and questions**, then a last invitation.
 
 Scroll scenes stop when the visitor prefers less motion or the window is short, and the page is complete without scripts. The 3D models load only when they are needed.
 
@@ -50,7 +53,7 @@ src/
 │   └── globals.css          # Colours, fonts, spacing
 ├── content/                 # All texts: en.ts, ar.ts, pages.en.ts, pages.ar.ts
 ├── components/              # Story, FirstLook, Rising, Waitlist, Questions, ...
-├── three/                   # model.ts (hotel), tower.ts (tower), plan.ts (rooms)
+├── three/                   # model.ts (hotel), line.ts (four stations), tower.ts (tower), plan.ts (rooms)
 └── lib/                     # brand.ts (address, email, form), scroll.ts, seo.ts, waitlist.ts
 google-apps-script/Code.gs   # Sheet handler: sign-ups, survey, dashboard, outreach log
 public/                      # Fonts, first look, share images
