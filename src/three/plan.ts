@@ -51,12 +51,12 @@ export function buildWalls(): Wall[] {
   return walls;
 }
 
-/** One guest-room wardrobe in millimetres: box and the direction it moves when taken apart. */
-export const WARDROBE: { box: [x: number, y: number, z: number, w: number, h: number, d: number]; out: [number, number, number]; tone: "side" | "shelf" | "door" | "back" | "base" }[] = [
-  { box: [0, 0, 594, 1200, 2220, 6], out: [0, 0, 1.1], tone: "back" },
-  { box: [0, 0, 18, 18, 2220, 576], out: [-1, 0, 0], tone: "side" }, { box: [1182, 0, 18, 18, 2220, 576], out: [1, 0, 0], tone: "side" },
-  { box: [18, 80, 18, 1164, 18, 576], out: [0, -0.35, 0], tone: "shelf" }, { box: [18, 2202, 18, 1164, 18, 576], out: [0, 0.75, 0], tone: "shelf" },
-  { box: [18, 0, 60, 1164, 80, 18], out: [0, -0.55, -0.4], tone: "base" },
-  { box: [18, 620, 38, 1164, 18, 556], out: [0, -0.1, 0], tone: "shelf" }, { box: [18, 1140, 38, 1164, 18, 556], out: [0, 0.12, 0], tone: "shelf" }, { box: [18, 1660, 38, 1164, 18, 556], out: [0, 0.38, 0], tone: "shelf" },
-  { box: [0, 82, 0, 598, 2136, 18], out: [-0.55, 0, -1.25], tone: "door" }, { box: [602, 82, 0, 598, 2136, 18], out: [0.55, 0, -1.25], tone: "door" },
+/** One guest-room wardrobe in millimetres: the boxes it is made of. */
+export const WARDROBE: { box: [x: number, y: number, z: number, w: number, h: number, d: number]; tone: "side" | "shelf" | "door" | "back" | "base" }[] = [
+  { box: [0, 0, 594, 1200, 2220, 6], tone: "back" },
+  { box: [0, 0, 18, 18, 2220, 576], tone: "side" }, { box: [1182, 0, 18, 18, 2220, 576], tone: "side" },
+  { box: [18, 80, 18, 1164, 18, 576], tone: "shelf" }, { box: [18, 2202, 18, 1164, 18, 576], tone: "shelf" },
+  { box: [18, 0, 60, 1164, 80, 18], tone: "base" },
+  { box: [18, 620, 38, 1164, 18, 556], tone: "shelf" }, { box: [18, 1140, 38, 1164, 18, 556], tone: "shelf" }, { box: [18, 1660, 38, 1164, 18, 556], tone: "shelf" },
+  { box: [0, 82, 0, 598, 2136, 18], tone: "door" }, { box: [602, 82, 0, 598, 2136, 18], tone: "door" },
 ];

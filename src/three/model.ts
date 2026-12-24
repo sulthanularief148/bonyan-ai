@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { buildWalls, NEW_EXIT, PLAN, ROOMS, WARDROBE, type RoomId } from "./plan";
 
-const C = { wall: 0xf8f2e6, slab: 0xd3c8b2, room: 0xe2d9c6, wet: 0xcfdadd, core: 0xcdbf9f, gold: 0xc9a56c, carrara: 0xd3d6da, saudi: 0xecd8b0, red: 0xd2402f, amber: 0xe0a63a, green: 0x2f9d74, oak: 0xc89c66, oakDark: 0xa97b4a, navy: 0x1b2c47 };
+const C = { wall: 0xf8f2e6, slab: 0xd3c8b2, room: 0xe2d9c6, wet: 0xcfdadd, core: 0xcdbf9f, gold: 0xc9a56c, stone: 0xd3d6da, red: 0xd2402f, amber: 0xe0a63a, green: 0x2f9d74, oak: 0xc89c66, oakDark: 0xa97b4a, navy: 0x1b2c47 };
 const WALL_H = 3.1;
 const wx = (x: number) => x - PLAN.w / 2;
 const wz = (y: number) => y - PLAN.d / 2;
@@ -9,26 +9,23 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
 const between = (v: number, a: number, b: number) => ease((v - a) / (b - a));
 
-export type Anchor = "exit" | "ramp" | "wc" | "lobby" | "wardrobe" | "delivery";
+export type Anchor = "exit" | "ramp" | "wc" | "delivery";
 export interface Frame { p: number; anchors: Record<Anchor, { x: number; y: number }>; scanned: number }
 export interface ModelOptions { rtl: boolean; still: boolean; onFrame: (frame: Frame) => void }
 
 /**
  * Story position p:
- *   0 the whole hotel   1 code check   2 price   3 factory   4 payment
- * Between whole numbers the camera travels; the action of a chapter happens around p + 0.25 to p + 0.6.
+ *   0 the whole hotel   1 findings on the plan   1.3 to 1.6 findings are fixed   2 the delivery is proven
  */
 const SHOTS: { p: number; eye: [number, number, number]; look: [number, number, number] }[] = [
   { p: 0, eye: [46, 33, 65], look: [0, 9.4, 0] },
   { p: 0.35, eye: [46, 33, 65], look: [0, 9.4, 0] },
   { p: 1, eye: [-5, 60, 33], look: [0, 0, 0.5] },
-  { p: 1.6, eye: [-5, 60, 33], look: [0, 0, 0.5] },
-  { p: 2, eye: [15, 29, 47], look: [3, 0, 3.5] },
-  { p: 2.6, eye: [19, 29, 45], look: [3, 0, 3.5] },
-  { p: 3, eye: [13, 25, 40], look: [0, 17, 4] },
-  { p: 3.6, eye: [-12, 25, 40], look: [0, 17, 4] },
-  { p: 4, eye: [16, 17, 56], look: [0.5, 1.4, 9] },
-  { p: 5, eye: [16, 17, 56], look: [0.5, 1.4, 9] },
+  { p: 1.12, eye: [-5, 60, 33], look: [0, 0, 0.5] },
+  { p: 1.32, eye: [-22, 33, 37], look: [-7, 0, -2] },
+  { p: 1.66, eye: [-30, 30, 32], look: [-7, 0, -2] },
+  { p: 2, eye: [16, 17, 56], look: [0.5, 1.4, 9] },
+  { p: 3, eye: [7, 16, 57], look: [0.5, 1.4, 9] },
 ];
 
 export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
@@ -78,7 +75,7 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
 
   // Floors
   box(scene, mat(C.slab), wx(-0.9), -0.6, wz(-0.9), PLAN.w + 1.8, 0.55, PLAN.d + 1.8);
-  const lobbyMat = mat(C.carrara, { roughness: 0.42 });
+  const lobbyMat = mat(C.stone, { roughness: 0.42 });
   const floors: Partial<Record<RoomId, THREE.Material>> = { lobby: lobbyMat, reception: lobbyMat, wc: mat(C.wet), "stair-a": mat(C.core), "stair-b": mat(C.core), lifts: mat(C.core) };
   const roomMat = mat(C.room);
   for (const r of ROOMS) box(scene, floors[r.id] ?? roomMat, wx(r.x), -0.05, wz(r.y), r.w, 0.06, r.h, false);
@@ -146,17 +143,8 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
   });
   const green = new THREE.Color(C.green);
 
-  // Wardrobes: one large to take apart, eight small ones for the delivery.
+  // Eight units arrive on site.
   const tones = { side: mat(C.oakDark, { roughness: 0.6 }), shelf: mat(0xe0c08f, { roughness: 0.6 }), door: mat(C.oak, { roughness: 0.55 }), back: mat(0xe9dfcb), base: mat(C.navy) };
-  const big = new THREE.Group();
-  const S = 0.0042;
-  const bigParts = WARDROBE.map((part) => {
-    const [x, y, z, w, h, d] = part.box;
-    const mesh = box(big, tones[part.tone], (x - 600) * S, y * S, (300 - z - d) * S, w * S, h * S, d * S);
-    return { mesh, home: mesh.position.clone(), out: new THREE.Vector3(part.out[0], part.out[1], -part.out[2]) };
-  });
-  big.position.set(0, 13, 4);
-  scene.add(big);
   const lamps: { m: THREE.MeshStandardMaterial }[] = [];
   const delivery = new THREE.Group();
   const lampGeo = new THREE.SphereGeometry(0.26, 16, 12); trash.push(lampGeo);
@@ -171,9 +159,8 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
 
   const anchorPoints: Record<Anchor, THREE.Vector3> = {
     exit: new THREE.Vector3(wx(12.1), 5.2, wz(1.4)), ramp: new THREE.Vector3(wx(2.5), 5.2, wz(14.4)), wc: new THREE.Vector3(wx(7.5), 5.2, wz(14.2)),
-    lobby: new THREE.Vector3(wx(27), 0, wz(17)), wardrobe: new THREE.Vector3(0, 13 + 2220 * S, 4), delivery: new THREE.Vector3(-10.2, 3.9, 17),
+    delivery: new THREE.Vector3(-10.2, 3.9, 17),
   };
-  const carrara = new THREE.Color(C.carrara); const saudi = new THREE.Color(C.saudi);
 
   let [width, height, wide] = [1, 1, false];
   let [target, p, intro] = [0, 0, options.still ? 1 : 0];
@@ -188,10 +175,11 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
     eye.fromArray(a.eye).lerp(v.fromArray(b.eye), k);
     look.fromArray(a.look).lerp(v.fromArray(b.look), k);
     // Narrow screens stand further back so the whole model stays in view.
-    const near = between(p, 2.7, 3) * (1 - between(p, 3.65, 3.95));
-    const back = wide ? THREE.MathUtils.lerp(clamp(2.06 / (width / height), 1.05, 1.75), clamp(1.7 / (width / height), 1.02, 1.5), near) : THREE.MathUtils.lerp(clamp(2.02 - (width / height) * 0.62, 1, 1.9), 1.05, near);
-    // The price and payment views are lower and longer, so on wide screens they need more room beside the text.
-    const long = wide ? 1 + 0.24 * between(p, 1.7, 2) * (1 - between(p, 2.7, 3)) + 0.16 * between(p, 3.7, 4) : 1;
+    const back = wide ? clamp(2.06 / (width / height), 1.05, 1.75) : clamp(2.02 - (width / height) * 0.62, 1, 1.9);
+    // Two views need more room beside the text on wide screens: the delivery, and in Arabic the corner view.
+    const corner = options.rtl && wide ? between(p, 1.12, 1.32) * (1 - between(p, 1.68, 1.95)) : 0;
+    const long = wide ? 1 + 0.16 * between(p, 1.75, 2) + 0.2 * corner : 1;
+    eye.x += 11 * corner; look.x += 11 * corner;
     camera.position.copy(eye).sub(look).multiplyScalar(back * long).add(look);
     if (intro < 1) camera.position.applyAxisAngle(THREE.Object3D.DEFAULT_UP, (1 - ease(intro)) * 0.5);
     camera.lookAt(look);
@@ -202,26 +190,19 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
     towerMat.opacity = 0.55 * (1 - between(p, 0.3, 0.7));
     tower.visible = towerMat.opacity > 0.01;
 
-    const show = between(p, 0.75, 1) * (1 - between(p, 1.75, 1.95));
+    const show = between(p, 0.75, 1) * (1 - between(p, 1.7, 1.86));
     pins.forEach((pin, n) => {
-      const done = between(p, 1.22 + n * 0.12, 1.32 + n * 0.12);
+      const done = between(p, 1.36 + n * 0.08, 1.42 + n * 0.08);
       pin.g.visible = show > 0.01; pin.g.scale.setScalar(show);
       pin.m.color.copy(pin.from).lerp(green, done); pin.m.emissive.copy(pin.m.color);
     });
-    const exit = between(p, 1.2, 1.34);
+    const exit = between(p, 1.32, 1.44);
     exitWall.scale.y = Math.max(0.001, WALL_H * (1 - exit)); exitWall.position.y = (WALL_H * (1 - exit)) / 2; exitWall.visible = exit < 0.99;
     exitDoor.visible = exit > 0.02; exitDoor.scale.y = Math.max(0.01, exit); exitDoor.rotation.y = exit * 1.1;
 
-    lobbyMat.color.copy(carrara).lerp(saudi, between(p, 2.2, 2.42));
-
-    const rise = between(p, 2.62, 2.98) * (1 - between(p, 3.72, 3.98));
-    big.visible = rise > 0.01; big.scale.setScalar(Math.max(0.001, rise));
-    const apart = between(p, 3.02, 3.4);
-    for (const part of bigParts) part.mesh.position.copy(part.home).addScaledVector(part.out, apart * 2.3);
-
-    const arrive = between(p, 3.7, 4.02);
+    const arrive = between(p, 1.74, 2.02);
     delivery.visible = arrive > 0.01; delivery.position.z = (1 - arrive) * 14; delivery.scale.setScalar(Math.max(0.001, arrive));
-    const scanned = Math.round(between(p, 4.1, 4.62) * 8);
+    const scanned = Math.round(between(p, 2.1, 2.62) * 8);
     lamps.forEach(({ m }, n) => { m.color.set(n < scanned ? C.green : C.gold); m.emissive.copy(m.color); m.emissiveIntensity = n < scanned ? 0.7 : 0.25; });
 
     renderer.render(scene, camera);
@@ -256,7 +237,7 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
       camera.updateProjectionMatrix();
       wake();
     },
-    seek(value: number) { target = clamp(value, 0, 5); wake(); },
+    seek(value: number) { target = clamp(value, 0, 3); wake(); },
     setVisible(value: boolean) { visible = value; if (value) wake(); },
     dispose() { dead = true; cancelAnimationFrame(raf); trash.forEach((x) => x.dispose()); },
   };
