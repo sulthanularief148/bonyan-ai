@@ -1,32 +1,20 @@
-import "./globals.css";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BonatechLogo } from "@/components/BonatechLogo";
-import { BRAND } from "@/lib/brand";
+import "./globals.css";
 
-export const metadata: Metadata = {
-  title: `Page not found · ${BRAND.name}`,
-  robots: { index: false },
-  icons: { icon: "/img/favicon.svg", apple: "/img/apple-touch-icon.png" },
-};
+export const metadata: Metadata = { title: "Page not found | Bonatech AI", robots: { index: false } };
 
-export default function GlobalNotFound() {
+export default function NotFound() {
   return (
     <html lang="en" dir="ltr">
       <body>
-        <div className="ivory-bg" aria-hidden="true" />
-        <main className="relative z-10 grid min-h-dvh place-items-center px-5 py-16 text-center">
-          <div className="flex flex-col items-center gap-6">
-            <BonatechLogo height={46} />
-            <p className="kicker mt-6 justify-center">Error 404</p>
-            <h1 className="h-display text-[clamp(32px,6vw,60px)] leading-[1.05]">This page isn&apos;t on the plan</h1>
-            <p className="max-w-[440px] text-[16px] leading-relaxed text-text2">
-              The link may be old or mistyped. Head back to the homepage to see what {BRAND.name} does.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/" prefetch={false} className="btn btn-navy">Back to homepage</Link>
-              <Link href="/ar" prefetch={false} lang="ar" className="btn btn-ghost font-ar">الصفحة العربية</Link>
-            </div>
+        <main className="on-navy grid min-h-dvh place-items-center bg-navy px-5 text-center text-ivory">
+          <div>
+            <div className="flex justify-center"><BonatechLogo tone="dark" height={42} /></div>
+            <h1 className="mt-10 text-4xl">This page is not on the plan</h1>
+            <p className="mt-3 text-mist">The link may be old or mistyped.</p>
+            <p lang="ar" dir="rtl" className="mt-1 text-mist">قد يكون الرابط قديماً أو غير صحيح.</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3"><a href="/" className="btn btn-gold">Go to the home page</a><a href="/ar" lang="ar" className="btn btn-line">الصفحة الرئيسية</a></div>
           </div>
         </main>
       </body>

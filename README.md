@@ -18,24 +18,25 @@ The site is a **fully static Next.js export** with two first-class language vers
 
 ## Key features
 
-- **Two native language versions**: separate English and Arabic route groups (`(en)` and `(ar)`), Arabic-specific components, RTL layout and self-hosted Arabic and Latin web fonts.
-- **Conversion-focused landing page**: hero with an animated "AI audit" visual, trust strip, animated stats counters, problem / solution sections, a scroll-driven "How it works" story with product screens, audience cards, FAQ and a mobile sticky call-to-action.
-- **Product demo**: embedded teaser video with an English / Arabic switch.
-- **Two-step waitlist form**: name, email and role, then company, city, optional WhatsApp number and consent, followed by an optional survey. Includes inline validation and a honeypot field against bots.
-- **Google Sheets backend** (`google-apps-script/Code.gs`): saves sign-ups and survey answers to separate tabs, normalises Arabic answers to English so both pages report together, and adds a one-click **Dashboard** (sign-ups by role, city, channel and day, survey results) plus an **Outreach log** tab.
-- **SEO ready**: per-language metadata, Open Graph and Twitter cards with dedicated preview images, `hreflang` alternates, JSON-LD `SoftwareApplication` structured data, generated `sitemap.xml`, `robots.txt` and web manifest.
-- **Lightweight animation**: scroll reveals and counters built on CSS and `IntersectionObserver`, with no heavy animation runtime on the page.
-- **Single brand config**: name, URL and colours live in `src/lib/brand.ts`.
+- **3D story**: one hotel model, drawn live with three.js, that changes as the visitor scrolls: code check, floor price, factory parts and payment. It draws only when something moves, loads after the text, respects reduced motion and falls back to a picture when 3D is not available.
+- **Real product screens** from the working prototype, with a slider that compares English and Arabic.
+- **26 pages, 13 in each language**: home, 4 product pages, a guide index, 5 guides with official sources, privacy and terms.
+- **Honest claims**: the site says what works, what is being built and what is needed before launch. Prices and companies in the screens are samples.
+- **Two-step waitlist form** plus an optional survey. It shows success only after the Google Sheet confirms, keeps one ID on retry, and has a hidden field against bots.
+- **Google Sheets backend** (`google-apps-script/Code.gs`): sign-ups, survey, a one-click Dashboard and an Outreach log.
+- **SEO**: own title and description on every page, canonical and `hreflang` links, sitemap, share images, and structured data (Organization, WebSite, Article, FAQ, Breadcrumb).
+- **One set of components, texts per language**: a new page or language needs only a content file.
 
 ## Tech stack
 
 | Layer | Technology |
 | --- | --- |
 | Framework | Next.js 16 (App Router, `output: "export"` static build) |
-| UI | React 19, Tailwind CSS 4 (Turbopack loader) |
+| UI | React 19, Tailwind CSS 4 (Turbopack loader), lucide-react icons |
+| 3D | three.js, loaded after the page |
 | Language | TypeScript 5 |
 | Forms backend | Google Apps Script web app writing to Google Sheets |
-| Assets | Self-hosted WOFF2 fonts, WebP product screens, MP4 teasers |
+| Assets | Self-hosted WOFF2 fonts, WebP product screens |
 | Tooling | ESLint 9 (`eslint-config-next`) |
 
 ## Project structure
@@ -43,16 +44,17 @@ The site is a **fully static Next.js export** with two first-class language vers
 ```
 src/
 ├── app/
-│   ├── (en)/                # English root layout and page  →  /
-│   ├── (ar)/ar/             # Arabic root layout and page   →  /ar
-│   ├── global-not-found.tsx # Shared 404 for both root layouts
+│   ├── (en)/                # English layout, home and [...slug] pages  →  /
+│   ├── (ar)/ar/             # Arabic layout, home and [...slug] pages   →  /ar
+│   ├── global-not-found.tsx # Shared 404
 │   ├── sitemap.ts · robots.ts · manifest.ts
-│   └── globals.css          # Colours, fonts and animation utilities
-├── components/              # English sections (Hero, HowItWorks, Waitlist, FAQ, ...)
-│   └── ar/                  # Arabic versions of each section
-└── lib/brand.ts             # Brand name, URL, colours and waitlist endpoint
+│   └── globals.css          # Colours, fonts, spacing
+├── content/                 # All texts: en.ts, ar.ts, pages.en.ts, pages.ar.ts
+├── components/              # Header, Story, Compare, Waitlist, Article, Footer, ...
+├── three/                   # The 3D hotel: plan.ts (rooms), model.ts (drawing and camera)
+└── lib/                     # brand.ts (address, email, form), seo.ts, waitlist.ts
 google-apps-script/Code.gs   # Sheet handler: sign-ups, survey, dashboard, outreach log
-public/                      # Fonts, images, Open Graph images and teaser videos
+public/                      # Fonts, product screens, share images
 SETUP.md                     # Step-by-step setup and publishing guide
 ```
 
@@ -79,6 +81,8 @@ Open http://localhost:3000 for English and http://localhost:3000/ar for Arabic.
 | Variable | Required | Description |
 | --- | --- | --- |
 | `NEXT_PUBLIC_WAITLIST_URL` | Optional | Google Apps Script web-app URL that receives sign-ups. If unset, the value in `src/lib/brand.ts` is used. |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Public address used in canonical links, the sitemap and share images. Set it to the final domain, for example `https://bonatechai.com`. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Contact address shown on the privacy page. |
 
 ```env
 NEXT_PUBLIC_WAITLIST_URL=https://script.google.com/macros/s/<deployment-id>/exec
@@ -108,7 +112,10 @@ Full instructions, including how to redeploy script changes, are in [`SETUP.md`]
 
 ## Before launch
 
-The headline numbers in `Stats.tsx` / `StatsAr.tsx` are placeholders and the product screens are prototypes with sample data; replace them with real figures and screenshots before a public launch.
+1. The Apps Script web app must be open to **Anyone**. Check it in a private window (see `SETUP.md`).
+2. Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL`.
+3. Have a native Arabic speaker read the Arabic pages, and a Saudi lawyer read privacy and terms.
+4. Check the guides again when a law changes. `CHECKED_ON` in `src/content/index.ts` is the date shown to readers.
 
 ---
 
