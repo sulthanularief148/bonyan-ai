@@ -8,7 +8,7 @@ export type StationId = "scan" | "price" | "parts" | "pay";
 export interface Site {
   locale: Locale;
   meta: { title: string; description: string };
-  ui: { skip: string; other: string; join: string; joinShort: string; home: string; updated: string; menu: string };
+  ui: { skip: string; other: string; join: string; joinShort: string; home: string; updated: string; menu: string; close: string };
   nav: { how: string; look: string; who: string; faq: string };
   hero: { lines: [string, string, string]; soon: string; text: string; model: string; email: string; badEmail: string; points: [string, string, string] };
   /** The three points the client wants to show. Each one stays at one line. */

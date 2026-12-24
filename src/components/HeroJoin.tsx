@@ -15,7 +15,7 @@ export function HeroJoin({ locale }: { locale: Locale }) {
     document.getElementById("waitlist")?.scrollIntoView();
   };
   return (
-    <form noValidate onSubmit={go} action="#waitlist" className="mt-5 short:mt-4 max-w-[31rem] lg:mt-9">
+    <form noValidate onSubmit={go} action="#waitlist" className="mt-4 max-w-[31rem] lg:mt-9">
       <div className="flex gap-2">
         <label className="min-w-0 flex-1"><span className="sr-only">{hero.email}</span>
           <input type="email" autoComplete="email" dir={email ? "ltr" : undefined} placeholder={hero.email} value={email} onChange={(e) => { setEmail(e.target.value); setBad(false); }} aria-invalid={bad} aria-describedby={bad ? "hero-error" : undefined} className="field placeholder:text-slate" /></label>

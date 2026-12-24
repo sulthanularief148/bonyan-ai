@@ -6,7 +6,7 @@ export const en: Site = {
     title: "Bonatech AI | Coming Soon to Saudi Construction",
     description: "Check drawings against the Saudi Building Code (SBC), price the BOQ against the Saudi market and pay when work is proven. Join the free waitlist.",
   },
-  ui: { skip: "Skip to content", other: "العربية", join: "Join the waitlist", joinShort: "Join", home: "Home", updated: "Updated {date}", menu: "On this page" },
+  ui: { skip: "Skip to content", other: "العربية", join: "Join the waitlist", joinShort: "Join", home: "Home", updated: "Updated {date}", menu: "Menu", close: "Close menu" },
   nav: { how: "How it works", look: "First look", who: "Who it is for", faq: "Questions" },
   hero: {
     lines: ["Build to code.", "Price to market.", "Pay on proof."], soon: "Coming soon to Saudi Arabia",

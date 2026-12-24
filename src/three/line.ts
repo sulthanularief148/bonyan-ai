@@ -311,7 +311,7 @@ export function createLine(canvas: HTMLCanvasElement, options: { rtl: boolean; o
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.02; renderer.localClippingEnabled = true;
   const k = kit(); const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(30, 1, 1, 200);
   scene.add(new THREE.HemisphereLight(0xfffaf0, 0xd6cab0, 1.95));
-  const sun = new THREE.DirectionalLight(0xfff3e0, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; sun.shadow.radius = 4;
+  const sun = new THREE.DirectionalLight(0xfff3e0, 2.3); sun.castShadow = true; sun.shadow.mapSize.setScalar(window.innerWidth < 1024 ? 1024 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; sun.shadow.radius = 4;
   Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 5, far: 70 }); scene.add(sun, sun.target);
   const shade = k.keep(new THREE.ShadowMaterial({ opacity: 0.2, color: 0x3a2d14 })); const ground = new THREE.Mesh(k.keep(new THREE.PlaneGeometry(600, 120)), shade); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.62; ground.receiveShadow = true; scene.add(ground);
   const way = options.rtl ? -1 : 1; const slab = k.keep(new RoundedBoxGeometry(19, 0.6, 13.4, 4, 0.22)); const plinth = k.mat(C.navy, { roughness: 0.6 }); const gold = k.mat(C.gold, { metalness: 0.1, roughness: 0.5 });

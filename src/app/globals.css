@@ -11,7 +11,9 @@
 @custom-variant pin (@media (prefers-reduced-motion: no-preference) and (min-height: 600px));
 
 /* Small phones: less text size, so the text stays below the 3D model. */
-@custom-variant short (@media (max-height: 700px) and (max-width: 1023px));
+@custom-variant short (@media (max-height: 760px) and (max-width: 1023px));
+/* Phones and tablets held upright: the 3D stage is on top and the text passes below it, never over it. */
+@custom-variant stack (@media (max-width: 1023px) and (min-height: 500px));
 
 @theme {
   --color-ivory: #faf8f3;
@@ -61,6 +63,13 @@
 
 /* The story: one pinned model, four moments. Section heights match the timing in Story.tsx. */
 .story-chapter { min-height: 180vh; min-height: 180svh; }
+@media (max-width: 1023px) and (min-height: 500px) { .story-chapter { min-height: 90vh; min-height: 90svh; } }
+/* The height of the 3D stage on phones and tablets. */
+.staged { --stage: 44vh; --stage: 44svh; }
+@media (max-height: 760px), (max-width: 639px) { .staged { --stage: 40vh; --stage: 40svh; } }
+@media (max-height: 600px) { .staged { --stage: 34vh; --stage: 34svh; } }
+.menu:not([hidden]) { animation: menu 0.22s ease-out; }
+@keyframes menu { from { opacity: 0; translate: 0 -0.75rem; } }
 .story-stage { height: 100vh; height: 100svh; }
 .compare-range { appearance: none; background: transparent; cursor: ew-resize; }
 .compare-range::-webkit-slider-thumb { appearance: none; width: 3rem; height: 100%; background: transparent; }

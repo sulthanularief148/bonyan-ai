@@ -53,7 +53,7 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
   const sun = new THREE.DirectionalLight(0xfff5e6, 2.55);
   sun.position.set(-20, 42, 36);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.setScalar(window.innerWidth < 1024 ? 1024 : 2048);
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; sun.shadow.radius = 4;
   Object.assign(sun.shadow.camera, { left: -36, right: 36, top: 34, bottom: -34, near: 5, far: 120 });
   scene.add(sun);

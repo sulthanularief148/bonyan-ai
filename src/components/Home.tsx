@@ -23,7 +23,7 @@ export function Home({ locale }: { locale: Locale }) {
         <Who locale={locale} />
         <Rising locale={locale} />
         <Waitlist locale={locale} />
-        <section id="faq" className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:py-32"><div><h2 className="text-4xl lg:text-5xl">{faq.title}</h2><p className="mt-4 max-w-sm text-slate">{faq.more}</p></div><Questions items={faq.items} /></section>
+        <section id="faq" className="wrap grid gap-6 py-14 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:py-32"><div><h2 className="text-[2.125rem] lg:text-5xl">{faq.title}</h2><p className="mt-4 max-w-sm text-slate">{faq.more}</p></div><Questions items={faq.items} /></section>
       </main>
       <Footer locale={locale} cta />
     </>

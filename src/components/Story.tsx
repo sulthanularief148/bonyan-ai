@@ -57,8 +57,12 @@ export function Story({ locale }: { locale: Locale }) {
         const resize = () => { const b = stage.current!; model!.resize(b.clientWidth, b.clientHeight, window.innerWidth >= 1024); };
         const scroll = () => {
           const chapter = section.current!.querySelector<HTMLElement>(".story-chapter");
-          const unit = (chapter?.offsetHeight ?? window.innerHeight * 1.8) / 1.8;
-          const p = storyAt(Math.max(0, -section.current!.getBoundingClientRect().top / unit));
+          // Each chapter rests for a while, then the next text travels in over its own height. TIMING counts 0.8 for the rest and 1 for the travel, on every screen size.
+          const all = chapter?.offsetHeight ?? window.innerHeight * 1.8;
+          const travel = (chapter?.firstElementChild as HTMLElement | null)?.offsetHeight ?? window.innerHeight;
+          const gone = Math.max(0, -section.current!.getBoundingClientRect().top) - travel;
+          const done = Math.floor(gone / all); const left = gone - done * all; const rest = Math.max(1, all - travel);
+          const p = storyAt(gone < 0 ? 1 + gone / travel : 1 + done * 1.8 + (left < rest ? (left / rest) * 0.8 : 0.8 + (left - rest) / travel));
           model!.seek(still ? [0, 1, 1.66, 2.8].findLast((x) => p >= x - 0.25)! : p);
         };
         const sizes = new ResizeObserver(() => { resize(); scroll(); });
@@ -82,9 +86,9 @@ export function Story({ locale }: { locale: Locale }) {
   );
 
   return (
-    <section ref={section} id="top" className="on-navy relative -mt-16 bg-navy text-ivory xl:-mt-[4.5rem]">
-      <div className="story-stage pointer-events-none sticky top-0">
-        <div ref={stage} aria-hidden className="absolute inset-x-0 top-16 h-[44%] overflow-hidden short:h-[40%] lg:top-0 lg:h-full">
+    <section ref={section} id="top" className="staged on-navy relative -mt-16 bg-navy text-ivory xl:-mt-[4.5rem]">
+      <div className="story-stage pointer-events-none sticky top-0 stack:z-10">
+        <div ref={stage} aria-hidden className="absolute inset-x-0 top-16 h-(--stage) overflow-hidden stack:bg-navy lg:top-0 lg:h-full">
           <canvas ref={canvas} className={`block size-full transition-opacity duration-500 ${state === "ready" ? "opacity-100" : "opacity-0"}`} />
           {state === "failed" && <img src={`/model/hotel-${locale}.webp`} alt="" className="absolute inset-0 size-full object-cover" />}
           <div className="absolute inset-y-0 start-0 hidden w-[48%] bg-gradient-to-r from-navy from-50% via-navy/70 via-75% to-transparent lg:block rtl:bg-gradient-to-l" />
@@ -93,17 +97,17 @@ export function Story({ locale }: { locale: Locale }) {
             {tag("exit", labels.exit[0], facts.exit ? labels.exit[2] : labels.exit[1], facts.exit)}
             {tag("ramp", labels.ramp[0], facts.ramp ? labels.ramp[2] : labels.ramp[1], facts.ramp, "hidden lg:block")}
             {tag("wc", labels.wc[0], facts.wc ? labels.wc[2] : labels.wc[1], facts.wc, "hidden lg:block")}
-            {tag("delivery", `${facts.scanned} / 8`, facts.scanned === 8 ? labels.delivery[1] : labels.delivery[0], facts.scanned === 8)}
+            {tag("delivery", `\u2066${facts.scanned} / 8\u2069`, facts.scanned === 8 ? labels.delivery[1] : labels.delivery[0], facts.scanned === 8)}
           </div>
         </div>
       </div>
       <p className="sr-only">{hero.model}</p>
 
       <div className="story-stage relative -mt-[100vh] supports-[height:1svh]:-mt-[100svh]">
-        <div className="wrap wrap-wide flex h-full flex-col justify-end pb-8 short:pb-4 lg:justify-center lg:pb-0 lg:pt-20">
+        <div className="wrap wrap-wide flex h-full flex-col justify-end pb-6 short:pb-4 lg:justify-center lg:pb-0 lg:pt-20">
           <div className="max-w-[36rem]">
             <h1 className="text-[2.125rem] leading-[1.12] sm:text-5xl short:!text-[1.75rem] lg:text-[clamp(3rem,4.4vw,4.5rem)] lg:leading-[1.06] rtl:!leading-[1.3]">{hero.lines.map((line) => <span key={line} className="block sm:whitespace-nowrap">{line}</span>)}</h1>
-            <p className="mt-4 max-w-[31rem] text-mist short:mt-2.5 short:text-[0.9375rem] short:leading-snug lg:mt-7 lg:max-w-[23.5rem] lg:text-lg xl:max-w-[31rem] xl:text-xl"><strong className="block font-semibold text-gold-bright">{hero.soon}</strong>{hero.text}</p>
+            <p className="mt-4 max-w-[31rem] text-[0.9375rem] leading-snug text-mist short:mt-2.5 sm:text-base lg:mt-7 lg:max-w-[23.5rem] lg:text-lg xl:max-w-[31rem] xl:text-xl"><strong className="block font-semibold text-gold-bright">{hero.soon}</strong>{hero.text}</p>
             <HeroJoin locale={locale} />
           </div>
         </div>
@@ -111,8 +115,8 @@ export function Story({ locale }: { locale: Locale }) {
 
       {story.map((chapter) => (
         <div key={chapter.id} id={chapter.id} className="story-chapter relative scroll-mt-0">
-          <div className="story-stage sticky top-0">
-            <div className="wrap wrap-wide flex h-full flex-col justify-end pb-6 lg:justify-center lg:pb-0 lg:pt-16">
+          <div className="story-stage sticky top-0 stack:!top-[calc(4rem+var(--stage))] stack:!h-[calc(100svh-4rem-var(--stage))]">
+            <div className="wrap wrap-wide flex h-full flex-col justify-end pb-6 stack:justify-center stack:pb-0 lg:justify-center lg:pb-0 lg:pt-16">
               <article className="max-w-[31rem] lg:max-w-[23.5rem] xl:max-w-[31rem]">
                 <h2 className="text-[2.5rem] leading-[1.08] sm:text-6xl lg:text-[3.25rem] xl:text-[4.25rem] rtl:!leading-[1.3]">{chapter.title}</h2>
                 <p className="mt-4 text-lg text-mist lg:mt-6 xl:text-2xl">{chapter.text}</p>

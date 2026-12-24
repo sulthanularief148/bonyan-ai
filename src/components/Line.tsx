@@ -6,7 +6,7 @@ import { useMotion } from "@/lib/scroll";
 import type { Line as Model } from "@/three/line";
 
 /** Without scripts there is no 3D, so the parts stand one below the other with their pictures. */
-const NO_SCRIPT = "#how .stage{display:none!important}#how .walk{margin-top:0!important}#how .station{min-height:0!important}#how .station>div{position:static!important;height:auto!important;display:block!important;padding-block:2.5rem!important}#how .still{display:block!important;margin-bottom:1.5rem!important}";
+const NO_SCRIPT = "#how .stage{display:none!important}#how .walk{margin-top:0!important;padding-top:0!important}#how .station{min-height:0!important}#how .station>div{position:static!important;height:auto!important;display:block!important;padding-block:2.5rem!important}#how .still{display:block!important;margin-bottom:1.5rem!important}";
 
 /**
  * How it works: the scroll walks along one gold line with four 3D stations.
@@ -27,7 +27,7 @@ export function Line({ locale }: { locale: Locale }) {
     if (!on || !root) return;
     let live = true;
     const cleanup: (() => void)[] = [];
-    const place = () => { const r = root.getBoundingClientRect(); return (-r.top / Math.max(1, r.height)) * line.stations.length; };
+    const place = () => { const r = root.getBoundingClientRect(); return -r.top / Math.max(1, root.querySelector<HTMLElement>(".station")!.offsetHeight); };
     const start = async () => {
       try {
         const { createLine } = await import("@/three/line");
@@ -65,18 +65,18 @@ export function Line({ locale }: { locale: Locale }) {
 
   const current = line.stations[now.station]!;
   return (
-    <section id="how" className="scroll-mt-0 bg-ivory-deep">
-      <div className="wrap wrap-wide pt-20 lg:pt-32">
+    <section id="how" className="staged scroll-mt-0 bg-ivory-deep">
+      <div className="wrap wrap-wide pt-14 lg:pt-32">
         <h2 className="max-w-[14ch] text-[2.75rem] leading-[1.06] sm:text-6xl lg:text-[clamp(4rem,6.4vw,6.5rem)] rtl:max-w-none rtl:!leading-[1.35]">{line.title}</h2>
-        <ol className="mt-12 grid gap-x-10 gap-y-8 border-t-2 border-gold pt-8 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        <ol className="mt-8 grid gap-x-10 gap-y-5 border-t-2 border-gold pt-6 lg:pt-8 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
           {line.steps.map((s, i) => <li key={s.title} className="flex gap-4"><span aria-hidden className="font-display text-2xl leading-tight text-gold-deep">{i + 1}</span><div><h3 className="text-xl">{s.title}</h3><p className="mt-1.5 text-slate">{s.text}</p></div></li>)}
         </ol>
-        <p className="mt-10 text-slate">{line.note}</p>
+        <p className="mt-6 text-slate lg:mt-10">{line.note}</p>
       </div>
       <noscript><style>{NO_SCRIPT}</style></noscript>
       <div ref={walk} className="relative">
-        <div aria-hidden className="stage pointer-events-none sticky top-0 hidden h-[100svh] pin:block">
-          <div ref={stage} className="absolute inset-x-0 top-16 h-[42%] overflow-hidden lg:top-0 lg:h-full">
+        <div aria-hidden className="stage pointer-events-none sticky top-0 hidden h-[100svh] stack:z-10 pin:block">
+          <div ref={stage} className="absolute inset-x-0 top-16 h-(--stage) overflow-hidden bg-ivory-deep lg:top-0 lg:h-full">
             <canvas ref={canvas} className={`block size-full transition-opacity duration-500 ${state === "ready" ? "opacity-100" : "opacity-0"}`} />
             {state === "failed" && <img src={`/model/line-${current.id}.webp`} alt="" className="absolute inset-y-0 end-0 h-full w-full object-contain lg:w-[58%]" />}
             <div className="absolute inset-y-0 start-0 hidden w-[46%] bg-gradient-to-r from-ivory-deep from-78% to-transparent lg:block rtl:bg-gradient-to-l" />
@@ -86,10 +86,10 @@ export function Line({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
-        <div className="walk relative pin:-mt-[100svh]">
+        <div className="walk relative pin:-mt-[100svh] stack:pin:pt-[calc(4rem+var(--stage))]">
           {line.stations.map((s) => (
-            <div key={s.id} id={s.id} className="station pin:min-h-[200svh]">
-              <div className="wrap wrap-wide py-10 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16 lg:pin:flex lg:pin:items-stretch lg:pin:gap-0 pin:sticky pin:top-0 pin:flex pin:h-[100svh] pin:flex-col pin:justify-end pin:pb-6 pin:pt-0 lg:pin:justify-center lg:pin:pb-0 lg:pin:pt-16">
+            <div key={s.id} id={s.id} className="station pin:min-h-[200svh] stack:pin:!min-h-[100svh]">
+              <div className="wrap wrap-wide py-10 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16 lg:pin:flex lg:pin:items-stretch lg:pin:gap-0 pin:sticky pin:top-0 pin:flex pin:h-[100svh] pin:flex-col pin:justify-center pin:pb-0 pin:pt-0 stack:pin:!top-[calc(4rem+var(--stage))] stack:pin:!h-[calc(100svh-4rem-var(--stage))] lg:pin:justify-center lg:pin:pb-0 lg:pin:pt-16">
                 <img src={`/model/line-${s.id}.webp`} alt={s.alt} width={1200} height={760} loading="lazy" className="still mb-6 h-auto w-full max-w-3xl lg:mb-0 pin:hidden" />
                 <article className="max-w-[34rem] lg:max-w-[25rem] xl:max-w-[33rem]">
                   <h3 className="text-[1.75rem] leading-[1.14] short:text-2xl sm:text-4xl lg:text-[2.5rem] xl:text-[3.25rem] rtl:!leading-[1.35]">{s.title}</h3>

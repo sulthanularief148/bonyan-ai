@@ -39,7 +39,7 @@ export function createTower(canvas: HTMLCanvasElement, options: { rtl: boolean; 
   scene.add(new THREE.HemisphereLight(0xfff4e0, 0x3a4a66, 1.35));
   const sun = new THREE.DirectionalLight(0xfff5e6, 2.4);
   sun.position.set(-26, 44, 34); sun.target.position.set(0, 12, 0);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05;
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(window.innerWidth < 1024 ? 1024 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05;
   Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 34, bottom: -26, near: 5, far: 130 });
   scene.add(sun, sun.target);
   const rim = new THREE.DirectionalLight(C.gold, 1.1);

@@ -8,8 +8,8 @@ export function Footer({ locale, cta = false }: { locale: Locale; cta?: boolean 
     <footer className="on-navy bg-navy text-mist">
       <div className="wrap wrap-wide">
         {cta && (
-          <div className="grid gap-8 border-b border-navy-soft py-20 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-16 lg:py-32">
-            <h2 className="text-[2.75rem] leading-[1.06] text-ivory sm:text-7xl lg:text-[clamp(4.5rem,7.4vw,7.5rem)] rtl:!leading-[1.3]">{footer.title}</h2>
+          <div className="grid gap-5 border-b border-navy-soft py-14 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-16 lg:py-32">
+            <h2 className="text-[2.375rem] leading-[1.06] text-ivory sm:text-7xl lg:text-[clamp(4.5rem,7.4vw,7.5rem)] rtl:!leading-[1.3]">{footer.title}</h2>
             <div><p className="max-w-md text-lg lg:text-xl">{footer.text}</p><a href="#waitlist" className="btn btn-gold mt-7">{ui.join}</a></div>
           </div>
         )}
