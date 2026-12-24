@@ -1,98 +1,23 @@
-"use client";
-
-import { useState } from "react";
+import { byKind, href, SITE, type Locale, type Page } from "@/content";
 import { BonatechLogo } from "./BonatechLogo";
-import { AnimatedSection } from "./AnimatedSection";
-import { Icon } from "./Icons";
 
-const productLinks = [
-  { label: "AI Blueprint Audit", href: "#how" },
-  { label: "Live Pricing", href: "#how" },
-  { label: "Smart Escrow", href: "#how" },
-  { label: "Design to Factory", href: "#how" },
-];
-const companyLinks = [
-  { label: "How it works", href: "#how" },
-  { label: "Who it's for", href: "#who" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Join the waitlist", href: "#waitlist" },
-];
-
-export default function Footer() {
-  const [showPrivacy, setShowPrivacy] = useState(false);
-
+export function Footer({ locale }: { locale: Locale }) {
+  const { ui, footer } = SITE[locale];
+  const group = (title: string, pages: Page[]) => (
+    <nav aria-label={title}>
+      <h2 className="font-sans text-base font-semibold tracking-normal text-ivory">{title}</h2>
+      <ul className="mt-3">{pages.map((p) => <li key={p.slug}><a href={href(locale, p.slug)} className="inline-block py-1.5 text-mist hover:text-ivory hover:underline">{p.label}</a></li>)}</ul>
+    </nav>
+  );
   return (
-    <footer className="relative">
-      {/* CTA band */}
-      <div className="mx-auto max-w-[1240px] 2xl:max-w-[1360px] px-5 md:px-8 pb-16">
-        <AnimatedSection variant="scaleIn">
-          <div className="relative overflow-hidden rounded-[20px] bg-navy px-5 py-12 text-center sm:rounded-[32px] sm:px-12 sm:py-20">
-            <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(214,174,88,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(214,174,88,.18)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_70%)]" aria-hidden="true" />
-            <div className="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(214,174,88,.45),transparent)] blur-2xl" aria-hidden="true" />
-            <div className="relative flex flex-col items-center gap-6">
-              <p className="kicker !text-[#e2c27e]">Pre-launch · Saudi Arabia</p>
-              <h2 className="font-head max-w-[640px] text-[clamp(26px,5.5vw,54px)] font-semibold leading-[1.08] tracking-tight text-[#FAF8F3]">Ready to build <span className="italic text-[#e2c27e]">smarter?</span></h2>
-              <p className="max-w-[520px] text-[15px] leading-relaxed text-[#c9cfda] sm:text-[17px]">Join the waitlist for free early access. Be among the first engineering offices and contractors to use Bonatech AI.</p>
-              <a href="#waitlist" className="btn btn-gold btn-arrow !min-h-[58px] !px-8 !text-[16.5px]">Join the waitlist <Icon name="arrow" size={18} /></a>
-            </div>
-          </div>
-        </AnimatedSection>
+    <footer className="on-navy bg-navy text-mist">
+      <div className="wrap grid gap-10 py-14 text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_0.8fr] lg:py-20">
+        <div><BonatechLogo variant={locale === "ar" ? "full-ar" : "full"} tone="dark" height={42} /><p className="mt-5 max-w-xs text-ivory">{footer.line}</p><p className="mt-2">{footer.status}</p></div>
+        {group(ui.products, byKind(locale, "product"))}
+        {group(ui.guides, byKind(locale, "guide"))}
+        {group(footer.legal, byKind(locale, "legal"))}
       </div>
-
-      <div className="border-t border-line">
-        <div className="mx-auto grid max-w-[1240px] 2xl:max-w-[1360px] gap-8 px-5 md:px-8 py-10 sm:grid-cols-2 sm:gap-10 sm:py-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="sm:col-span-2 lg:col-span-1">
-            <a href="#top" className="mb-5 flex items-center no-underline" aria-label="Bonatech AI home">
-              <BonatechLogo height={46} />
-            </a>
-            <p className="mb-5 max-w-[300px] text-[14.5px] leading-relaxed text-text2">From the first drawing to the last payment. AI-powered construction compliance and pricing for Saudi Arabia.</p>
-            <div className="flex items-center gap-3 text-[14px] text-text2">
-              <span className="inline-flex items-center gap-2"><span className="live-dot" />Pre-launch</span>
-              <span className="text-line2">·</span>
-              <span>Saudi Arabia</span>
-            </div>
-          </div>
-
-          <div>
-            <h4 className="mb-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-muted">Platform</h4>
-            <ul className="m-0 flex list-none flex-col gap-3 p-0">
-              {productLinks.map((l) => <li key={l.label}><a href={l.href} className="text-[15px] text-text2 no-underline transition-colors hover:text-gold2">{l.label}</a></li>)}
-            </ul>
-          </div>
-          <div>
-            <h4 className="mb-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-muted">Company</h4>
-            <ul className="m-0 flex list-none flex-col gap-3 p-0">
-              {companyLinks.map((l) => <li key={l.label}><a href={l.href} className="text-[15px] text-text2 no-underline transition-colors hover:text-gold2">{l.label}</a></li>)}
-            </ul>
-          </div>
-          <div>
-            <h4 className="mb-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-muted">Legal</h4>
-            <ul className="m-0 flex list-none flex-col gap-3 p-0">
-              <li><button onClick={() => setShowPrivacy(!showPrivacy)} aria-expanded={showPrivacy} className="cursor-pointer border-0 bg-transparent p-0 text-[15px] text-text2 transition-colors hover:text-gold2">Privacy Policy</button></li>
-              <li><span className="text-[15px] text-text2">Terms of Service</span></li>
-            </ul>
-            <div className={`collapsible-panel mt-4 ${showPrivacy ? "open" : ""}`}>
-              <div>
-                <div className="rounded-xl border border-line bg-white p-4">
-                  <p className="m-0 text-[13px] leading-relaxed text-text2">Details you submit are used only by Bonatech AI to contact you about early access and to improve the product. To unsubscribe or delete your details, reply to any message from us or write to us through this page.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="border-t border-line pb-24 md:pb-0">
-        <div className="mx-auto flex max-w-[1240px] 2xl:max-w-[1360px] flex-col items-center justify-between gap-3 px-5 md:px-8 py-6 sm:flex-row">
-          <p className="m-0 text-center text-[13px] text-muted sm:text-left">&copy; 2026 Bonatech AI · Saudi Arabia · Pre-launch: not yet commercially available.</p>
-          <div className="flex items-center gap-4">
-            <a href="/ar" lang="ar" className="inline-flex items-center gap-2 text-[13px] font-semibold text-muted no-underline transition-colors hover:text-gold2"><Icon name="globe" size={14} /><span className="font-ar">العربية</span></a>
-            <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="grid size-10 cursor-pointer place-items-center rounded-xl border border-line2 bg-white text-muted transition-all hover:border-gold hover:text-gold2" aria-label="Back to top">
-              <Icon name="up" size={16} stroke={2.4} />
-            </button>
-          </div>
-        </div>
-      </div>
+      <div className="wrap border-t border-ivory/15 py-6 text-sm">© 2026 {footer.rights}</div>
     </footer>
   );
 }
