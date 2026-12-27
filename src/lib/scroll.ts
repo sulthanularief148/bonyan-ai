@@ -53,3 +53,13 @@ export function useScrub(section: RefObject<HTMLElement | null>, on: boolean, dr
     return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", wake); window.removeEventListener("resize", wake); };
   }, [section, on, mode]);
 }
+
+/** Fades one text in and out: it is fully there from b to c. Moves it a little, so the change has a direction. */
+export function beat(el: HTMLElement | null, p: number, a: number, b: number, c: number, d: number) {
+  if (!el) return;
+  const [into, out] = [a === b ? Number(p >= a) : smooth(part(p, a, b)), c === d ? 0 : smooth(part(p, c, d))];
+  const seen = into * (1 - out);
+  el.style.opacity = seen.toFixed(3);
+  el.style.transform = `translateY(${((1 - into) * 36 - out * 36).toFixed(1)}px)`;
+  el.style.pointerEvents = seen > 0.6 ? "auto" : "none";
+}

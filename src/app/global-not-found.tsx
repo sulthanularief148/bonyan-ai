@@ -8,12 +8,12 @@ export default function NotFound() {
   return (
     <html lang="en" dir="ltr">
       <body>
-        <main className="on-navy grid min-h-dvh place-items-center bg-navy px-5 text-center text-ivory">
+        <main className="night grid min-h-dvh place-items-center px-5 text-center text-ink">
           <div>
             <div className="flex justify-center"><BonatechLogo tone="dark" height={42} /></div>
             <h1 className="mt-10 text-4xl">This page is not on the plan</h1>
-            <p className="mt-3 text-mist">The link may be old or mistyped.</p>
-            <p lang="ar" dir="rtl" className="mt-1 text-mist">قد يكون الرابط قديماً أو غير صحيح.</p>
+            <p className="mt-3 text-soft">The link may be old or mistyped.</p>
+            <p lang="ar" dir="rtl" className="mt-1 text-soft">قد يكون الرابط قديماً أو غير صحيح.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3"><a href="/" className="btn btn-gold">Go to the home page</a><a href="/ar" lang="ar" className="btn btn-line">الصفحة الرئيسية</a></div>
           </div>
         </main>

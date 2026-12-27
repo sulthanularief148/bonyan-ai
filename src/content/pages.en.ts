@@ -10,6 +10,8 @@ export const pagesEn: Page[] = [
       { h: "What we collect" },
       { table: { head: ["What", "Why", "Required"], rows: [["Name, work email, role, company, city", "To contact you about early access and understand who needs the product", "Yes, to join"], ["WhatsApp number", "To contact you there, if you prefer it", "No"], ["Survey answers", "To decide what to build first", "No"], ["The page, language and link that brought you here", "To know which of our messages reach people", "Collected with the form"]] } },
       "We do not ask for ID numbers, bank details or drawings on this website. We do not use advertising trackers.",
+      { h: "The assistant" },
+      "The assistant on this website answers automatically, and we do not save your questions. When a question is not covered by this website, it may be sent to an AI service that writes the answer. Please do not type private details there.",
       { h: "Our legal basis" },
       "We use your details because you agree to it when you tick the box and send the form. You can withdraw that agreement at any time, and it will not cost you anything.",
       { h: "Where it is kept" },
