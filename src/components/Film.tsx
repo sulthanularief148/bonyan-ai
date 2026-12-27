@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/content";
-import { load, onPicture, paint, shapeFor, type Shape } from "@/lib/film";
+import { paint, reelFor, shapeFor } from "@/lib/film";
 
 /** The still picture: shown before the film is loaded, without scripts, and when motion is off. */
 export function Still({ eager = false }: { eager?: boolean }) {
@@ -17,11 +17,14 @@ export function Still({ eager = false }: { eager?: boolean }) {
 export function useFilm(on: boolean) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const now = useRef(1);
-  const shape = useRef<Shape>("wide");
+  const reel = useRef<ReturnType<typeof reelFor> | null>(null);
+  const seen = useRef(false);
   const [ready, setReady] = useState(false);
   const draw = useCallback(() => {
-    const ctx = canvas.current?.getContext("2d", { alpha: false });
-    if (ctx && paint(ctx, shape.current, now.current)) setReady(true);
+    const el = canvas.current;
+    if (!el || !reel.current || !seen.current) return;
+    const ctx = el.getContext("2d", { alpha: false });
+    if (ctx && paint(ctx, reel.current, now.current)) setReady(true);
   }, []);
   useEffect(() => {
     const el = canvas.current;
@@ -29,23 +32,23 @@ export function useFilm(on: boolean) {
     const size = () => {
       const { clientWidth: w, clientHeight: h } = el;
       if (!w || !h) return;
-      const k = Math.min(window.devicePixelRatio, 1.5, 1920 / Math.max(w, h));
-      shape.current = shapeFor(w, h);
-      el.width = Math.round(w * k); el.height = Math.round(h * k);
-      load(shape.current); draw();
+      const k = Math.min(window.devicePixelRatio, 1.6, 1600 / Math.max(w, h));
+      const next = reelFor(shapeFor(w, h));
+      if (next !== reel.current) { reel.current?.listeners.delete(draw); reel.current = next; next.listeners.add(draw); next.load(); }
+      if (el.width !== Math.round(w * k) || el.height !== Math.round(h * k)) { el.width = Math.round(w * k); el.height = Math.round(h * k); }
+      draw();
     };
-    // Starts loading a little before the film comes into view.
-    const near = new IntersectionObserver(([e]) => { if (e!.isIntersecting) { near.disconnect(); size(); sizes.observe(el); } }, { rootMargin: "150% 0px" });
     const sizes = new ResizeObserver(size);
+    // Starts loading a little before the film comes into view, and draws only while it is near.
+    const near = new IntersectionObserver(([e]) => { seen.current = e!.isIntersecting; if (e!.isIntersecting) { sizes.observe(el); size(); } }, { rootMargin: "100% 0px" });
     near.observe(el);
-    const stop = onPicture(draw);
-    return () => { near.disconnect(); sizes.disconnect(); stop(); };
+    return () => { near.disconnect(); sizes.disconnect(); reel.current?.listeners.delete(draw); reel.current = null; };
   }, [on, draw]);
-  const show = useCallback((t: number) => { 
-    // At the very end the sharper still picture behind the canvas is shown.
-    if (canvas.current) canvas.current.style.visibility = t > 0.996 ? "hidden" : "visible";
+  const show = useCallback((t: number) => {
+    // At the very end the canvas gives way to the sharper still picture behind it.
+    if (canvas.current) canvas.current.style.opacity = String(Math.min(1, Math.max(0, (0.998 - t) / 0.02)));
     if (t !== now.current) { now.current = t; draw(); }
-   }, [draw]);
+  }, [draw]);
   return { canvas, show, ready };
 }
 

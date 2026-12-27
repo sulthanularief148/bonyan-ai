@@ -57,7 +57,7 @@ export function Header({ locale, slug = "" }: { locale: Locale; slug?: string })
     <header className="night sticky top-0 z-40 !bg-transparent lg:top-3">
       <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:start-3 focus:top-2 focus:z-50 focus:rounded-control focus:bg-accent focus:px-4 focus:py-3 focus:text-navy">{ui.skip}</a>
       <div className="relative lg:mx-auto lg:w-[min(100%-4rem,88rem)]">
-        <div className={`relative flex h-16 items-center gap-0.5 overflow-hidden ps-4 pe-2 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-full lg:border lg:border-white/12 lg:ps-6 lg:pe-2.5 ${open ? "bg-ground" : "bg-[#0a111d]/72 backdrop-blur-xl [[data-theme=light]_&]:bg-[#0a111d]/94"}`}>
+        <div className={`relative flex h-16 items-center gap-0.5 overflow-hidden ps-4 pe-2 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-full lg:border lg:border-white/12 lg:ps-6 lg:pe-2.5 ${open ? "bg-ground" : "bg-[#0a111d]/94 lg:bg-[#0a111d]/72 lg:backdrop-blur-xl lg:[[data-theme=light]_&]:bg-[#0a111d]/94"}`}>
           <a href={href(locale)} aria-label={ui.home} className="me-auto shrink-0 py-2 lg:me-0 lg:justify-self-start"><BonatechLogo variant={locale === "ar" ? "full-ar" : "full"} tone="dark" height={34} /></a>
           <nav aria-label={ui.menu} className="hidden lg:block">
             <ul className="flex">{links.map((id) => <li key={id}><a href={`${href(locale)}#${id}`} aria-current={here === id ? "true" : undefined} className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[0.9375rem] transition-colors xl:px-4 xl:text-base ${here === id ? "bg-white/12 text-ink" : "text-soft hover:text-ink"}`}>{nav[id]}</a></li>)}</ul>

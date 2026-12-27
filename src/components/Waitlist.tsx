@@ -25,18 +25,18 @@ export function Waitlist({ locale }: { locale: Locale }) {
   return (
     <section id="join" className="night relative">
       <noscript><style>{NO_SCRIPT}</style></noscript>
-      <div aria-hidden className="hold sticky top-0 h-[100svh] overflow-hidden">
+      <div aria-hidden className="hold sticky top-0 h-[100lvh] overflow-hidden">
         <div className="grain absolute inset-0">
-          <div className={`absolute inset-0 ${mirror(locale)}`}><Still /><canvas ref={canvas} className={`absolute inset-0 size-full ${ready && on ? "opacity-100" : "opacity-0"}`} /></div>
+          <div className={`absolute inset-0 ${mirror(locale)}`}><Still /><canvas ref={canvas} style={{ opacity: 0 }} className={`absolute inset-0 size-full ${ready && on ? "" : "invisible"}`} /></div>
           <div className="scrim absolute inset-0" />
         </div>
         {rising.lines.map((line, i) => (
-          <div key={line} ref={(el) => { words.current[i] = el; }} className="beat absolute inset-0 hidden pin:block"><div className="wrap flex h-full flex-col justify-end pb-28 lg:justify-center lg:pb-0 lg:pt-16"><p className="huge max-w-[11ch] font-display font-medium tracking-[-0.022em] rtl:max-w-[13ch] rtl:tracking-normal">{line}</p></div></div>
+          <div key={line} ref={(el) => { words.current[i] = el; }} className="beat absolute inset-x-0 top-0 hidden h-[100svh] pin:block"><div className="wrap flex h-full flex-col justify-end pb-28 lg:justify-center lg:pb-0 lg:pt-16"><p className="huge max-w-[11ch] font-display font-medium tracking-[-0.022em] rtl:max-w-[13ch] rtl:tracking-normal">{line}</p></div></div>
         ))}
       </div>
-      <div className="after relative -mt-[100svh]">
+      <div className="after relative -mt-[100lvh]">
         <p className="sr-only">{rising.lines.join(" ")}</p>
-        <div ref={run} aria-hidden className="run hidden pin:block pin:h-[300svh] lg:pin:h-[400svh]" />
+        <div ref={run} aria-hidden className="run hidden pin:block pin:h-[260svh] lg:pin:h-[400svh]" />
         <div id="waitlist" className="wrap scroll-mt-20 bg-gradient-to-b from-transparent via-[#080d17]/88 via-[9rem] to-[#080d17]/88 pb-24 pt-24 lg:flex lg:bg-none lg:min-h-[100svh] lg:scroll-mt-0 lg:flex-col lg:justify-center lg:py-28">
           <div className="lg:max-w-[36rem]">
             <h2 className="big">{t.title}</h2>
@@ -119,7 +119,7 @@ function Form({ locale }: { locale: Locale }) {
   );
 
   return (
-    <div ref={card} className="mt-7 scroll-mt-24 rounded-[1.75rem] border border-edge bg-panel/95 p-5 shadow-[0_30px_80px_rgb(0_0_0/0.45)] backdrop-blur-xl sm:p-8">
+    <div ref={card} className="mt-7 scroll-mt-24 rounded-[1.75rem] border border-edge bg-panel p-5 shadow-[0_30px_80px_rgb(0_0_0/0.45)] lg:bg-panel/95 lg:backdrop-blur-xl sm:p-8">
       {phase === 1 && (
         <form noValidate onSubmit={first} className="grid gap-5">
           {heading(1, t.about)}

@@ -261,21 +261,25 @@ def cat(ks,t):
         P=[Vector(k[c]) for k in (p0,a,b,p3)]; m1=(P[2]-P[0])*((b[0]-a[0])/max(1e-6,b[0]-p0[0])); m2=(P[3]-P[1])*((b[0]-a[0])/max(1e-6,p3[0]-a[0])); r.append(P[1]*(2*u**3-3*u*u+1)+m1*(u**3-2*u*u+u)+P[2]*(-2*u**3+3*u*u)+m2*(u**3-u*u))
     return r
 def setup(t):
-    pos,tgt=cat(KEYS,t); co.location=pos; co.rotation_euler=(tgt-pos).to_track_quat('-Z','Y').to_euler()
+    # One calm move: from above the drawing down to the street, always from the same side.
+    c=.55*t+.45*ease(t); az_,el_,di=math.radians(mix(-104,-77.905,c)),math.radians(mix(42,-11.978,c)),mix(76,117.092,c); tgt=Vector((mix(1.5,3,c),mix(-3,0,c),mix(0,30.5,c**.85)))
+    if SHAPE=='wide': di+=30*math.sin(math.pi*c); tgt.z=mix(0,30.5,c**.66)
+    pos=tgt+Vector((math.cos(az_)*math.cos(el_),math.sin(az_)*math.cos(el_),math.sin(el_)))*di
+    co.location=pos; co.rotation_euler=(tgt-pos).to_track_quat('-Z','Y').to_euler()
     if SHAPE=='wide': cam.shift_x=-.17; cam.shift_y=.0; cam.lens=30
     else: cam.shift_x=0; cam.shift_y=mix(-.10,-.13,t); cam.lens=mix(25,28,t)
     for o,b,d,kind,loc,away in E:
-        k=part(t,b,b+d); o.hide_render=k<=0
+        k=part(t,b,min(b+d*(1.7 if kind=='fly' else 1.4),.985)); o.hide_render=k<=0
         if k<=0: continue
         e=ease(k); 
         if kind=='tall': o.scale=(1,1,max(.001,e)); 
         elif kind=='grow': o.scale=(max(.001,e),)*3
-        elif kind in('drop','fly'): e=1-(1-k)**3; o.location=loc+away*(1-e)
+        elif kind in('drop','fly'): e=1-(1-k)**3; o.location=loc+away*(1-e)*(.45 if kind=='fly' else .7)
     for o,a,b in GUIDE: o.hide_render=not(a<t<b)
     GOLDS.default_value=mix(1.0,1.9,step(t,.0,.2))*(1-.4*step(t,.4,.7)); PLANS.default_value=mix(1.5,.0,step(t,.22,.55)); DRAW.hide_render=t>.55
     built=part(t,.10,.53)*N; h=max(20.,min(TOP+14,Z0+built*FH+16)); h*=step(t,.05,.13)*(1-step(t,.84,.95)); k=int(h//4)
     for i,o in enumerate(MAST): o.hide_render=i>=k; o.location.z=h-(i+1)*4 if i<k else 0
-    vis=h>6; JIB.hide_render=HOOK.hide_render=not vis; ang=math.radians(200)+math.sin(t*9)*.55; JIB.location=(CX,CY,h); JIB.rotation_euler=(0,0,ang); r_=20+8*math.sin(t*14); hx,hy=CX+math.cos(ang)*r_,CY+math.sin(ang)*r_; dl=clamp(8+6*math.sin(t*21),4,14); HOOK.location=(hx,hy,h+1.4); HOOK.scale=(1,1,dl); LOAD.hide_render=not(vis and .2<t<.8); LOAD.location=(hx,hy,h+1.4-dl); LOAD.rotation_euler=(0,0,ang*.6)
+    vis=h>6; JIB.hide_render=HOOK.hide_render=not vis; ang=math.radians(200)+math.sin(t*4)*.5; JIB.location=(CX,CY,h); JIB.rotation_euler=(0,0,ang); r_=20+6*math.sin(t*5); hx,hy=CX+math.cos(ang)*r_,CY+math.sin(ang)*r_; dl=clamp(9+4*math.sin(t*7),5,13); HOOK.location=(hx,hy,h+1.4); HOOK.scale=(1,1,dl); LOAD.hide_render=not(vis and .2<t<.8); LOAD.location=(hx,hy,h+1.4-dl); LOAD.rotation_euler=(0,0,ang*.6)
     d=step(t,.62,.98); night=mix(.62,1,1-step(t,.0,.30)) 
     SKYMIX.inputs[0].default_value=max(d,1-step(t,.05,.34)); mul.inputs[1].default_value=mix(.55,1.05,step(t,.02,.34))*mix(1,.92,d)
     sun.energy=mix(.15,3.6,step(t,.08,.40))*(1-.8*step(t,.66,.95)); el=math.radians(mix(24,3,step(t,.45,.95))); az=math.radians(mix(-150,-205,t)); dv=Vector((math.cos(az)*math.cos(el),math.sin(az)*math.cos(el),math.sin(el))); so.rotation_euler=dv.to_track_quat('Z','Y').to_euler()

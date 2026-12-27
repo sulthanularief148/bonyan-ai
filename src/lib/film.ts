@@ -3,51 +3,80 @@
  * t = 0 is the drawing, t = 1 the tower at dusk. The opening plays it backwards, the end of the page plays it forwards.
  */
 export type Shape = "wide" | "tall";
-export const FRAMES: Record<Shape, number> = { wide: 72, tall: 60 };
-export const frameUrl = (shape: Shape, i: number) => `/film/${shape}/${String(i).padStart(2, "0")}.webp`;
+export const FRAMES: Record<Shape, number> = { wide: 72, tall: 143 };
+const url = (shape: Shape, i: number) => `/film/${shape}/${String(i).padStart(3, "0")}.webp`;
 export const shapeFor = (w: number, h: number): Shape => (w / h < 0.95 ? "tall" : "wide");
 
-interface Reel { pictures: (HTMLImageElement | undefined)[]; started: boolean }
-const reels: Record<Shape, Reel> = { wide: { pictures: [], started: false }, tall: { pictures: [], started: false } };
-const listeners = new Set<() => void>();
-export const onPicture = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
+/** Pictures kept ready for drawing on each side of the current one. All others stay as small files, so a phone never holds the whole film. */
+const AHEAD = 14;
+const BEHIND = 6;
 
-/** Loads the last picture first, then a rough set, then the ones in between, six at a time. */
-export function load(shape: Shape) {
-  const reel = reels[shape];
-  if (reel.started) return;
-  reel.started = true;
-  const n = FRAMES[shape];
-  const order: number[] = [];
-  for (const step of [n - 1, 16, 8, 4, 2, 1]) for (let i = n - 1; i >= 0; i -= step) if (!order.includes(i)) order.push(i);
-  const next = () => {
-    const i = order.shift();
-    if (i === undefined) return;
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => { reel.pictures[i] = img; listeners.forEach((f) => f()); next(); };
-    img.onerror = next;
-    img.src = frameUrl(shape, i);
-  };
-  for (let k = 0; k < 6; k++) next();
+class Reel {
+  private files: (Blob | undefined)[] = [];
+  private ready = new Map<number, ImageBitmap>();
+  private busy = new Set<number>();
+  private started = false;
+  private at = -1;
+  private forward = true;
+  /** Called when a picture near the current moment becomes ready. */
+  readonly listeners = new Set<() => void>();
+  constructor(private shape: Shape) {}
+
+  /** Loads the end first, then a rough set, then the pictures in between, six at a time. */
+  load() {
+    if (this.started) return;
+    this.started = true;
+    const n = FRAMES[this.shape];
+    const order = new Set<number>();
+    for (const step of [n - 1, 16, 8, 4, 2, 1]) for (let i = n - 1; i >= 0; i -= step) order.add(i);
+    const line = [...order];
+    const next = async (): Promise<void> => {
+      const i = line.shift();
+      if (i === undefined) return;
+      try { const r = await fetch(url(this.shape, i)); if (r.ok) { this.files[i] = await r.blob(); this.prepare(); } } catch { /* a missing picture is skipped */ }
+      return next();
+    };
+    for (let k = 0; k < 6; k++) void next();
+  }
+
+  /** Decodes the pictures around the current one away from the main thread, nearest first, and lets go of the others. */
+  private prepare() {
+    if (this.at < 0) return;
+    const [back, front] = this.forward ? [BEHIND, AHEAD] : [AHEAD, BEHIND];
+    for (const [i, picture] of this.ready) if (i < this.at - back - 4 || i > this.at + front + 4) { picture.close(); this.ready.delete(i); }
+    for (let d = 0; d <= AHEAD && this.busy.size < 4; d++) for (const i of d ? [this.at + d, this.at - d] : [this.at]) {
+      if (i < this.at - back || i > this.at + front || this.ready.has(i) || this.busy.has(i) || !this.files[i]) continue;
+      this.busy.add(i);
+      createImageBitmap(this.files[i]!).then((picture) => { this.ready.set(i, picture); if (Math.abs(i - this.at) < 3) this.listeners.forEach((f) => f()); }).catch(() => {}).finally(() => { this.busy.delete(i); this.prepare(); });
+    }
+  }
+
+  /** The pictures for moment t: the nearest one, and its neighbour with a share when both are ready. */
+  look(t: number): [ImageBitmap, ImageBitmap | undefined, number] | null {
+    const exact = Math.min(1, Math.max(0, t)) * (FRAMES[this.shape] - 1);
+    const at = Math.round(exact);
+    if (at !== this.at) { this.forward = at > this.at; this.at = at; this.prepare(); }
+    const a = Math.floor(exact);
+    const [low, high] = [this.ready.get(a), this.ready.get(a + 1)];
+    if (low && high) return [low, high, exact - a];
+    let best = -1;
+    for (const i of this.ready.keys()) if (best < 0 || Math.abs(i - exact) < Math.abs(best - exact)) best = i;
+    return best < 0 ? null : [this.ready.get(best)!, undefined, 0];
+  }
 }
+const reels: Partial<Record<Shape, Reel>> = {};
+export const reelFor = (shape: Shape) => (reels[shape] ??= new Reel(shape));
 
-/** Draws moment t so that it covers the canvas. Between two pictures it blends them. Returns false while nothing is loaded. */
-export function paint(ctx: CanvasRenderingContext2D, shape: Shape, t: number): boolean {
-  const { pictures } = reels[shape];
-  const at = Math.min(1, Math.max(0, t)) * (FRAMES[shape] - 1);
-  let [a, b] = [Math.floor(at), Math.ceil(at)];
-  while (a >= 0 && !pictures[a]) a--;
-  while (b < FRAMES[shape] && !pictures[b]) b++;
-  const [low, high] = [pictures[a], pictures[b]];
-  const base = low ?? high;
-  if (!base) return false;
+/** Draws moment t so that it covers the canvas. Returns false while nothing is ready. */
+export function paint(ctx: CanvasRenderingContext2D, reel: Reel, t: number): boolean {
+  const found = reel.look(t);
+  if (!found) return false;
   const { width: W, height: H } = ctx.canvas;
-  const cover = (img: HTMLImageElement) => { const k = Math.max(W / img.naturalWidth, H / img.naturalHeight); const [w, h] = [img.naturalWidth * k, img.naturalHeight * k]; ctx.drawImage(img, (W - w) / 2, (H - h) * 0.4, w, h); };
+  const [first, second, share] = found;
+  const k = Math.max(W / first.width, H / first.height);
+  const [w, h] = [first.width * k, first.height * k];
   ctx.globalAlpha = 1;
-  cover(base);
-  if (low && high && b > a) { const mix = (at - a) / (b - a); if (mix > 0.02) { ctx.globalAlpha = mix; cover(high); ctx.globalAlpha = 1; } }
-  // Have the next pictures decoded before they are needed.
-  for (const i of [a - 1, a - 2, b + 1, b + 2]) pictures[i]?.decode?.().catch(() => {});
+  ctx.drawImage(first, (W - w) / 2, (H - h) * 0.4, w, h);
+  if (second && share > 0.04) { ctx.globalAlpha = share; ctx.drawImage(second, (W - w) / 2, (H - h) * 0.4, w, h); ctx.globalAlpha = 1; }
   return true;
 }

@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { WARDROBE } from "./plan";
-import { studio, surface } from "./studio";
+import { pace, studio, surface } from "./studio";
 
 /**
  * Four stations on one gold line, in the order of a project:
@@ -327,7 +327,7 @@ export function createLine(canvas: HTMLCanvasElement, options: { rtl: boolean; d
 
   let [width, height, wide] = [1, 1, false]; let [target, p] = [-1, -1]; let [raf, last, visible, dead, first] = [0, 0, false, false, true];
   const look = new THREE.Vector3(); const eye = new THREE.Vector3(); const v = new THREE.Vector3();
-  const mix = THREE.MathUtils.lerp;
+  const mix = THREE.MathUtils.lerp; const keep = pace(renderer);
   function apply() {
     // The camera rests while the text rests, then walks to the next station.
     const base = clamp(Math.floor(p), 0, 3); const walk = base < 3 ? ease(part(p - base, 0.56, 0.98)) : 0; const place = base + walk;
@@ -347,7 +347,7 @@ export function createLine(canvas: HTMLCanvasElement, options: { rtl: boolean; d
   // Draws only while something moves.
   function tick(now: number) {
     raf = 0; if (dead || !visible) { last = 0; return; }
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now; const gap = target - p;
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; if (last) keep(dt); last = now; const gap = target - p;
     p = first || Math.abs(gap) < 0.0006 || Math.abs(gap) > 1.5 ? target : p + gap * (1 - Math.exp(-dt * 8)); first = false;
     apply(); if (p !== target) wake(); else last = 0;
   }
@@ -359,6 +359,8 @@ export function createLine(canvas: HTMLCanvasElement, options: { rtl: boolean; d
       camera.setViewOffset(w, h, sideBySide ? w * 0.22 * -way : 0, sideBySide ? 0 : h * 0.17, w, h); camera.updateProjectionMatrix(); wake();
     },
     seek(value: number) { target = clamp(value, -1, 4); wake(); },
+    /** Draws every station once, so the first real frame has nothing left to prepare. */
+    async warm() { for (const at of [0, 1, 2, 3]) { if (dead) return; p = at; apply(); await new Promise((r) => setTimeout(r, 40)); } if (!dead) { p = target; apply(); } },
     setVisible(value: boolean) { visible = value; if (value) wake(); },
     dispose() { dead = true; cancelAnimationFrame(raf); k.trash.forEach((x) => x.dispose()); renderer.dispose(); },
   };

@@ -32,7 +32,7 @@ export function Dock({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <aside aria-label={assistant.name} inert={atForm && !open} className={`night fixed inset-x-0 bottom-0 z-30 flex gap-2.5 !bg-[#0a111d]/92 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl transition-transform duration-300 md:inset-x-auto md:bottom-6 md:end-6 md:!bg-transparent md:p-0 md:backdrop-blur-none ${atForm ? "translate-y-full md:translate-y-0" : ""}`}>
+      <aside aria-label={assistant.name} inert={atForm && !open} className={`night fixed inset-x-0 bottom-0 z-30 flex gap-2.5 !bg-[#0a111d]/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 transition-transform duration-300 md:inset-x-auto md:bottom-6 md:end-6 md:!bg-transparent md:p-0 ${atForm ? "translate-y-full md:translate-y-0" : ""}`}>
         <a href={`${href(locale)}#waitlist`} className="btn btn-gold !min-h-13 flex-1 text-lg md:!hidden">{ui.join}</a>
         <button type="button" onClick={() => start("")} aria-label={assistant.open} aria-haspopup="dialog" aria-expanded={open} className={`btn !min-h-13 border border-accent/60 bg-[#111b2c] !px-5 text-[#f6f2e9] hover:bg-[#1a273c] md:!min-h-14 md:shadow-[0_12px_40px_rgb(0_0_0/0.4)] ${open ? "md:opacity-0" : ""}`}><Sparkles size={20} aria-hidden className="text-accent-ink" />{assistant.short}</button>
       </aside>

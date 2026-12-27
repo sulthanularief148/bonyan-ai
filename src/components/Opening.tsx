@@ -31,21 +31,21 @@ export function Opening({ locale }: { locale: Locale }) {
 
   const place = "beats mx-auto flex h-full flex-col justify-end pb-28 lg:justify-center lg:pb-0 lg:pt-16";
   return (
-    <section ref={section} id="top" className="night relative -mt-16 pin:h-[430svh] lg:pin:h-[520svh] xl:-mt-[4.5rem]">
+    <section ref={section} id="top" className="night relative -mt-16 pin:h-[380svh] lg:pin:h-[520svh] xl:-mt-[4.5rem]">
       <noscript><style>{NO_SCRIPT}</style></noscript>
       <p className="sr-only">{hero.model}</p>
-      <div className="hold pin:sticky pin:top-0 pin:h-[100svh] pin:overflow-hidden">
-        <div aria-hidden className="grain absolute inset-x-0 top-0 h-[100svh] overflow-hidden">
+      <div className="hold pin:sticky pin:top-0 pin:h-[100lvh] pin:overflow-hidden">
+        <div aria-hidden className="grain absolute inset-x-0 top-0 h-[100lvh] overflow-hidden">
           <div className="breathe absolute inset-0">
             <div className={`absolute inset-0 ${mirror(locale)}`}>
               <Still eager />
-              <canvas ref={canvas} className={`absolute inset-0 size-full transition-opacity duration-300 ${ready ? "opacity-100" : "opacity-0"}`} />
+              <canvas ref={canvas} style={{ opacity: 0 }} className={`absolute inset-0 size-full ${ready ? "" : "invisible"}`} />
             </div>
           </div>
           <div className="scrim absolute inset-0" />
         </div>
 
-        <div className="layer relative min-h-[100svh] pin:absolute pin:inset-0 pin:min-h-0">
+        <div className="layer relative min-h-[100svh] pin:absolute pin:inset-x-0 pin:top-0 pin:h-[100svh] pin:min-h-0">
           <div ref={first} className="beat beat-first min-h-[100svh] pin:absolute pin:inset-0">
             <div className={`${place} wrap min-h-[100svh]`}>
               <div className="max-w-[46rem] pt-24 pin:pt-0">
@@ -56,7 +56,7 @@ export function Opening({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
-        <div className="layer relative bg-ground py-16 pin:absolute pin:inset-0 pin:bg-transparent pin:py-0">
+        <div className="layer relative bg-ground py-16 pin:absolute pin:inset-x-0 pin:top-0 pin:h-[100svh] pin:bg-transparent pin:py-0">
           <h2 className="wrap big pin:sr-only">{problems.title}</h2>
           {order.map((x, i) => (
             <article key={x.title} ref={(el) => { items.current[i] = el; }} className="beat relative pin:pointer-events-none pin:absolute pin:inset-0">
@@ -64,7 +64,7 @@ export function Opening({ locale }: { locale: Locale }) {
                 <div className="max-w-[40rem]">
                   <h3 className="big">{x.title}</h3>
                   <p className="mt-4 max-w-[32rem] text-soft lg:mt-6 lg:text-xl">{x.text}</p>
-                  <p className="mt-5 max-w-[32rem] rounded-control border border-accent/40 bg-[#0a111d]/55 p-4 backdrop-blur-md lg:mt-8 lg:p-5 lg:text-lg"><strong className="block font-semibold text-accent-ink">{problems.answer}</strong>{x.fix}</p>
+                  <p className="mt-5 max-w-[32rem] rounded-control border border-accent/40 bg-[#0a111d]/72 p-4 lg:bg-[#0a111d]/55 lg:backdrop-blur-md lg:mt-8 lg:p-5 lg:text-lg"><strong className="block font-semibold text-accent-ink">{problems.answer}</strong>{x.fix}</p>
                 </div>
               </div>
             </article>

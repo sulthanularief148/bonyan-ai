@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SITE, type Locale } from "@/content";
 import { beat, useMotion, useScrub } from "@/lib/scroll";
+import { whenQuiet } from "@/lib/quiet";
 import { useTheme } from "@/lib/theme";
 import type { Line as Model } from "@/three/line";
 
@@ -58,12 +59,11 @@ export function Line({ locale }: { locale: Locale }) {
         const sizes = new ResizeObserver(size); sizes.observe(stage.current);
         const seen = new IntersectionObserver(([e]) => made.setVisible(e!.isIntersecting)); seen.observe(root);
         cleanup.push(() => sizes.disconnect(), () => seen.disconnect(), () => { made.dispose(); model.current = null; });
-        size(); made.seek(place.current); setState("ready");
+        size(); made.seek(place.current); await made.warm(); if (live) setState("ready");
       } catch { if (live) setState("failed"); }
     };
-    const near = new IntersectionObserver(([e]) => { if (e!.isIntersecting) { near.disconnect(); void start(); } }, { rootMargin: "120% 0px" });
-    near.observe(root);
-    return () => { live = false; near.disconnect(); cleanup.forEach((f) => f()); };
+    const stop = whenQuiet(root, 4, () => void start());
+    return () => { live = false; stop(); cleanup.forEach((f) => f()); };
   }, [locale, on, theme]);
 
   useScrub(walk, on, (scroll) => {
@@ -86,8 +86,8 @@ export function Line({ locale }: { locale: Locale }) {
         <p className="max-w-md text-soft lg:pb-3 lg:text-lg">{line.note}</p>
       </div>
       <noscript><style>{NO_SCRIPT}</style></noscript>
-      <div ref={walk} className="walk relative pin:h-[480svh] lg:pin:h-[620svh]">
-        <div className="hold pin:sticky pin:top-0 pin:h-[100svh] pin:overflow-hidden">
+      <div ref={walk} className="walk relative pin:h-[430svh] lg:pin:h-[620svh]">
+        <div className="hold pin:sticky pin:top-0 pin:h-[100lvh] pin:overflow-hidden">
           <div ref={stage} aria-hidden className="stage absolute inset-0 hidden pin:block">
             <canvas ref={canvas} className={`block size-full transition-opacity duration-500 ${state === "ready" ? "opacity-100" : "opacity-0"}`} />
             {failed && <img src={`/model/line-${current.id}.webp`} alt="" className="absolute end-0 top-16 h-[48%] w-full object-contain lg:top-0 lg:h-full lg:w-[58%]" />}
@@ -98,7 +98,7 @@ export function Line({ locale }: { locale: Locale }) {
             </div>
           </div>
           {line.stations.map((s, i) => (
-            <article key={s.id} ref={(el) => { texts.current[i] = el; }} className="beat relative pin:pointer-events-none pin:absolute pin:inset-0">
+            <article key={s.id} ref={(el) => { texts.current[i] = el; }} className="beat relative pin:pointer-events-none pin:absolute pin:inset-x-0 pin:top-0 pin:h-[100svh]">
               <div className="wrap flex h-full flex-col justify-end py-10 pin:pb-32 pin:pt-0 lg:pin:justify-center lg:pin:pb-20 lg:pin:pt-16">
                 <img src={`/model/line-${s.id}.webp`} alt={s.alt} width={1200} height={760} loading="lazy" className="still mb-6 h-auto w-full max-w-3xl pin:hidden" />
                 <div className="max-w-[34rem] lg:max-w-[38%]">
@@ -109,7 +109,7 @@ export function Line({ locale }: { locale: Locale }) {
               </div>
             </article>
           ))}
-          <div className="rail wrap static py-10 pin:absolute pin:inset-x-0 pin:bottom-[6.25rem] pin:py-0 lg:pin:bottom-8">
+          <div className="rail wrap static py-10 pin:absolute pin:inset-x-0 pin:top-[calc(100svh-6.4rem)] pin:py-0 lg:pin:bottom-8 lg:pin:top-auto">
             <ol ref={rail} aria-hidden={on} className="relative grid gap-x-6 gap-y-4 lg:pin:me-36 pin:grid-cols-4 pin:gap-x-2 pin:border-t-2 pin:border-edge lg:pin:gap-x-8" style={{ "--p": 0 } as React.CSSProperties}>
               <span aria-hidden className="absolute inset-x-0 -top-0.5 hidden h-0.5 origin-left scale-x-(--p) bg-accent pin:block rtl:origin-right" />
               {line.steps.map((s, i) => <li key={s.title} className={`transition-opacity duration-300 lg:pt-4 pin:max-lg:hidden ${on && step !== i ? "opacity-70" : ""}`}><p className="font-display text-lg font-medium">{i + 1}. {s.title}</p><p className="text-[0.9375rem] text-soft">{s.text}</p></li>)}

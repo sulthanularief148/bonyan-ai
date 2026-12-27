@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SITE, type Locale } from "@/content";
 import { beat, useMotion, useScrub } from "@/lib/scroll";
+import { whenQuiet } from "@/lib/quiet";
 import type { Anchor, Frame, Model } from "@/three/model";
 
 /** Where the model stands at each point of the scroll. */
@@ -67,13 +68,12 @@ export function Story({ locale }: { locale: Locale }) {
         const sizes = new ResizeObserver(size); sizes.observe(stage.current);
         const seen = new IntersectionObserver(([e]) => made.setVisible(e!.isIntersecting)); seen.observe(section.current);
         cleanup.push(() => sizes.disconnect(), () => seen.disconnect(), () => { made.dispose(); model.current = null; });
-        size(); made.seek(place.current); setState("ready");
+        size(); made.seek(place.current); await made.warm(); if (live) setState("ready");
       } catch { if (live) setState("failed"); }
     };
-    // The model loads when the visitor gets near it.
-    const near = new IntersectionObserver(([e]) => { if (e!.isIntersecting) { near.disconnect(); void start(); } }, { rootMargin: "120% 0px" });
-    near.observe(section.current!);
-    return () => { live = false; near.disconnect(); cleanup.forEach((f) => f()); };
+    // The model is built during a pause in the scrolling.
+    const stop = whenQuiet(section.current!, 6, () => void start());
+    return () => { live = false; stop(); cleanup.forEach((f) => f()); };
   }, [locale, on]);
 
   useScrub(section, on, (scroll) => {
@@ -90,9 +90,9 @@ export function Story({ locale }: { locale: Locale }) {
   );
 
   return (
-    <section ref={section} id="story" className="night relative pin:h-[400svh]">
+    <section ref={section} id="story" className="night relative pin:h-[350svh] lg:pin:h-[400svh]">
       <noscript><style>{NO_SCRIPT}</style></noscript>
-      <div className="hold pin:sticky pin:top-0 pin:h-[100svh] pin:overflow-hidden">
+      <div className="hold pin:sticky pin:top-0 pin:h-[100lvh] pin:overflow-hidden">
         <div ref={stage} aria-hidden className="stage grain relative h-[56svh] overflow-hidden bg-[radial-gradient(120%_70%_at_50%_30%,#1d2f4d,#0a111d_72%)] pin:absolute pin:inset-0 pin:h-full lg:bg-[radial-gradient(70%_80%_at_72%_46%,#1d2f4d,#0a111d_78%)] lg:rtl:bg-[radial-gradient(70%_80%_at_28%_46%,#1d2f4d,#0a111d_78%)]">
           <canvas ref={canvas} className={`block size-full transition-opacity duration-500 ${state === "ready" && on ? "opacity-100" : "opacity-0"}`} />
           <img src={`/model/hotel-${locale}.webp`} alt="" loading="lazy" className={`fallback absolute inset-0 size-full object-cover pin:object-contain pin:object-top ${on && state !== "failed" ? "hidden" : ""}`} />
@@ -105,7 +105,7 @@ export function Story({ locale }: { locale: Locale }) {
           </div>
         </div>
         {story.map((chapter, i) => (
-          <article key={chapter.id} ref={(el) => { texts.current[i] = el; }} className="beat relative pin:pointer-events-none pin:absolute pin:inset-0">
+          <article key={chapter.id} ref={(el) => { texts.current[i] = el; }} className="beat relative pin:pointer-events-none pin:absolute pin:inset-x-0 pin:top-0 pin:h-[100svh]">
             <div className="wrap flex h-full flex-col justify-end py-8 pin:pb-28 pin:pt-0 lg:pin:justify-center lg:pin:pb-0 lg:pin:pt-16">
               <div className="lg:max-w-[40%]">
                 <h2 className="huge !leading-[1.06] lg:!text-[clamp(3rem,4.9vw,5.5rem)] rtl:!leading-[1.3]">{chapter.title}</h2>

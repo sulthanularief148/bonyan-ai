@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { studio, surface } from "./studio";
+import { pace, studio, surface } from "./studio";
 import { buildWalls, NEW_EXIT, PLAN, ROOMS, WARDROBE, type RoomId } from "./plan";
 
 const C = { wall: 0xf8f2e6, slab: 0xd3c8b2, room: 0xe2d9c6, wet: 0xcfdadd, core: 0xcdbf9f, gold: 0xc9a56c, stone: 0xd3d6da, red: 0xd2402f, amber: 0xe0a63a, green: 0x2f9d74, oak: 0xc89c66, oakDark: 0xa97b4a, navy: 0x1b2c47 };
@@ -32,6 +32,7 @@ const SHOTS: { p: number; eye: [number, number, number]; look: [number, number, 
 export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
@@ -80,7 +81,7 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
   // Floors
   box(scene, mat(C.slab), wx(-0.9), -0.6, wz(-0.9), PLAN.w + 1.8, 0.55, PLAN.d + 1.8);
   const lobbyMat = mat(C.stone, { roughness: 0.16, metalness: 0.05 });
-  for (const [x, y, power, reach] of [[21, 17, 60, 17], [12, 17, 26, 9], [30, 4, 42, 13], [7, 4, 36, 12], [18, 4, 20, 9], [36, 14, 20, 9]].slice(0, window.innerWidth < 1024 ? 3 : 6) as [number, number, number, number][]) { const lamp = new THREE.PointLight(0xffb56b, power, reach, 1.9); lamp.position.set(wx(x), 2.7, wz(y)); scene.add(lamp); }
+  for (const [x, y, power, reach] of [[21, 17, 60, 17], [12, 17, 26, 9], [30, 4, 42, 13], [7, 4, 36, 12], [18, 4, 20, 9], [36, 14, 20, 9]].slice(0, window.innerWidth < 1024 ? 2 : 6) as [number, number, number, number][]) { const lamp = new THREE.PointLight(0xffb56b, power, reach, 1.9); lamp.position.set(wx(x), 2.7, wz(y)); scene.add(lamp); }
   const floors: Partial<Record<RoomId, THREE.Material>> = { lobby: lobbyMat, reception: lobbyMat, wc: mat(C.wet), "stair-a": mat(C.core), "stair-b": mat(C.core), lifts: mat(C.core) };
   const roomMat = mat(C.room);
   for (const r of ROOMS) box(scene, floors[r.id] ?? roomMat, wx(r.x), -0.05, wz(r.y), r.w, 0.06, r.h, false);
@@ -170,6 +171,7 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
   let [width, height, wide] = [1, 1, false];
   let [target, p, intro] = [0, 0, options.still ? 1 : 0];
   let [raf, last, visible, dead] = [0, 0, true, false];
+  const keep = pace(renderer); let shadow = "";
   const eye = new THREE.Vector3(); const look = new THREE.Vector3(); const v = new THREE.Vector3();
 
   function apply() {
@@ -210,6 +212,9 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
     const scanned = Math.round(between(p, 2.1, 2.62) * 8);
     lamps.forEach(({ m }, n) => { m.color.set(n < scanned ? C.green : C.gold); m.emissive.copy(m.color); m.emissiveIntensity = n < scanned ? 0.7 : 0.25; });
 
+    // Shadows are drawn again only when something that casts one has moved.
+    const state = `${Math.min(intro, 0.8).toFixed(3)} ${exit.toFixed(3)} ${arrive.toFixed(3)} ${show.toFixed(2)}`;
+    if (state !== shadow) { shadow = state; renderer.shadowMap.needsUpdate = true; }
     renderer.render(scene, camera);
     const anchors = {} as Frame["anchors"];
     for (const id of Object.keys(anchorPoints) as Anchor[]) { v.copy(anchorPoints[id]).project(camera); anchors[id] = { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height }; }
@@ -221,6 +226,7 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
     raf = 0;
     if (dead || !visible) { last = 0; return; }
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+    if (last) keep(dt);
     last = now;
     if (intro < 1) intro = Math.min(1, intro + dt / 2.6);
     const gap = target - p;
@@ -244,6 +250,8 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
       wake();
     },
     seek(value: number) { target = clamp(value, 0, 3); wake(); },
+    /** Draws every part once, so the first real frame has nothing left to prepare. */
+    async warm() { const back = [p, intro] as const; for (const at of [0.2, 1.5, 2.6]) { if (dead) return; [p, intro] = [at, 1]; apply(); await new Promise((r) => setTimeout(r, 40)); } if (!dead) { [p, intro] = back; apply(); } },
     setVisible(value: boolean) { visible = value; if (value) wake(); },
     dispose() { dead = true; cancelAnimationFrame(raf); trash.forEach((x) => x.dispose()); },
   };
