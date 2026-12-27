@@ -93,7 +93,7 @@ export function Story({ locale }: { locale: Locale }) {
     <section ref={section} id="story" className="night relative pin:h-[350svh] lg:pin:h-[400svh]">
       <noscript><style>{NO_SCRIPT}</style></noscript>
       <div className="hold pin:sticky pin:top-0 pin:h-[100lvh] pin:overflow-hidden">
-        <div ref={stage} aria-hidden className="stage grain relative h-[56svh] overflow-hidden bg-[radial-gradient(120%_70%_at_50%_30%,#1d2f4d,#0a111d_72%)] pin:absolute pin:inset-0 pin:h-full lg:bg-[radial-gradient(70%_80%_at_72%_46%,#1d2f4d,#0a111d_78%)] lg:rtl:bg-[radial-gradient(70%_80%_at_28%_46%,#1d2f4d,#0a111d_78%)]">
+        <div ref={stage} aria-hidden className="stage relative h-[56svh] overflow-hidden bg-[radial-gradient(120%_70%_at_50%_30%,#1d2f4d,#0a111d_72%)] pin:absolute pin:inset-0 pin:h-full lg:bg-[radial-gradient(70%_80%_at_72%_46%,#1d2f4d,#0a111d_78%)] lg:rtl:bg-[radial-gradient(70%_80%_at_28%_46%,#1d2f4d,#0a111d_78%)]">
           <canvas ref={canvas} className={`block size-full transition-opacity duration-500 ${state === "ready" && on ? "opacity-100" : "opacity-0"}`} />
           <img src={`/model/hotel-${locale}.webp`} alt="" loading="lazy" className={`fallback absolute inset-0 size-full object-cover pin:object-contain pin:object-top ${on && state !== "failed" ? "hidden" : ""}`} />
           <div className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-ground from-35% via-ground/75 via-65% to-transparent lg:h-28 lg:from-0%" />

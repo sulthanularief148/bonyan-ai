@@ -35,12 +35,10 @@ export function Opening({ locale }: { locale: Locale }) {
       <noscript><style>{NO_SCRIPT}</style></noscript>
       <p className="sr-only">{hero.model}</p>
       <div className="hold pin:sticky pin:top-0 pin:h-[100lvh] pin:overflow-hidden">
-        <div aria-hidden className="grain absolute inset-x-0 top-0 h-[100lvh] overflow-hidden">
-          <div className="breathe absolute inset-0">
-            <div className={`absolute inset-0 ${mirror(locale)}`}>
-              <Still eager />
-              <canvas ref={canvas} style={{ opacity: 0 }} className={`absolute inset-0 size-full ${ready ? "" : "invisible"}`} />
-            </div>
+        <div aria-hidden className="absolute inset-x-0 top-0 h-[100lvh] overflow-hidden">
+          <div className={`absolute inset-0 ${mirror(locale)}`}>
+            <Still eager />
+            <canvas ref={canvas} style={{ opacity: 0 }} className={`absolute inset-0 size-full ${ready ? "" : "invisible"}`} />
           </div>
           <div className="scrim absolute inset-0" />
         </div>
@@ -64,7 +62,7 @@ export function Opening({ locale }: { locale: Locale }) {
                 <div className="max-w-[40rem]">
                   <h3 className="big">{x.title}</h3>
                   <p className="mt-4 max-w-[32rem] text-soft lg:mt-6 lg:text-xl">{x.text}</p>
-                  <p className="mt-5 max-w-[32rem] rounded-control border border-accent/40 bg-[#0a111d]/72 p-4 lg:bg-[#0a111d]/55 lg:backdrop-blur-md lg:mt-8 lg:p-5 lg:text-lg"><strong className="block font-semibold text-accent-ink">{problems.answer}</strong>{x.fix}</p>
+                  <p className="mt-5 max-w-[32rem] rounded-control border border-accent/40 bg-[#0a111d]/72 p-4 lg:mt-8 lg:p-5 lg:text-lg"><strong className="block font-semibold text-accent-ink">{problems.answer}</strong>{x.fix}</p>
                 </div>
               </div>
             </article>

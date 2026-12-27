@@ -356,7 +356,7 @@ export function createLine(canvas: HTMLCanvasElement, options: { rtl: boolean; d
     resize(w: number, h: number, sideBySide: boolean) {
       if (!w || !h) return; [width, height, wide] = [w, h, sideBySide];
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, sideBySide ? 1.75 : 1.35)); renderer.setSize(w, h, false); camera.aspect = w / h;
-      camera.setViewOffset(w, h, sideBySide ? w * 0.22 * -way : 0, sideBySide ? 0 : h * 0.17, w, h); camera.updateProjectionMatrix(); wake();
+      camera.setViewOffset(w, h, sideBySide ? w * 0.22 * -way : 0, sideBySide ? 0 : h * 0.205, w, h); camera.updateProjectionMatrix(); wake();
     },
     seek(value: number) { target = clamp(value, -1, 4); wake(); },
     /** Draws every station once, so the first real frame has nothing left to prepare. */

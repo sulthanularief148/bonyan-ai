@@ -104,7 +104,7 @@ export function Line({ locale }: { locale: Locale }) {
                 <div className="max-w-[34rem] lg:max-w-[38%]">
                   <h3 className="text-[1.75rem] sm:text-4xl lg:text-[clamp(2.5rem,3.5vw,3.75rem)] lg:leading-[1.08] rtl:!leading-[1.34]">{s.title}</h3>
                   <p className="mt-2.5 text-[0.9375rem] leading-normal text-soft sm:text-base lg:mt-6 lg:text-lg">{s.text}</p>
-                  <ul className="mt-3 grid gap-1 pin:max-lg:[@media(max-height:700px)]:hidden text-[0.9375rem] font-semibold sm:text-base lg:mt-7 lg:gap-3 lg:text-lg">{s.points.map((x) => <li key={x} className="flex items-start gap-2.5"><Check size={20} strokeWidth={2.6} aria-hidden className="mt-0.5 shrink-0 text-accent-ink lg:mt-1" />{x}</li>)}</ul>
+                  <ul className="mt-3 grid gap-1 pin:max-lg:[@media(max-height:720px)]:hidden text-[0.9375rem] font-semibold sm:text-base lg:mt-7 lg:gap-3 lg:text-lg">{s.points.map((x) => <li key={x} className="flex items-start gap-2.5"><Check size={20} strokeWidth={2.6} aria-hidden className="mt-0.5 shrink-0 text-accent-ink lg:mt-1" />{x}</li>)}</ul>
                 </div>
               </div>
             </article>

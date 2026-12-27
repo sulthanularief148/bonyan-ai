@@ -26,7 +26,7 @@ export function Waitlist({ locale }: { locale: Locale }) {
     <section id="join" className="night relative">
       <noscript><style>{NO_SCRIPT}</style></noscript>
       <div aria-hidden className="hold sticky top-0 h-[100lvh] overflow-hidden">
-        <div className="grain absolute inset-0">
+        <div className="absolute inset-0">
           <div className={`absolute inset-0 ${mirror(locale)}`}><Still /><canvas ref={canvas} style={{ opacity: 0 }} className={`absolute inset-0 size-full ${ready && on ? "" : "invisible"}`} /></div>
           <div className="scrim absolute inset-0" />
         </div>
@@ -119,7 +119,7 @@ function Form({ locale }: { locale: Locale }) {
   );
 
   return (
-    <div ref={card} className="mt-7 scroll-mt-24 rounded-[1.75rem] border border-edge bg-panel p-5 shadow-[0_30px_80px_rgb(0_0_0/0.45)] lg:bg-panel/95 lg:backdrop-blur-xl sm:p-8">
+    <div ref={card} className="mt-7 scroll-mt-24 rounded-[1.75rem] border border-edge bg-panel p-5 shadow-[0_30px_80px_rgb(0_0_0/0.45)] sm:p-8">
       {phase === 1 && (
         <form noValidate onSubmit={first} className="grid gap-5">
           {heading(1, t.about)}

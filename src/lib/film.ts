@@ -3,7 +3,7 @@
  * t = 0 is the drawing, t = 1 the tower at dusk. The opening plays it backwards, the end of the page plays it forwards.
  */
 export type Shape = "wide" | "tall";
-export const FRAMES: Record<Shape, number> = { wide: 72, tall: 143 };
+export const FRAMES: Record<Shape, number> = { wide: 143, tall: 143 };
 const url = (shape: Shape, i: number) => `/film/${shape}/${String(i).padStart(3, "0")}.webp`;
 export const shapeFor = (w: number, h: number): Shape => (w / h < 0.95 ? "tall" : "wide");
 
