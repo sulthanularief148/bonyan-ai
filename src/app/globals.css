@@ -9,74 +9,86 @@
 
 /* Scroll scenes run only with motion allowed and enough height. The same rule is in src/lib/scroll.ts. */
 @custom-variant pin (@media (prefers-reduced-motion: no-preference) and (min-height: 600px));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .night, .night *));
 
-/* Small phones: less text size, so the text stays below the 3D model. */
-@custom-variant short (@media (max-height: 760px) and (max-width: 1023px));
-/* Phones and tablets held upright: the 3D stage is on top and the text passes below it, never over it. */
-@custom-variant stack (@media (max-width: 1023px) and (min-height: 500px));
+/*
+ * Colours by job, not by name, so both themes use the same classes.
+ * `.night` is a part of the page that stays dark in both themes: the film, the 3D plan and the footer.
+ */
+:root, [data-theme="light"] {
+  color-scheme: only light;
+  --ground: #f7f4ec; --panel: #ffffff; --raised: #efe9da; --field: #ffffff;
+  --ink: #0f1b2d; --soft: #4d586a; --edge: #e0d8c6; --edge-strong: #8d8670;
+  --accent: #c9a56c; --accent-ink: #76582b; --accent-wash: #f4e9d3; --good: #1a6a4f; --good-wash: #dff0e8; --bad: #ad2a1c;
+  --shade: 58 45 20;
+}
+[data-theme="dark"], .night {
+  --ground: #0a111d; --panel: #111b2c; --raised: #1a273c; --field: #0d1624;
+  --ink: #f6f2e9; --soft: #b0bac9; --edge: #223149; --edge-strong: #66758e;
+  --accent: #d3ae73; --accent-ink: #e6c88f; --accent-wash: #2a2618; --good: #6fd0a8; --good-wash: #10312a; --bad: #ff9c8c;
+  --shade: 0 0 0;
+}
+[data-theme="dark"] { color-scheme: only dark; }
+.night { color-scheme: dark; }
 
+@theme inline {
+  --color-ground: var(--ground); --color-panel: var(--panel); --color-raised: var(--raised); --color-field: var(--field);
+  --color-ink: var(--ink); --color-soft: var(--soft); --color-edge: var(--edge); --color-edge-strong: var(--edge-strong);
+  --color-accent: var(--accent); --color-accent-ink: var(--accent-ink); --color-accent-wash: var(--accent-wash);
+  --color-good: var(--good); --color-good-wash: var(--good-wash); --color-bad: var(--bad);
+}
 @theme {
-  --color-ivory: #faf8f3;
-  --color-ivory-deep: #f1ecdf;
-  --color-paper: #ffffff;
-  --color-line: #e2dac9;
-  --color-line-strong: #c9bda4;
   --color-navy: #0f1b2d;
-  --color-navy-soft: #1c2c45;
-  --color-slate: #4c586b;
-  --color-mist: #c3cad6;
   --color-gold: #c9a56c;
-  --color-gold-bright: #e3c58f;
-  --color-gold-deep: #7a5c31;
-  --color-gold-pale: #f3e8d2;
-  --color-pass: #1c6e52;
-  --color-pass-pale: #e2f0e9;
-  --color-flag: #b02a1c;
+  --color-gold-bright: #e6c88f;
   --font-sans: "Plex", system-ui, sans-serif;
   --font-display: "Alexandria", system-ui, sans-serif;
-  --radius-sheet: 4px;
-  --radius-control: 6px;
+  --radius-control: 14px;
+  --radius-card: 24px;
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
-  body { background: var(--color-ivory); color: var(--color-navy); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; min-width: 320px; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.16; letter-spacing: -0.018em; text-wrap: balance; }
-  [lang="ar"] :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.42; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; background: var(--ground); }
+  body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; min-width: 320px; -webkit-font-smoothing: antialiased; }
+  .night { color: var(--ink); background-color: var(--ground); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.12; letter-spacing: -0.022em; text-wrap: balance; }
+  [lang="ar"] :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.36; }
   p, li { text-wrap: pretty; }
   button:not(:disabled), select, summary { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--color-gold-deep); outline-offset: 3px; }
-  .on-navy :focus-visible { outline-color: var(--color-gold-bright); }
-  ::selection { background: var(--color-gold-pale); color: var(--color-navy); }
+  :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+  ::selection { background: var(--accent); color: #0f1b2d; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
 
-@utility wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; @media (width >= 48rem) { padding-inline: 2.5rem; } }
-@utility wrap-wide { @media (width >= 100rem) { max-width: 98rem; } }
-@utility btn { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.5rem; border-radius: var(--radius-control); padding: 0.625rem 1.375rem; font-weight: 600; line-height: 1.25; transition: background-color 0.15s, border-color 0.15s; }
-@utility btn-gold { background: var(--color-gold); color: var(--color-navy); &:hover { background: var(--color-gold-bright); } }
-@utility btn-navy { background: var(--color-navy); color: var(--color-ivory); &:hover { background: var(--color-navy-soft); } }
-@utility btn-line { border: 1px solid currentColor; &:hover { background: rgb(201 165 108 / 0.16); } }
-@utility field { width: 100%; min-height: 3rem; border-radius: var(--radius-control); border: 1px solid var(--color-line-strong); background: var(--color-paper); padding-inline: 0.875rem; font-size: 1rem; color: var(--color-navy); &[aria-invalid="true"] { border-color: var(--color-flag); box-shadow: 0 0 0 1px var(--color-flag); } }
-@utility link { text-decoration: underline; text-decoration-color: var(--color-gold); text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; &:hover { text-decoration-color: currentColor; } }
+@utility wrap { width: 100%; max-width: 96rem; margin-inline: auto; padding-inline: 1.25rem; @media (width >= 48rem) { padding-inline: 2.5rem; } @media (width >= 80rem) { padding-inline: 4rem; } }
+@utility huge { font-size: clamp(2.5rem, 7.4vw, 7rem); line-height: 1.02; @media (width < 48rem) { font-size: clamp(2.375rem, 11.4vw, 3.5rem); } [lang="ar"] & { line-height: 1.26; @media (width < 48rem) { font-size: clamp(2rem, 9.6vw, 3rem); } } }
+@utility big { font-size: clamp(2.125rem, 5vw, 4.75rem); line-height: 1.05; [lang="ar"] & { line-height: 1.3; } }
+@utility btn { display: inline-flex; min-height: 3.25rem; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 999px; padding: 0.625rem 1.625rem; font-weight: 600; line-height: 1.2; white-space: nowrap; transition: background-color 0.18s, border-color 0.18s, translate 0.18s; &:active { translate: 0 1px; } }
+@utility btn-gold { background: #d0aa6d; color: #0f1b2d; &:hover { background: #e6c88f; } }
+@utility btn-line { border: 1px solid var(--edge-strong); color: var(--ink); &:hover { border-color: var(--accent); background: rgb(201 165 108 / 0.12); } }
+@utility field { width: 100%; min-height: 3.5rem; border-radius: var(--radius-control); border: 1px solid var(--edge-strong); background: var(--field); padding-inline: 1.125rem; font-size: 1.0625rem; color: var(--ink); transition: border-color 0.15s, box-shadow 0.15s; &::placeholder { color: var(--soft); opacity: 1; } &:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgb(201 165 108 / 0.32); } &[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); } }
+@utility link { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; &:hover { text-decoration-color: currentColor; } }
 
-/* The story: one pinned model, four moments. Section heights match the timing in Story.tsx. */
-.story-chapter { min-height: 180vh; min-height: 180svh; }
-@media (max-width: 1023px) and (min-height: 500px) { .story-chapter { min-height: 90vh; min-height: 90svh; } }
-/* The height of the 3D stage on phones and tablets. */
-.staged { --stage: 44vh; --stage: 44svh; }
-@media (max-height: 760px), (max-width: 639px) { .staged { --stage: 40vh; --stage: 40svh; } }
-@media (max-height: 600px) { .staged { --stage: 34vh; --stage: 34svh; } }
-.menu:not([hidden]) { animation: menu 0.22s ease-out; }
+/* One scene: a stage that stays while the page scrolls, with texts that take turns. */
+.scene-stage { height: 100vh; height: 100svh; }
+/* Fades that keep the text readable on top of a picture. */
+.scrim { background: linear-gradient(to top, rgb(8 13 23 / 0.94) 0%, rgb(8 13 23 / 0.84) 32%, rgb(8 13 23 / 0.4) 50%, transparent 68%), linear-gradient(to bottom, rgb(8 13 23 / 0.62), transparent 16%); }
+@media (width >= 64rem) {
+  .scrim { background: linear-gradient(to right, rgb(8 13 23 / 0.88) 0%, rgb(8 13 23 / 0.66) 26%, rgb(8 13 23 / 0.12) 52%, transparent 62%), linear-gradient(to bottom, rgb(8 13 23 / 0.55), transparent 18%), linear-gradient(to top, rgb(8 13 23 / 0.5), transparent 22%); }
+  [dir="rtl"] .scrim { background: linear-gradient(to left, rgb(8 13 23 / 0.88) 0%, rgb(8 13 23 / 0.66) 26%, rgb(8 13 23 / 0.12) 52%, transparent 62%), linear-gradient(to bottom, rgb(8 13 23 / 0.55), transparent 18%), linear-gradient(to top, rgb(8 13 23 / 0.5), transparent 22%); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) { .beat { opacity: 0; will-change: opacity, transform; } .beat-first { opacity: 1; } }
+.menu:not([hidden]) { animation: menu 0.24s ease-out; }
 @keyframes menu { from { opacity: 0; translate: 0 -0.75rem; } }
-.story-stage { height: 100vh; height: 100svh; }
+.rise { animation: rise 0.26s cubic-bezier(0.2, 0.8, 0.3, 1); }
+@keyframes rise { from { opacity: 0; translate: 0 1.25rem; } }
+.dots i { display: inline-block; width: 0.4rem; height: 0.4rem; margin-inline: 0.125rem; border-radius: 50%; background: currentColor; animation: dots 1s infinite; }
+.dots i:nth-child(2) { animation-delay: 0.15s; } .dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dots { 40% { translate: 0 -0.25rem; opacity: 0.4; } }
 .compare-range { appearance: none; background: transparent; cursor: ew-resize; }
 .compare-range::-webkit-slider-thumb { appearance: none; width: 3rem; height: 100%; background: transparent; }
 .compare-range::-moz-range-thumb { width: 3rem; height: 100%; border: 0; background: transparent; }
-
-/* The dashboard that stands up. Without scripts --up is 1, so it is already standing. */
-.tilt { transform-origin: 50% 100%; transform: rotateX(calc((1 - var(--up, 1)) * 58deg)) scale(calc(0.66 + var(--up, 1) * 0.34)); box-shadow: 0 calc(10px + var(--up, 1) * 40px) calc(20px + var(--up, 1) * 60px) rgb(0 0 0 / 0.45); will-change: transform; }
-
-/* Lines that draw themselves. --draw is the progress, --n is the turn of each line. */
-.draw { stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, var(--draw, 1) * 3 - var(--n, 0) * 0.25, 1)); }
+/* The plan that stands up. Without scripts --up is 1, so it is already standing. */
+.tilt { transform-origin: 50% 100%; transform: rotateX(calc((1 - var(--up, 1)) * 52deg)) scale(calc(0.7 + var(--up, 1) * 0.3)); will-change: transform; }
+details[name] > summary::-webkit-details-marker { display: none; }

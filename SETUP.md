@@ -1,7 +1,6 @@
 # Bonatech AI — Waitlist website (Ivory & Gold)
 
-A Next.js site with an English page (`/`) and an Arabic page (`/ar`). `npm run build` turns it into plain files in the `out/` folder,
-which you upload to any web hosting. No Node server is needed on the hosting.
+A Next.js site with an English page (`/`) and an Arabic page (`/ar`). Vercel builds and publishes it after every push to GitHub.
 
 ## 1. Run it on your computer
 
@@ -51,17 +50,18 @@ Edit (pencil) → Version: New version → Deploy**. The Web app URL stays the s
 
 ## 3. Publish the website
 
-```bash
-npm run build
-```
+Vercel is connected to the GitHub repository. A push to a branch makes a private preview, and a merge into `main` updates the live site.
+To see the finished build on your computer, run `npm run build` and then `npm run start`.
 
-Upload **everything inside the `out/` folder** (not the folder itself) to the website's
-root folder on the hosting (for example `public_html` for bonyanai.webfarmtech.com).
-Replace the old files there.
+## 4. The assistant
 
-If the site runs on Vercel (bonyan-ai.vercel.app), commit and push the change instead; Vercel rebuilds it by itself.
+The assistant works without any setup. Its answers come from the questions on the page (`src/content/en.ts` and `ar.ts`) and from `src/lib/knowledge.ts`.
 
-## 4. Use the final domain
+Optional: to let it answer freely worded questions that the page does not cover, make a key in Google AI Studio and add it in
+**Vercel → Project → Settings → Environment Variables** as `GEMINI_API_KEY`, then redeploy. Never put the key in the code or in a chat.
+The assistant still uses its own answers first, never gives prices, and works as before if the key is missing or its limit is reached.
+
+## 5. Use the final domain
 
 In Vercel: **Settings → Environment Variables**. Add `NEXT_PUBLIC_SITE_URL` (for example `https://bonatechai.com`) and
 `NEXT_PUBLIC_CONTACT_EMAIL`, then redeploy. Then add the domain in Google Search Console and submit `/sitemap.xml`.
@@ -74,8 +74,13 @@ In Vercel: **Settings → Environment Variables**. Add `NEXT_PUBLIC_SITE_URL` (f
 | Privacy and terms | `src/content/pages.en.ts`, `src/content/pages.ar.ts` |
 | Page order | `src/components/Home.tsx` |
 | 3D hotel | `src/components/Story.tsx`, `src/three/model.ts` |
-| Floor plan that stands up | `src/components/FirstLook.tsx`, `public/look/` |
-| Rising tower | `src/components/Rising.tsx`, `src/three/tower.ts` |
+| Film on the first screen and in front of the form | `src/components/Opening.tsx`, `src/components/Waitlist.tsx`, `src/lib/film.ts`, `public/film/`, `film/` |
+| Four 3D stations | `src/components/Line.tsx`, `src/three/line.ts` |
+| Sample project | `src/components/Record.tsx` |
+| Floor plan in two languages | `src/components/FirstLook.tsx`, `public/look/` |
+| Assistant | `src/components/Assistant.tsx`, `src/lib/knowledge.ts`, `src/app/api/ask/route.ts` |
+| Bar at the bottom on phones | `src/components/Dock.tsx` |
+| Dark and light theme | `src/lib/theme.ts`, `src/app/globals.css` |
 | Form and survey | `src/components/Waitlist.tsx` |
 | Colours, fonts, spacing | `src/app/globals.css` |
 | Titles, share previews | `src/lib/seo.ts`, `public/img/og-en.jpg`, `public/img/og-ar.jpg` |

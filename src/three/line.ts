@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { WARDROBE } from "./plan";
+import { pace, studio, surface } from "./studio";
 
 /**
  * Four stations on one gold line, in the order of a project:
@@ -30,7 +31,9 @@ const GAP = 50;
 function kit() {
   const trash: { dispose(): void }[] = [];
   const keep = <T extends { dispose(): void }>(x: T) => { trash.push(x); return x; };
-  const mat = (color: number, extra: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...extra }));
+  const mat = (color: number, extra: THREE.MeshStandardMaterialParameters = {}) => surface(keep(new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...extra })), "stone");
+  const wood = (color: number, extra: THREE.MeshStandardMaterialParameters = {}) => surface(keep(new THREE.MeshStandardMaterial({ color, roughness: 0.52, ...extra })), "wood");
+  const brass = (color: number, roughness = 0.28) => keep(new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.92 }));
   const cube = keep(new THREE.BoxGeometry(1, 1, 1));
   const add = (parent: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, shadow = true) => {
     const mesh = new THREE.Mesh(geo, m); mesh.position.set(x, y, z); mesh.castShadow = shadow; mesh.receiveShadow = true; parent.add(mesh); return mesh;
@@ -49,7 +52,7 @@ function kit() {
     const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; draw(canvas.getContext("2d")!);
     const t = keep(new THREE.CanvasTexture(canvas)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   };
-  return { trash, keep, mat, cube, add, box, many, drawing };
+  return { trash, keep, mat, wood, brass, cube, add, box, many, drawing };
 }
 type Kit = ReturnType<typeof kit>;
 
@@ -93,7 +96,7 @@ function scan(k: Kit, rtl: boolean): Station {
   const rise = (t: number, x: number) => { const gone = at(t) - x; return clamp(ease(clamp(gone / 2.4, 0, 1)), 0.001, 1); };
   const walls = k.many(group, k.cube, k.mat(C.wall), pieces, (o, [x, , z], t, i) => { const h = 2.1 * rise(t, x); o.position.set(x, 0.03 + h / 2, z); o.scale.set(sizes[i]![0], h, sizes[i]![1]); });
   const things: [number, number, number, number, number, number, THREE.Material][] = [];
-  const oak = k.mat(C.oak); const soft = k.mat(C.navySoft); const gold = k.mat(C.gold, { metalness: 0.3, roughness: 0.45 }); const cloth = k.mat(C.cement);
+  const oak = k.wood(C.oak); const soft = k.mat(C.navySoft); const gold = k.brass(C.gold); const cloth = k.mat(C.cement);
   things.push([1.6, 0, 1.7, 2.9, 0.55, 2.3, cloth], [1.6, 0.55, 1.9, 0.6, 0.2, 1.9, soft], [11.8, 0, 1.6, 2.4, 0.55, 2.8, cloth], [12, 0.55, 1.6, 2, 0.2, 0.6, soft], [6.4, 0, 1.3, 3.2, 0.9, 0.7, oak], [2, 0, 8.7, 3.4, 0.6, 0.9, soft], [2.7, 0, 7.2, 1.9, 0.4, 0.9, oak], [12.6, 0, 9, 1.9, 0.75, 0.7, oak], [7.2, 0, 3.6, 1.5, 0.75, 1.5, gold]);
   const furniture = things.map(([x, y, z, w, h, d, m]) => { const g = new THREE.Group(); box3(k, g, m, w, h, d); g.position.set(x + w / 2, y, z + d / 2); group.add(g); return { g, x: x + w, y }; });
   // The scanner
@@ -141,14 +144,14 @@ function price(k: Kit): Station {
   const LINE = 4;
   const drop = (t: number, from: number) => (1 - ease(part(t, from, from + 0.12))) * 9;
   const land = (o: THREE.Object3D, x: number, y: number, z: number, t: number, layer: number, first: number) => { const from = first + layer * 0.022; const up = drop(t, from); o.position.set(x, y + up, z); if (t <= from) o.scale.setScalar(0.0001); };
-  const pallet = k.mat(C.oakLight);
+  const pallet = k.wood(C.oakLight);
   const xs = [0.7, 3.8, 6.9, 10, 13.1]; const [Z, W, D] = [2.6, 2.4, 5.6];
   for (const x of xs) { for (const z of [0, 2.5, 5]) k.box(group, pallet, x, 0, Z + z, W, 0.26, 0.6); k.box(group, pallet, x, 0.26, Z, W, 0.1, D); }
   const base = 0.36;
   const items = <T,>(n: number, f: (i: number) => T) => Array.from({ length: n }, (_, i) => f(i));
   // Steel bars
   const bar = k.keep(new THREE.CylinderGeometry(0.19, 0.19, 6.2, 12)); bar.rotateX(Math.PI / 2);
-  const steel = k.many(group, bar, k.mat(C.steel, { metalness: 0.25, roughness: 0.5 }), items(54, (i) => i), (o, i, t) => { const row = Math.floor(i / 6); land(o, xs[0]! + 0.25 + (i % 6) * 0.37 + (row % 2) * 0.1, base + 0.19 + row * 0.35, Z + D / 2, t, row, 0.02); });
+  const steel = k.many(group, bar, k.brass(0x8b97a8, 0.42), items(54, (i) => i), (o, i, t) => { const row = Math.floor(i / 6); land(o, xs[0]! + 0.25 + (i % 6) * 0.37 + (row % 2) * 0.1, base + 0.19 + row * 0.35, Z + D / 2, t, row, 0.02); });
   // Cement bags
   const bag = k.keep(new RoundedBoxGeometry(1.14, 0.5, 1.8, 3, 0.2));
   const bags = k.many(group, bag, k.mat(C.cement), items(36, (i) => i), (o, i, t) => { const row = Math.floor(i / 6); land(o, xs[1]! + 0.6 + (i % 2) * 1.2, base + 0.24 + row * 0.47, Z + 0.95 + Math.floor((i % 6) / 2) * 1.85, t, row, 0.06); o.rotation.y = ((i * 37) % 7 - 3) * 0.012; });
@@ -157,18 +160,18 @@ function price(k: Kit): Station {
   const blocks = k.many(group, block, k.mat(C.block), items(40, (i) => i), (o, i, t) => { const row = Math.floor(i / 8); land(o, xs[2]! + 0.6 + (i % 2) * 1.2, base + 0.31 + row * 0.65, Z + 0.7 + Math.floor((i % 8) / 2) * 1.4, t, row, 0.1); });
   // Timber
   const plank = k.keep(new THREE.BoxGeometry(0.42, 0.24, 5.6));
-  const timber = k.many(group, plank, k.mat(C.oak), items(60, (i) => i), (o, i, t) => { const row = Math.floor(i / 5); land(o, xs[4]! + 0.24 + (i % 5) * 0.48, base + 0.13 + row * 0.27, Z + D / 2, t, row, 0.14); });
+  const timber = k.many(group, plank, k.wood(C.oak), items(60, (i) => i), (o, i, t) => { const row = Math.floor(i / 5); land(o, xs[4]! + 0.24 + (i % 5) * 0.48, base + 0.13 + row * 0.27, Z + D / 2, t, row, 0.14); });
   // Stone: marble above the budget line, then porcelain below it
   const veins = k.drawing(512, 512, (c) => { c.fillStyle = "#fbfaf7"; c.fillRect(0, 0, 512, 512); let s = 3; const n = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 16; i++) { c.strokeStyle = `rgba(90,104,126,${0.14 + n() * 0.3})`; c.lineWidth = 1 + n() * 5; c.beginPath(); let [x, y] = [n() * 512, -10]; c.moveTo(x, y); while (y < 520) { x += (n() - 0.35) * 70; y += 30 + n() * 40; c.lineTo(x, y); } c.stroke(); } });
   const slab = k.keep(new THREE.BoxGeometry(2.4, 0.42, 5.6));
-  const marble = k.mat(C.marble, { map: veins, roughness: 0.25 });
-  const over = k.mat(C.marble, { map: veins, roughness: 0.25, emissive: C.red, emissiveIntensity: 0 });
+  const marble = k.mat(C.marble, { map: veins, roughness: 0.1 });
+  const over = k.mat(C.marble, { map: veins, roughness: 0.1, emissive: C.red, emissiveIntensity: 0 });
   const X = xs[3]! + W / 2;
   const leave = (n: number) => 0.6 + (14 - n) * 0.012;
   const stone = (m: THREE.Material, from: number, to: number) => k.many(group, slab, m, items(to - from, (i) => from + i), (o, n, t) => { land(o, X, base + 0.21 + n * 0.46, Z + D / 2, t, n, 0.12); const go = step(t, leave(n), leave(n) + 0.14); if (go > 0) { o.position.y += go * 7; o.position.z -= go * 7; o.rotation.x = -go * 0.8; o.scale.setScalar(Math.max(0.0001, 1 - go)); } });
   const low = stone(marble, 0, 8); const high = stone(over, 8, 15);
   const tile = k.keep(new THREE.BoxGeometry(2.4, 0.38, 5.6));
-  const porcelain = k.many(group, tile, k.mat(C.porcelain, { roughness: 0.35 }), items(7, (i) => i), (o, n, t) => land(o, X, base + 0.2 + n * 0.42, Z + D / 2, t, n, 0.72));
+  const porcelain = k.many(group, tile, k.mat(C.porcelain, { roughness: 0.14 }), items(7, (i) => i), (o, n, t) => land(o, X, base + 0.2 + n * 0.42, Z + D / 2, t, n, 0.72));
   // The budget line
   const gold = k.keep(new THREE.MeshStandardMaterial({ color: C.gold, metalness: 0.1, roughness: 0.4, emissive: C.goldDeep, emissiveIntensity: 0.35 }));
   const frame = new THREE.Group(); group.add(frame);
@@ -192,10 +195,10 @@ const M = 3.2;
 function parts(k: Kit): Station {
   const group = new THREE.Group();
   const TOP = 1.5;
-  const soft = k.mat(C.navySoft); const gold = k.mat(C.gold, { metalness: 0.12, roughness: 0.45 });
+  const soft = k.mat(C.navySoft); const gold = k.brass(C.gold);
   k.box(group, soft, -0.7, TOP - 0.7, 0, 17.4, 0.5, 11); for (const x of [0, 15.2]) for (const z of [0.6, 9.6]) k.box(group, soft, x, 0, z, 0.8, TOP - 0.6, 0.8);
-  k.box(group, k.mat(C.oakLight, { roughness: 0.6 }), -0.1, TOP - 0.2, 0.55, 16.2, 0.2, 9.95);
-  const holes = k.mat(0x4a3a28); const tones = { side: k.mat(C.oak, { roughness: 0.55 }), shelf: k.mat(0xe3c595, { roughness: 0.55 }), door: k.mat(0xd2a870, { roughness: 0.5 }), back: k.mat(0xeadfc8), base: k.mat(C.navy) };
+  k.box(group, k.wood(C.oakLight), -0.1, TOP - 0.2, 0.55, 16.2, 0.2, 9.95);
+  const holes = k.mat(0x4a3a28); const tones = { side: k.wood(C.oak), shelf: k.wood(0xe3c595), door: k.wood(0xd2a870), back: k.wood(0xeadfc8), base: k.mat(C.navy) };
   // Where each part lies on the board, in metres, in the order of WARDROBE.
   const nest: [number, number][] = [[2.57, 0.08], [1.33, 0.08], [1.95, 0.08], [3.82, 0.05], [3.82, 0.65], [1.33, 2.45], [3.82, 1.25], [3.82, 1.85], [3.82, 2.45], [0.05, 0.08], [0.69, 0.08]];
   const label = k.keep(new THREE.PlaneGeometry(0.95, 0.95)); label.rotateX(-Math.PI / 2);
@@ -248,7 +251,7 @@ function parts(k: Kit): Station {
 /* ---------- 3. The payment ---------- */
 function pay(k: Kit): Station {
   const group = new THREE.Group();
-  const navy = k.mat(C.navySoft, { roughness: 0.55 }); const dark = k.mat(C.navy); const gold = k.mat(C.gold, { metalness: 0.15, roughness: 0.4 }); const cream = k.mat(C.wall); const oak = k.mat(C.oak);
+  const navy = k.brass(0x33486b, 0.36); const dark = k.brass(0x1d2c46, 0.3); const gold = k.brass(C.gold); const cream = k.mat(C.wall); const oak = k.wood(C.oak);
   // The vault: a hollow box, a front with a round opening, a door on a hinge
   const vault = new THREE.Group(); vault.position.set(0.8, 0, 0.6); group.add(vault);
   const [W, H, D] = [6.2, 6, 4.2];
@@ -262,7 +265,7 @@ function pay(k: Kit): Station {
   const wheel = new THREE.Group(); wheel.position.set(2.2, 0, 0.45); hinge.add(wheel); k.add(wheel, k.keep(new THREE.TorusGeometry(0.8, 0.09, 10, 40)), gold, 0, 0, 0);
   for (let i = 0; i < 3; i++) { const b = k.add(wheel, k.cube, gold, 0, 0, 0); b.scale.set(1.6, 0.12, 0.12); b.rotation.z = (i * Math.PI) / 3; }
   // Coins: a pile inside, and a row that leaves
-  const coin = k.keep(new THREE.CylinderGeometry(0.44, 0.44, 0.13, 32)); const shine = k.mat(0xe2b765, { metalness: 0.15, roughness: 0.35, emissive: 0x9c7a43, emissiveIntensity: 0.3 });
+  const coin = k.keep(new THREE.CylinderGeometry(0.44, 0.44, 0.13, 32)); const shine = k.keep(new THREE.MeshStandardMaterial({ color: 0xf0bf62, metalness: 0.95, roughness: 0.22, emissive: 0x6a4a18, emissiveIntensity: 0.35 }));
   const pile = Array.from({ length: 84 }, (_, i) => { const col = i % 12; return [1 + (col % 6) * 0.84, 0.37 + Math.floor(i / 12) * 0.14 * (1 + ((col * 5) % 4) * 0.28), 1.6 + Math.floor(col / 6) * 1.05] as V3; });
   k.many(vault, coin, shine, pile, (o, [x, y, z]) => o.position.set(x, y, z))(0);
   // A quarter turn out of the vault, then along the track to the factory
@@ -276,7 +279,7 @@ function pay(k: Kit): Station {
   // Crates with codes, and the beam that reads them
   const code = k.keep(new THREE.MeshBasicMaterial({ map: qr(k) })); const label = k.keep(new THREE.PlaneGeometry(1.25, 1.25)); const bulb = k.keep(new THREE.SphereGeometry(0.2, 16, 12));
   const crates = [0.6, 3.5, 6.4].map((x, i) => {
-    const g = new THREE.Group(); g.position.set(x, 0, 7.9); group.add(g); k.box(g, oak, 0, 0, 0, 2.3, 1.9, 2.1); for (const y of [0, 1.7]) k.box(g, k.mat(C.oakLight), -0.06, y, -0.06, 2.42, 0.22, 2.22);
+    const g = new THREE.Group(); g.position.set(x, 0, 7.9); group.add(g); k.box(g, oak, 0, 0, 0, 2.3, 1.9, 2.1); for (const y of [0, 1.7]) k.box(g, k.wood(C.oakLight), -0.06, y, -0.06, 2.42, 0.22, 2.22);
     const tag = new THREE.Mesh(label, code); tag.position.set(1.15, 0.96, 2.17); g.add(tag);
     const m = k.mat(C.gold, { emissive: C.gold, emissiveIntensity: 0.2 }); k.add(g, bulb, m, 1.15, 2.25, 1.05); return { g, x, m, i };
   });
@@ -306,15 +309,17 @@ function pay(k: Kit): Station {
   };
 }
 
-export function createLine(canvas: HTMLCanvasElement, options: { rtl: boolean; onFrame: (f: LineFrame) => void }) {
+export function createLine(canvas: HTMLCanvasElement, options: { rtl: boolean; dark: boolean; onFrame: (f: LineFrame) => void }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.02; renderer.localClippingEnabled = true;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = options.dark ? 1.1 : 1.16; renderer.localClippingEnabled = true;
   const k = kit(); const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(30, 1, 1, 200);
-  scene.add(new THREE.HemisphereLight(0xfffaf0, 0xd6cab0, 1.95));
-  const sun = new THREE.DirectionalLight(0xfff3e0, 2.3); sun.castShadow = true; sun.shadow.mapSize.setScalar(window.innerWidth < 1024 ? 1024 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; sun.shadow.radius = 4;
+  const night = options.dark; k.keep(studio(renderer, scene, night ? 0.38 : 0.72));
+  scene.add(new THREE.HemisphereLight(night ? 0x8fa8d6 : 0xfffaf0, night ? 0x241f28 : 0xd6cab0, night ? 0.6 : 1.1));
+  if (night) { const rim = new THREE.DirectionalLight(0x86a8ee, 1.5); rim.position.set(20, 16, -30); scene.add(rim); }
+  const sun = new THREE.DirectionalLight(night ? 0xffd6a2 : 0xfff0da, night ? 3.6 : 2.9); sun.castShadow = true; sun.shadow.mapSize.setScalar(window.innerWidth < 1024 ? 1024 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; sun.shadow.radius = 4;
   Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 5, far: 70 }); scene.add(sun, sun.target);
-  const shade = k.keep(new THREE.ShadowMaterial({ opacity: 0.2, color: 0x3a2d14 })); const ground = new THREE.Mesh(k.keep(new THREE.PlaneGeometry(600, 120)), shade); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.62; ground.receiveShadow = true; scene.add(ground);
-  const way = options.rtl ? -1 : 1; const slab = k.keep(new RoundedBoxGeometry(19, 0.6, 13.4, 4, 0.22)); const plinth = k.mat(C.navy, { roughness: 0.6 }); const gold = k.mat(C.gold, { metalness: 0.1, roughness: 0.5 });
+  const shade = k.keep(new THREE.ShadowMaterial({ opacity: night ? 0.55 : 0.24, color: night ? 0x000000 : 0x3a2d14 })); const ground = new THREE.Mesh(k.keep(new THREE.PlaneGeometry(600, 120)), shade); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.62; ground.receiveShadow = true; scene.add(ground);
+  const way = options.rtl ? -1 : 1; const slab = k.keep(new RoundedBoxGeometry(19, 0.6, 13.4, 4, 0.22)); const plinth = k.mat(night ? 0x24344f : C.navy, { roughness: 0.34, metalness: 0.2 }); const gold = k.brass(C.gold);
   // The gold line that joins the stations
   k.box(scene, gold, Math.min(0, way * GAP * 3) - 20, -0.6, 5.35, GAP * 3 + 56, 0.07, 0.3, false);
   const stations = [scan(k, options.rtl), price(k), parts(k), pay(k)].map((s, i) => { s.group.position.x = way * GAP * i; k.add(s.group, slab, plinth, 8, -0.3, 5.5); scene.add(s.group); return s; });
@@ -322,7 +327,7 @@ export function createLine(canvas: HTMLCanvasElement, options: { rtl: boolean; o
 
   let [width, height, wide] = [1, 1, false]; let [target, p] = [-1, -1]; let [raf, last, visible, dead, first] = [0, 0, false, false, true];
   const look = new THREE.Vector3(); const eye = new THREE.Vector3(); const v = new THREE.Vector3();
-  const mix = THREE.MathUtils.lerp;
+  const mix = THREE.MathUtils.lerp; const keep = pace(renderer);
   function apply() {
     // The camera rests while the text rests, then walks to the next station.
     const base = clamp(Math.floor(p), 0, 3); const walk = base < 3 ? ease(part(p - base, 0.56, 0.98)) : 0; const place = base + walk;
@@ -342,7 +347,7 @@ export function createLine(canvas: HTMLCanvasElement, options: { rtl: boolean; o
   // Draws only while something moves.
   function tick(now: number) {
     raf = 0; if (dead || !visible) { last = 0; return; }
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now; const gap = target - p;
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; if (last) keep(dt); last = now; const gap = target - p;
     p = first || Math.abs(gap) < 0.0006 || Math.abs(gap) > 1.5 ? target : p + gap * (1 - Math.exp(-dt * 8)); first = false;
     apply(); if (p !== target) wake(); else last = 0;
   }
@@ -350,10 +355,12 @@ export function createLine(canvas: HTMLCanvasElement, options: { rtl: boolean; o
   return {
     resize(w: number, h: number, sideBySide: boolean) {
       if (!w || !h) return; [width, height, wide] = [w, h, sideBySide];
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, sideBySide ? 1.75 : 1.5)); renderer.setSize(w, h, false); camera.aspect = w / h;
-      const shift = sideBySide ? w * 0.22 * -way : 0; if (shift) camera.setViewOffset(w, h, shift, 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); wake();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, sideBySide ? 1.75 : 1.35)); renderer.setSize(w, h, false); camera.aspect = w / h;
+      camera.setViewOffset(w, h, sideBySide ? w * 0.22 * -way : 0, sideBySide ? 0 : h * 0.205, w, h); camera.updateProjectionMatrix(); wake();
     },
     seek(value: number) { target = clamp(value, -1, 4); wake(); },
+    /** Draws every station once, so the first real frame has nothing left to prepare. */
+    async warm() { for (const at of [0, 1, 2, 3]) { if (dead) return; p = at; apply(); await new Promise((r) => setTimeout(r, 40)); } if (!dead) { p = target; apply(); } },
     setVisible(value: boolean) { visible = value; if (value) wake(); },
     dispose() { dead = true; cancelAnimationFrame(raf); k.trash.forEach((x) => x.dispose()); renderer.dispose(); },
   };

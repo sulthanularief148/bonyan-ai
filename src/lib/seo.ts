@@ -35,7 +35,7 @@ export function structuredData(locale: Locale, slug = "") {
   const organization = { "@type": "Organization", "@id": `${BRAND.url}/#organization`, name: BRAND.name, alternateName: BRAND.nameAr, url: BRAND.url, logo: `${BRAND.url}/img/icon-512.png`, areaServed: "SA", ...(BRAND.email ? { email: BRAND.email } : {}) };
   const website = { "@type": "WebSite", "@id": `${BRAND.url}/#website`, url: BRAND.url, name: BRAND.name, publisher: { "@id": organization["@id"] }, inLanguage: ["en", "ar"] };
   const graph: object[] = [organization, website, { "@type": "WebPage", name: title, description, url, inLanguage: locale, isPartOf: { "@id": website["@id"] } }];
-  const faq = site.faq.items;
+  const faq = site.faq.groups.flatMap((g) => g.items);
   if (!slug) graph.push({ "@type": "FAQPage", url, inLanguage: locale, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) });
   if (page) {
     const trail = [{ name: site.ui.home, slug: "" }, { name: page.label, slug }];

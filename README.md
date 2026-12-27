@@ -10,7 +10,7 @@
 
 ## Overview
 
-The "Coming soon" waitlist website for **Bonatech AI**, in English (`/`) and Arabic (`/ar`). It is a static Next.js export. Sign-ups and a three-question survey are saved to a Google Sheet through Google Apps Script, so the site needs no server of its own.
+The "Coming soon" waitlist website for **Bonatech AI**, in English (`/`) and Arabic (`/ar`). The pages are static. Sign-ups and a three-question survey are saved to a Google Sheet through Google Apps Script. One small server route is used only if you switch on free AI answers in the assistant.
 
 > Built by WebFarm Technovate as a client project.
 
@@ -18,24 +18,26 @@ The "Coming soon" waitlist website for **Bonatech AI**, in English (`/`) and Ara
 
 ## What is on the page
 
-1. **3D hotel** that changes while the visitor scrolls, with the three points, and an email field that carries on to the form.
-2. **Three problems** every Saudi project knows, each with its answer.
-3. **How it works**: four 3D stations on one gold line. A drawing is scanned, materials are priced, a wardrobe is cut and joined, a vault releases the payment.
-4. **Sample record** of one made-up project.
-5. **First look**: one floor plan from the prototype stands up from the table and turns from one language to the other.
-6. **Who it is for**.
-7. **Rising tower**: a 3D building goes from drawing to frame to finished building.
-8. **Form, survey and questions**, then a last invitation.
+1. **Opening film**: a finished tower at dusk. While the visitor scrolls it comes apart until only the gold drawing is left, and the three problems with their answers appear on the way.
+2. **3D hotel** with the three points the client wants to show: blueprint audit, SBC compliance, smart contracts.
+3. **How it works**: the camera walks along one gold line with four 3D stations (scan, price, parts, payment).
+4. **One project**: a sample record with a code check, a floor swap the visitor can try, price match, milestone, QR passport and the time after handover.
+5. **First look**: one floor plan from the prototype turns from one language to the other.
+6. **Who it is for**: five groups.
+7. **Film, forwards**: the drawing becomes the finished tower, and the form with its three-question survey opens in front of it.
+8. **Questions** in five groups, then the footer.
 
-Scroll scenes stop when the visitor prefers less motion or the window is short, and the page is complete without scripts. The 3D models load only when they are needed.
+On every page: a dark and a light theme (follows the device until the visitor chooses), the Bonatech assistant, and on phones a bar at the bottom with the Join button. The bar steps aside while the form is on the screen.
+
+Scroll scenes stop when the visitor prefers less motion or the window is short, and the page is complete without scripts. The film and the 3D models load only when they are needed.
 
 ## Tech stack
 
 | Layer | Technology |
 | --- | --- |
-| Framework | Next.js 16 (App Router, `output: "export"` static build) |
+| Framework | Next.js 16 (App Router, static pages and one optional API route) |
 | UI | React 19, Tailwind CSS 4 (Turbopack loader), lucide-react icons |
-| 3D | three.js, loaded after the page |
+| 3D | three.js for the live models, Blender for the film (see `film/README.md`) |
 | Language | TypeScript 5 |
 | Forms backend | Google Apps Script web app writing to Google Sheets |
 | Assets | Self-hosted WOFF2 fonts, WebP images |
@@ -48,13 +50,15 @@ src/
 ├── app/
 │   ├── (en)/                # English layout, home, privacy, terms  →  /
 │   ├── (ar)/ar/             # Arabic layout, home, privacy, terms   →  /ar
+│   ├── api/ask/             # Optional AI answers for the assistant
 │   ├── global-not-found.tsx # Shared 404
 │   ├── sitemap.ts · robots.ts · manifest.ts
 │   └── globals.css          # Colours, fonts, spacing
 ├── content/                 # All texts: en.ts, ar.ts, pages.en.ts, pages.ar.ts
-├── components/              # Story, FirstLook, Rising, Waitlist, Questions, ...
-├── three/                   # model.ts (hotel), line.ts (four stations), tower.ts (tower), plan.ts (rooms)
-└── lib/                     # brand.ts (address, email, form), scroll.ts, seo.ts, waitlist.ts
+├── components/              # Opening, Story, Line, Record, FirstLook, Who, Waitlist, Questions, Footer, Dock, Assistant
+├── three/                   # model.ts (hotel), line.ts (four stations), studio.ts (light, wood and stone), plan.ts (rooms)
+└── lib/                     # brand.ts (address, email, form), scroll.ts, film.ts, theme.ts, knowledge.ts (assistant answers), seo.ts, waitlist.ts
+film/                        # Blender scripts for the film
 google-apps-script/Code.gs   # Sheet handler: sign-ups, survey, dashboard, outreach log
 public/                      # Fonts, first look, share images
 SETUP.md                     # Step-by-step setup and publishing guide
@@ -84,7 +88,9 @@ Open http://localhost:3000 for English and http://localhost:3000/ar for Arabic.
 | --- | --- | --- |
 | `NEXT_PUBLIC_WAITLIST_URL` | Optional | Google Apps Script web-app URL that receives sign-ups. If unset, the value in `src/lib/brand.ts` is used. |
 | `NEXT_PUBLIC_SITE_URL` | Optional | Public address used in canonical links, the sitemap and share images. Set it to the final domain, for example `https://bonatechai.com`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Contact address shown on the privacy page. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Contact address shown in the footer and on the privacy page. |
+| `GEMINI_API_KEY` | Optional | Lets the assistant answer questions that the page does not cover. Set it only in Vercel, never in the code. Without it the assistant uses its built-in answers, which cost nothing. |
+| `GEMINI_MODEL` | Optional | Another Gemini model name. The default is `gemini-2.5-flash`. |
 
 ```env
 NEXT_PUBLIC_WAITLIST_URL=https://script.google.com/macros/s/<deployment-id>/exec
@@ -104,13 +110,13 @@ Full instructions, including how to redeploy script changes, are in [`SETUP.md`]
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the development server |
-| `npm run build` | Build the static site into `out/` |
-| `npm run start` | Start Next.js in production mode |
+| `npm run build` | Build the site for production |
+| `npm run start` | Serve the production build on your computer |
 | `npm run lint` | Run ESLint |
 
 ## Deployment
 
-`npm run build` writes the complete website to `out/`, which can be uploaded to any static host. The repository is also set up for Vercel, which rebuilds on every push; the canonical URL configured in `src/lib/brand.ts` is https://bonyan-ai.vercel.app.
+The repository is connected to Vercel, which rebuilds on every push. The canonical address in `src/lib/brand.ts` is https://bonyan-ai.vercel.app. Any other host must run Node.js (`npm run build`, then `npm run start`).
 
 ## Before launch
 

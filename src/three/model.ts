@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { pace, studio, surface } from "./studio";
 import { buildWalls, NEW_EXIT, PLAN, ROOMS, WARDROBE, type RoomId } from "./plan";
 
 const C = { wall: 0xf8f2e6, slab: 0xd3c8b2, room: 0xe2d9c6, wet: 0xcfdadd, core: 0xcdbf9f, gold: 0xc9a56c, stone: 0xd3d6da, red: 0xd2402f, amber: 0xe0a63a, green: 0x2f9d74, oak: 0xc89c66, oakDark: 0xa97b4a, navy: 0x1b2c47 };
@@ -31,13 +32,15 @@ const SHOTS: { p: number; eye: [number, number, number]; look: [number, number, 
 export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-  renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 1, 260);
   const trash: { dispose(): void }[] = [renderer];
-  const mat = (color: number, extra: THREE.MeshStandardMaterialParameters = {}) => { const m = new THREE.MeshStandardMaterial({ color, roughness: 0.88, ...extra }); trash.push(m); return m; };
+  const mat = (color: number, extra: THREE.MeshStandardMaterialParameters = {}) => { const m = new THREE.MeshStandardMaterial({ color, roughness: 0.88, ...extra }); trash.push(m); return surface(m, "stone"); };
+  const timber = (color: number, extra: THREE.MeshStandardMaterialParameters = {}) => { const m = new THREE.MeshStandardMaterial({ color, roughness: 0.5, ...extra }); trash.push(m); return surface(m, "wood"); };
   const cube = new THREE.BoxGeometry(1, 1, 1);
   trash.push(cube);
   const box = (parent: THREE.Object3D, m: THREE.Material, x: number, y: number, z: number, w: number, h: number, d: number, shadow = true) => {
@@ -49,21 +52,23 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
     return b;
   };
 
-  scene.add(new THREE.HemisphereLight(0xfff4e0, 0x3a4a66, 1.5));
-  const sun = new THREE.DirectionalLight(0xfff5e6, 2.55);
-  sun.position.set(-20, 42, 36);
+  trash.push(studio(renderer, scene, 0.2));
+  // Evening: a low warm sun, a cool sky, and lamps that are on inside the rooms.
+  scene.add(new THREE.HemisphereLight(0x8ea6d2, 0x2a2430, 0.5));
+  const sun = new THREE.DirectionalLight(0xffcf95, 2.1);
+  sun.position.set(-30, 30, 30);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(window.innerWidth < 1024 ? 1024 : 2048);
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; sun.shadow.radius = 4;
   Object.assign(sun.shadow.camera, { left: -36, right: 36, top: 34, bottom: -34, near: 5, far: 120 });
   scene.add(sun);
-  const rim = new THREE.DirectionalLight(0xc9a56c, 0.9);
+  const rim = new THREE.DirectionalLight(0x7fa2e6, 0.9);
   rim.position.set(30, 14, -30);
   scene.add(rim);
 
   // Ground: only the shadow is visible, so the page colour shows through.
   const groundGeo = new THREE.PlaneGeometry(220, 220);
-  const shadowMat = new THREE.ShadowMaterial({ opacity: 0.38 });
+  const shadowMat = new THREE.ShadowMaterial({ opacity: 0.6 });
   const ground = new THREE.Mesh(groundGeo, shadowMat);
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.62; ground.receiveShadow = true;
   scene.add(ground); trash.push(groundGeo, shadowMat);
@@ -75,7 +80,8 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
 
   // Floors
   box(scene, mat(C.slab), wx(-0.9), -0.6, wz(-0.9), PLAN.w + 1.8, 0.55, PLAN.d + 1.8);
-  const lobbyMat = mat(C.stone, { roughness: 0.42 });
+  const lobbyMat = mat(C.stone, { roughness: 0.16, metalness: 0.05 });
+  for (const [x, y, power, reach] of [[21, 17, 60, 17], [12, 17, 26, 9], [30, 4, 42, 13], [7, 4, 36, 12], [18, 4, 20, 9], [36, 14, 20, 9]].slice(0, window.innerWidth < 1024 ? 2 : 6) as [number, number, number, number][]) { const lamp = new THREE.PointLight(0xffb56b, power, reach, 1.9); lamp.position.set(wx(x), 2.7, wz(y)); scene.add(lamp); }
   const floors: Partial<Record<RoomId, THREE.Material>> = { lobby: lobbyMat, reception: lobbyMat, wc: mat(C.wet), "stair-a": mat(C.core), "stair-b": mat(C.core), lifts: mat(C.core) };
   const roomMat = mat(C.room);
   for (const r of ROOMS) box(scene, floors[r.id] ?? roomMat, wx(r.x), -0.05, wz(r.y), r.w, 0.06, r.h, false);
@@ -86,14 +92,14 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
   const wallMat = mat(C.wall);
   for (const w of buildWalls()) box(walls, wallMat, wx(w.x), 0, wz(w.y), w.w, WALL_H, w.d);
   const exitWall = box(walls, wallMat, wx(NEW_EXIT.from), 0, wz(-0.21), NEW_EXIT.to - NEW_EXIT.from, WALL_H, 0.42);
-  const goldMat = mat(C.gold, { roughness: 0.5, metalness: 0.25 });
+  const goldMat = mat(C.gold, { roughness: 0.3, metalness: 0.85 });
   const exitDoor = new THREE.Group();
   exitDoor.position.set(wx(NEW_EXIT.from), 0, wz(0));
   box(exitDoor, goldMat, 0, 0, -0.06, NEW_EXIT.to - NEW_EXIT.from, 2.5, 0.12);
   walls.add(exitDoor);
 
   // A little furniture gives the model its scale.
-  const wood = mat(C.oak);
+  const wood = timber(C.oak);
   const furniture = new THREE.Group();
   scene.add(furniture);
   const disc = new THREE.CylinderGeometry(0.75, 0.75, 0.75, 24);
@@ -144,7 +150,7 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
   const green = new THREE.Color(C.green);
 
   // Eight units arrive on site.
-  const tones = { side: mat(C.oakDark, { roughness: 0.6 }), shelf: mat(0xe0c08f, { roughness: 0.6 }), door: mat(C.oak, { roughness: 0.55 }), back: mat(0xe9dfcb), base: mat(C.navy) };
+  const tones = { side: timber(C.oakDark), shelf: timber(0xe0c08f), door: timber(C.oak), back: timber(0xe9dfcb), base: mat(C.navy) };
   const lamps: { m: THREE.MeshStandardMaterial }[] = [];
   const delivery = new THREE.Group();
   const lampGeo = new THREE.SphereGeometry(0.26, 16, 12); trash.push(lampGeo);
@@ -165,6 +171,7 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
   let [width, height, wide] = [1, 1, false];
   let [target, p, intro] = [0, 0, options.still ? 1 : 0];
   let [raf, last, visible, dead] = [0, 0, true, false];
+  const keep = pace(renderer); let shadow = "";
   const eye = new THREE.Vector3(); const look = new THREE.Vector3(); const v = new THREE.Vector3();
 
   function apply() {
@@ -178,7 +185,7 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
     const back = wide ? clamp(2.06 / (width / height), 1.05, 1.75) : clamp(2.02 - (width / height) * 0.62, 1, 1.9);
     // Two views need more room beside the text on wide screens: the delivery, and in Arabic the corner view.
     const corner = options.rtl && wide ? between(p, 1.12, 1.32) * (1 - between(p, 1.68, 1.95)) : 0;
-    const long = wide ? 1 + 0.16 * between(p, 1.75, 2) + 0.2 * corner : 1;
+    const long = wide ? 1 + (options.rtl ? 0.34 : 0.04) * between(p, 1.75, 2) + 0.2 * corner : 1;
     eye.x += 11 * corner; look.x += 11 * corner;
     camera.position.copy(eye).sub(look).multiplyScalar(back * long).add(look);
     if (intro < 1) camera.position.applyAxisAngle(THREE.Object3D.DEFAULT_UP, (1 - ease(intro)) * 0.5);
@@ -205,6 +212,9 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
     const scanned = Math.round(between(p, 2.1, 2.62) * 8);
     lamps.forEach(({ m }, n) => { m.color.set(n < scanned ? C.green : C.gold); m.emissive.copy(m.color); m.emissiveIntensity = n < scanned ? 0.7 : 0.25; });
 
+    // Shadows are drawn again only when something that casts one has moved.
+    const state = `${Math.min(intro, 0.8).toFixed(3)} ${exit.toFixed(3)} ${arrive.toFixed(3)} ${show.toFixed(2)}`;
+    if (state !== shadow) { shadow = state; renderer.shadowMap.needsUpdate = true; }
     renderer.render(scene, camera);
     const anchors = {} as Frame["anchors"];
     for (const id of Object.keys(anchorPoints) as Anchor[]) { v.copy(anchorPoints[id]).project(camera); anchors[id] = { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height }; }
@@ -216,6 +226,7 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
     raf = 0;
     if (dead || !visible) { last = 0; return; }
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+    if (last) keep(dt);
     last = now;
     if (intro < 1) intro = Math.min(1, intro + dt / 2.6);
     const gap = target - p;
@@ -228,16 +239,19 @@ export function createModel(canvas: HTMLCanvasElement, options: ModelOptions) {
   return {
     resize(w: number, h: number, sideBySide: boolean) {
       [width, height, wide] = [w, h, sideBySide];
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, sideBySide ? 1.75 : 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, sideBySide ? 1.75 : 1.35));
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       // The text sits on the start side, so the model moves to the other half.
       const shift = sideBySide ? w * 0.215 * (options.rtl ? 1 : -1) : 0;
-      if (shift) camera.setViewOffset(w, h, shift, 0, w, h); else camera.clearViewOffset();
+      // On phones the canvas fills the screen and the text lies on its lower part, so the model moves up.
+      camera.setViewOffset(w, h, shift, sideBySide ? 0 : h * 0.03, w, h);
       camera.updateProjectionMatrix();
       wake();
     },
     seek(value: number) { target = clamp(value, 0, 3); wake(); },
+    /** Draws every part once, so the first real frame has nothing left to prepare. */
+    async warm() { const back = [p, intro] as const; for (const at of [0.2, 1.5, 2.6]) { if (dead) return; [p, intro] = [at, 1]; apply(); await new Promise((r) => setTimeout(r, 40)); } if (!dead) { [p, intro] = back; apply(); } },
     setVisible(value: boolean) { visible = value; if (value) wake(); },
     dispose() { dead = true; cancelAnimationFrame(raf); trash.forEach((x) => x.dispose()); },
   };
